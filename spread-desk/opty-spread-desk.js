@@ -136,7 +136,7 @@ function trackHTML(t) {
   return `<div class="track num" style="--tc:${pl >= 0 ? "var(--g)" : "var(--r)"}">
     <span>\ud83d\udce1 <b>Since Friday</b> \u00b7 ${t.debit ? "paid" : "collected"} $${paid.toFixed(2)}, worth $${k.now.toFixed(2)} now</span>
     <span><b class="pl">${pl >= 0 ? "+" : "\u2212"}${usd(Math.abs(pl))}</b> per spread${pl > 0 ? ` \u00b7 ${share}% of the ${usd(mp)} max profit` : ""}</span>
-    <span>${z ? "\ud83d\udfe9 Inside" : "\ud83d\udfe5 Outside"} the profit zone: ${t.tk} ${t.price.toFixed(2)}${t.oddsNow != null ? ` \u00b7 \ud83c\udfaf ${t.oddsNow}% odds now` : ""} \u00b7 \u23f3 ${left > 0 ? left + "d left" : "ends today"}</span>
+    <span>${z ? "\ud83d\udfe9 Inside" : "\ud83d\udfe5 Outside"} the profit zone: ${t.tk} ${t.price.toFixed(2)}${t.oddsNow != null ? ` \u00b7 \ud83c\udfaf ${t.oddsNow}% odds now` : ""} \u00b7 \u23f3 ${left > 0 ? left + "d left" : t.expiry < todayET() ? "\u231b Expired " + nice(t.expiry) + " (final value)" : "ends today"}</span>
     <span class="k">Tracks the Friday Play as posted, 1 spread \u00b7 updated ${when(k.asof)}</span>
   </div>`;
 }
