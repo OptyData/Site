@@ -236,7 +236,7 @@ function render() {
         ${trackHTML(t)}
         ${oldTag(w) ? OLDNOTE : ""}
         ${legsHTML(t)}
-        <div class="stats num">${t.debit ? `<span><span class="k">\ud83d\udcb8 Cost</span><b>${usd(t.risk)}</b></span><span><span class="k">\ud83d\udcb0 Max profit</span><b>${usd(maxP(t))}</b></span>` : `<span><span class="k">\ud83d\udcb5 Premium</span><b>${usd(t.collect)}</b></span><span><span class="k">\u26a0\ufe0f Risk</span><b>${usd(t.risk)}</b></span>`}${t.odds ? `<span><span class="k">\ud83c\udfaf Probability</span><b>${t.odds}%</b></span>` : ""}<span><span class="k">\u23f3 Left</span><b>${daysTo(w.expiry)}d</b></span></div>`;
+        <div class="stats num">${t.debit ? `<span><span class="k">\ud83d\udcb8 Cost</span><b>${usd(t.risk)}</b></span><span><span class="k">\ud83d\udcb0 Max profit</span><b>${usd(maxP(t))}</b></span>` : `<span><span class="k">\ud83d\udcb5 Premium</span><b>${usd(t.collect)}</b></span><span><span class="k">\u26a0\ufe0f Risk</span><b>${usd(t.risk)}</b></span>`}${t.odds ? `<span><span class="k">\ud83c\udfaf Probability</span><b>${t.odds}%</b></span>` : ""}<span><span class="k">\u23f3 Left</span><b>${daysTo(w.expiry) > 0 ? daysTo(w.expiry) + "d" : w.expiry < todayET() ? "Expired" : "Today"}</b></span></div>`;
     }
   } else { $("friday").hidden = true; $("mood").closest("section").hidden = true; }
   renderBoard();

@@ -13,6 +13,7 @@
   function pickMode() {
     var q = Q.get("mode"); if (q === "dark" || q === "light") return q;
     var s = stored(); if (s === "dark" || s === "light") return s;
+    var host = root.getAttribute("data-theme"); if (host === "dark" || host === "light") return host;   // claude.ai viewer's theme
     return mq && mq.matches ? "dark" : "light";
   }
 
