@@ -27,14 +27,15 @@ const INSL = {g:{e:"\ud83d\udfe2",n:"Rich",d:"Insurance is expensive: options pr
   r:{e:"\ud83d\udd34",n:"Cheap",d:"Insurance is cheap: options price in small moves",c:"var(--r)",s:"var(--r-soft)"}};
 const ivLight = r => r >= .6 ? "g" : r >= .3 ? "y" : "r";
 const vixLight = v => v >= 20 ? "g" : v >= 12 ? "y" : "r";
-const BEAT = {rocket:{e:"\ud83d\ude80",n:"Beating the Street",d:"Beat estimates in each of the last 4 quarters, by 5%+ on average"},
-  cruise:{e:"\u2696\ufe0f",n:"Mostly in line",d:"Beat in 3 of the last 4 quarters, or by small margins"},
+const BEAT = {rocket:{e:"\ud83d\ude80",n:"Beating the Street",d:"Beat estimates in all 4 of the last 4 quarters (\u2606 = by 5%+ on average)"},
+  cruise:{e:"\u2696\ufe0f",n:"Mostly in line",d:"Beat in 3 of the last 4 quarters"},
   bump:{e:"\u26a0\ufe0f",n:"Miss risk",d:"Missed in 2+ of the last 4 quarters, or missed last quarter"}};
 const surp = q => (q.a - q.e) / Math.max(Math.abs(q.e), .01);
 function beatOf(s) {
   const L = s.eps.slice(-4), beats = L.filter(q => q.a > q.e).length, avg = L.reduce((t, q) => t + surp(q), 0) / L.length, last = L[L.length - 1];
-  const k = beats === 4 && avg >= .05 ? "rocket" : (beats <= 2 || last.a < last.e) ? "bump" : "cruise";
-  return {k, ...BEAT[k], beats, avg};
+  const k = beats === 4 ? "rocket" : (beats <= 2 || last.a < last.e) ? "bump" : "cruise";
+  const star = beats === 4 && avg >= .05;   /* white star: beat all 4 by 5%+ on average */
+  return {k, ...BEAT[k], beats, avg, star, e: BEAT[k].e + (star ? "\u2606" : "")};
 }
 const dayNum = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const etToday = () => new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
