@@ -87,16 +87,16 @@ h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em}h1{font-size:cla
 <div class="wrap">
   <header class="head"><div style="display:grid;gap:6px"><h1>📊 KPI Tracker</h1><span class="upd" id="upd"></span></div></header>
   <section class="card next" id="next"></section>
-  <section class="card"><h2>🚦 How to read the stoplight</h2>
+  <section class="card"><h2>🧭 How to read the emojis</h2>
       <div class="legend2">
-        <div><b>Earnings record</b><span>🟢 🚀 Beating the Street: beat estimates all 4 of the last 4 quarters, plus a 🌟 when they beat by 5%+ on average</span><span>🟡 🤙 Mostly in line</span><span>🔴 ⚠️ Miss risk: missed 2+ of the last 4 quarters, or missed last quarter</span><span class="k">From each company's reported earnings per share vs. what analysts expected.</span></div>
+        <div><b>Earnings record</b><span>🔥 On fire: beat estimates all 4 of the last 4 quarters, by 5%+ on average</span><span>🚀 Beating the Street: beat all 4, by smaller margins</span><span>🤙 Mostly in line: beat 3 of the last 4</span><span>⚠️ Miss risk: missed 2+ of the last 4 quarters, or missed last quarter</span><span class="k">From each company's reported earnings per share vs. what analysts expected.</span></div>
         <div><b>KPIs</b><span>✅ Named by Cboe for KPI contracts</span><span>👀 A metric worth watching</span><span class="k">Option insurance prices for these stocks are on the Index Insurance page.</span></div>
       </div></section>
   <section style="display:grid;gap:12px">
     <div class="head"><h2>🏢 Index leaders and KPI companies</h2><span class="upd">👆 Tap a stock for its KPIs and earnings record</span></div>
     <div class="filters" id="filters" role="group" aria-label="Filter stocks">
       <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="named" aria-pressed="false">✅ KPI contracts</button>
-      <button class="chip" data-f="rocket" aria-pressed="false">🟢 Beating</button><button class="chip" data-f="cruise" aria-pressed="false">🟡 In line</button><button class="chip" data-f="bump" aria-pressed="false">🔴 Miss risk</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
+      <button class="chip" data-f="fire" aria-pressed="false">🔥 On fire</button><button class="chip" data-f="rocket" aria-pressed="false">🚀 Beating</button><button class="chip" data-f="cruise" aria-pressed="false">🤙 In line</button><button class="chip" data-f="bump" aria-pressed="false">⚠️ Miss risk</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
     <div class="stks" id="grid"></div>
   </section>
   <section class="card"><h2>📡 KPI radar</h2><div style="overflow-x:auto"><table class="radar" id="radar"></table></div></section>
@@ -114,15 +114,15 @@ const INSL = {g:{e:"🟢",n:"Rich",d:"Insurance is expensive: options price in b
   r:{e:"🔴",n:"Cheap",d:"Insurance is cheap: options price in small moves",c:"var(--r)",s:"var(--r-soft)"}};
 const ivLight = r => r >= .6 ? "g" : r >= .3 ? "y" : "r";
 const vixLight = v => v >= 20 ? "g" : v >= 12 ? "y" : "r";
-const BEAT = {rocket:{e:"🚀",n:"Beating the Street",d:"Beat estimates in all 4 of the last 4 quarters (\ud83c\udf1f = by 5%+ on average)"},
+const BEAT = {rocket:{e:"🚀",n:"Beating the Street",d:"Beat estimates in all 4 of the last 4 quarters"},
   cruise:{e:"🤙",n:"Mostly in line",d:"Beat in 3 of the last 4 quarters"},
   bump:{e:"⚠️",n:"Miss risk",d:"Missed in 2+ of the last 4 quarters, or missed last quarter"}};
 const surp = q => (q.a - q.e) / Math.max(Math.abs(q.e), .01);
 function beatOf(s) {
   const L = s.eps.slice(-4), beats = L.filter(q => q.a > q.e).length, avg = L.reduce((t, q) => t + surp(q), 0) / L.length, last = L[L.length - 1];
   const k = beats === 4 ? "rocket" : (beats <= 2 || last.a < last.e) ? "bump" : "cruise";
-  const star = beats === 4 && avg >= .05;   /* white star: beat all 4 by 5%+ on average */
-  return {k, ...BEAT[k], beats, avg, star, e: BEAT[k].e + (star ? "\ud83c\udf1f" : "")};
+  const star = beats === 4 && avg >= .05;   /* on fire: beat all 4 by 5%+ on average */
+  return star ? {k, ...BEAT[k], beats, avg, star, e: "\ud83d\udd25", n: "On fire", d: "Beat estimates in all 4 of the last 4 quarters, by 5%+ on average"} : {k, ...BEAT[k], beats, avg, star};
 }
 const dayNum = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const etToday = () => new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
@@ -202,8 +202,8 @@ const EL = {rocket: {e: "🟢", c: "var(--g)", s: "var(--g-soft)"}, cruise: {e: 
 const qMarks = s => s.eps.slice(-4).map(q => q.a > q.e ? "✅" : q.a === q.e ? "➖" : "❌").join("");
 function kpiTile(s) {
   const B = beatOf(s), L = EL[B.k], k = s.kpis[0];
-  return `<button class="stk" style="--c:${L.c}" data-stk="${s.sym}" aria-label="${s.sym}: ${B.n}. Tap for KPIs and earnings record">
-    <span class="stk-top"><b>${s.sym}</b><span class="stk-e" title="${B.n}">${L.e}</span><span class="stk-e" title="${B.n}">${B.e}</span></span>
+  return `<button class="stk" style="--c:var(--line)" data-stk="${s.sym}" aria-label="${s.sym}: ${B.n}. Tap for KPIs and earnings record">
+    <span class="stk-top"><b>${s.sym}</b><span class="stk-e" title="${B.n}">${B.e}</span></span>
     <span class="stk-name">${s.name} · $${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</span>
     <span class="stk-ivr"><span>${B.n}</span><b>${B.beats}/4 beats</b></span>
     <span class="stk-q" title="Last 4 quarters, oldest first">${qMarks(s)}</span>
@@ -213,7 +213,7 @@ function kpiTile(s) {
 }
 function kpiSheet(s) {
   const B = beatOf(s), L = EL[B.k];
-  return `<div class="ins"><span class="tag" style="background:${L.s};color:${L.c}">${L.e} ${B.e} ${B.n} · ${B.beats}/4 beats</span>
+  return `<div class="ins"><span class="tag" style="background:var(--bg);color:var(--ink)">${B.e} ${B.n} · ${B.beats}/4 beats</span>
     <h2 id="sTitle">${s.sym} · ${s.name}</h2><p class="k">$${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
     <p class="earn">${earnLine(s)}</p>
     <div class="kpibox">${kpiPanel(s).replace(/<p class="combo">[\s\S]*?<\/p>/, "")}</div></div>`;
@@ -223,11 +223,11 @@ function render(){
   const up=INS.stocks.filter(s=>daysUntil(s.earn)>=0).sort((a,b)=>a.earn.localeCompare(b.earn))[0];
   if(up){const B=beatOf(up),L=EL[B.k],k=up.kpis[0];
     $("next").innerHTML=`<span class="tag" style="background:var(--o-hero-chip,rgba(255,255,255,.14))">⏭️ Next KPI moment</span><h2>${up.sym} ${k.ic} ${k.m}</h2><p>${earnLine(up)}</p>
-    <p class="k">${L.e} ${B.e} ${B.n} (${B.beats}/4 beats)${k.st==="named"?" · ✅ named by Cboe for KPI contracts":""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${up.sym}">📊 View ${up.sym} KPIs</button>`}
-  const L=INS.stocks.filter(s=>filt==="all"||(filt==="named"&&s.kpis.some(k=>k.st==="named"))||(["rocket","cruise","bump"].includes(filt)&&beatOf(s).k===filt)||(filt==="soon"&&soon(s)));
+    <p class="k">${B.e} ${B.n} (${B.beats}/4 beats)${k.st==="named"?" · ✅ named by Cboe for KPI contracts":""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${up.sym}">📊 View ${up.sym} KPIs</button>`}
+  const L=INS.stocks.filter(s=>filt==="all"||(filt==="named"&&s.kpis.some(k=>k.st==="named"))||(["rocket","cruise","bump"].includes(filt)&&beatOf(s).k===filt)||(filt==="fire"&&beatOf(s).star)||(filt==="soon"&&soon(s)));
   $("grid").innerHTML=L.map(kpiTile).join("")||'<p class="upd">Nothing matches this filter right now.</p>';
   $("radar").innerHTML=`<tr><th>Stock</th><th>KPIs</th><th>Earnings record</th><th>Next report</th></tr>`+INS.stocks.map(s=>{const B=beatOf(s),Li=INSL[ivLight(s.ivr)];
-    return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${EL[B.k].e} ${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td>${shortDate(s.earn)}</td></tr>`}).join("")}
+    return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td>${shortDate(s.earn)}</td></tr>`}).join("")}
 function openSheet(sym,opener){const s=INS.stocks.find(x=>x.sym===sym);if(!s)return;$("sbody").innerHTML=kpiSheet(s);$("ov").hidden=false;document.body.style.overflow="hidden";
   const b=document.querySelector(`#sbody [data-kpi="${sym}"]`);if(b)b.click();$("sx").focus();$("ov")._opener=opener}
 function close(){$("ov").hidden=true;document.body.style.overflow="";$("ov")._opener?.focus()}
