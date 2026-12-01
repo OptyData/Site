@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#0e1b2c;--soft:#5d6b7d;--line:#e3e9f1;--blue:#2f6bff;--g:#16a457;--g-soft:#e3f6ec;--y:#c98a00;--y-soft:#fff4d6;--r:#d93a2c;--r-soft:#fde7e5;--cold:#2f6bff;--mid:#a3abba;--hot:#f2542d;
---head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root{--bg:var(--o-bg,#f4f7fb);--card:var(--o-panel,#fff);--ink:var(--o-ink,#0e1b2c);--soft:var(--o-mute,#5d6b7d);--line:var(--o-line,#e3e9f1);--blue:var(--o-blue,#2f6bff);--g:var(--o-up,#16a457);--g-soft:var(--o-up-soft,#e3f6ec);--y:var(--o-y,#c98a00);--y-soft:var(--o-y-soft,#fff4d6);--r:var(--o-down,#d93a2c);--r-soft:var(--o-down-soft,#fde7e5);--cold:#2f6bff;--mid:#a3abba;--hot:#f2542d;
+--head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--body)}
+body{margin:0;color:var(--ink);font:15.5px/1.5 var(--body)}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:var(--head);letter-spacing:-.025em;margin:0}
@@ -31,7 +31,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.02;margin-top:10
 .mkt{display:flex;flex-wrap:wrap;gap:6px}
 .mk-p{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--bg)}
 .mk-p i{font-style:normal;font-size:10px}
-.mk-open{background:var(--g-soft);color:#0e6b3a}.mk-limited{background:var(--y-soft);color:#7a5600}.mk-closed{background:var(--r-soft);color:#9b2419}
+.mk-open{background:var(--g-soft);color:var(--o-g-ink,#0e6b3a)}.mk-limited{background:var(--y-soft);color:var(--o-y-ink,#7a5600)}.mk-closed{background:var(--r-soft);color:var(--o-r-ink,#9b2419)}
 .upd{font-size:12.5px;color:var(--soft)}
 main .wrap{padding-top:30px;padding-bottom:40px;display:grid;gap:26px}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -40,7 +40,7 @@ main .wrap{padding-top:30px;padding-bottom:40px;display:grid;gap:26px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .card{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0}
 .card.wide{grid-column:span 3}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(14,27,44,.09);border-color:#cfd9e6}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(14,27,44,.09);border-color:color-mix(in srgb,var(--ink) 22%,var(--line))}
 .card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .card-h{display:flex;align-items:center;gap:10px}
 .card-h .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--bg);flex:none}
@@ -54,7 +54,7 @@ main .wrap{padding-top:30px;padding-bottom:40px;display:grid;gap:26px}
 .line{font-size:14px;color:var(--soft);margin:0}
 .line b{color:var(--ink)}
 .go{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--blue)}
-.g{background:var(--g-soft);color:#0e6b3a}.y{background:var(--y-soft);color:#7a5600}.r{background:var(--r-soft);color:#9b2419}
+.g{background:var(--g-soft);color:var(--o-g-ink,#0e6b3a)}.y{background:var(--y-soft);color:var(--o-y-ink,#7a5600)}.r{background:var(--r-soft);color:var(--o-r-ink,#9b2419)}
 .dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;display:inline-block}
 .dots .dg{background:var(--g)}.dots .dy{background:var(--y)}.dots .dr{background:var(--r)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -65,11 +65,12 @@ main .wrap{padding-top:30px;padding-bottom:40px;display:grid;gap:26px}
 .scale span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:12.5px}
 footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sk{color:transparent;background:linear-gradient(90deg,#eef2f7,#e3e9f1,#eef2f7);border-radius:8px}
+.sk{color:transparent;background:linear-gradient(90deg,var(--line),var(--bg),var(--line));border-radius:8px}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.card,.card.wide{grid-column:span 3}.how{grid-template-columns:1fr}}
 @media (max-width:640px){.card,.card.wide{grid-column:span 6}.hero .wrap{padding-top:28px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
+<script src="/opty-theme.js"></script>
 </head>
 <body>
 <script src="/nav.js"></script>
@@ -94,7 +95,7 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
       <div class="sec-h"><h2>Today on Opty Data</h2><p>Tap a card to open the full page.</p></div>
       <div class="grid" style="margin-top:14px">
         <a class="card wide" href="/vibes/">
-          <div class="card-h"><span class="ic">🎛️</span><div><h3>Market Vibes</h3><span>Currencies, crypto, commodities, index leaders, ETF giants</span></div></div>
+          <div class="card-h"><span class="ic">🎛️</span><div><h3>Market Vibes</h3><span>Currencies, crypto, commodities, index leaders, 11 sector ETFs</span></div></div>
           <div class="stat"><b id="vScore" class="sk">00</b><em id="vTier"></em></div>
           <div class="chips" id="vDesks"></div>
           <p class="line" id="vMove"></p>
@@ -108,7 +109,7 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
           <span class="go">Open Index Insurance →</span>
         </a>
         <a class="card" href="/kpi/">
-          <div class="card-h"><span class="ic">📊</span><div><h3>KPI Tracker</h3><span>IV rank and earnings records, 13 leaders</span></div></div>
+          <div class="card-h"><span class="ic">📊</span><div><h3>KPI Tracker</h3><span>IV rank and earnings records, top 10s of the Nasdaq-100, S&amp;P 500 and Dow</span></div></div>
           <div class="chips" id="kMix"></div>
           <p class="line" id="kNext"></p>
           <span class="go">Open KPI Tracker →</span>
@@ -198,7 +199,7 @@ const daysTo=iso=>Math.round((Date.parse(iso+"T12:00:00Z")-Date.parse(new Date()
 const pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"%";
 function mkt(){$("mkt").innerHTML=mktPills();}
 mkt();setInterval(mkt,60000);
-const DESK={fx:"Currencies",crypto:"Crypto",commodities:"Commodities",stocks:"Index leaders",etfs:"ETF giants"};
+const DESK={fx:"Currencies",crypto:"Crypto",commodities:"Commodities",stocks:"Index leaders",etfs:"Sector ETFs"};
 (async()=>{
  const [B,S,I,T]=await Promise.all([get("/data.json"),get("/spread-desk/data.json"),get("/insurance/data.json"),get("/status/status.json")]);
  // Market Vibes

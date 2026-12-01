@@ -2,12 +2,13 @@
 (function(){
 if(customElements.get("opty-data-sources"))return;
 var SRC=(document.currentScript&&document.currentScript.src)||"https://data.optydata.com/data/opty-data-sources.js";
+if(!window.OptyTheme&&!document.getElementById("opty-theme-js")){var ts=document.createElement("script");ts.id="opty-theme-js";ts.src=new URL("/opty-theme.js",SRC).href;document.head.appendChild(ts);}
 var STATUS_URL=new URL("../status/status.json",SRC).href, BOARD_URL=new URL("../data.json",SRC).href;
 var CSS=`
-:host{display:block;--bg:#f4f7fb;--card:#fff;--ink:#0e1b2c;--soft:#5d6b7d;--line:#e3e9f1;--blue:#2f6bff;--g:#16a457;--g-soft:#e3f6ec;--r:#d93a2c;--r-soft:#fde7e5;--y:#d99a00;--y-soft:#fff4d6;--gr:#9aa6b5;--gr-soft:#eef1f5;
---head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;-webkit-text-size-adjust:100%}
+:host{display:block;--bg:var(--o-bg,#f4f7fb);--card:var(--o-panel,#fff);--ink:var(--o-ink,#0e1b2c);--soft:var(--o-mute,#5d6b7d);--line:var(--o-line,#e3e9f1);--blue:var(--o-blue,#2f6bff);--g:var(--o-up,#16a457);--g-soft:var(--o-up-soft,#e3f6ec);--r:var(--o-down,#d93a2c);--r-soft:var(--o-down-soft,#fde7e5);--y:var(--o-y,#d99a00);--y-soft:var(--o-y-soft,#fff4d6);--gr:#9aa6b5;--gr-soft:#eef1f5;
+--head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
-.shell{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+.shell{background:var(--o-shell,var(--bg));color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
 .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:18px}
 h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em}h1{font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.05}h2{font-size:21px;font-weight:800}h3{font-size:17px;font-weight:800}
 p{margin:0}a{color:var(--blue);text-decoration:none;font-weight:700}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
@@ -16,7 +17,7 @@ p{margin:0}a{color:var(--blue);text-decoration:none;font-weight:700}a:hover{text
 .sum{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .big{font-family:var(--head);font-size:30px;font-weight:800}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;width:fit-content}
-.pill.g{background:var(--g-soft);color:var(--g)}.pill.y{background:var(--y-soft);color:#9a6b00}.pill.r{background:var(--r-soft);color:var(--r)}.pill.x{background:var(--gr-soft);color:var(--soft)}
+.pill.g{background:var(--g-soft);color:var(--g)}.pill.y{background:var(--y-soft);color:var(--o-y-ink,#9a6b00)}.pill.r{background:var(--r-soft);color:var(--r)}.pill.x{background:var(--gr-soft);color:var(--soft)}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
 .dot.g{background:var(--g)}.dot.y{background:var(--y)}.dot.r{background:var(--r)}.dot.x{background:var(--gr)}
 .lights{display:grid;gap:0}
@@ -45,10 +46,10 @@ var L={yahoo:"https://finance.yahoo.com",coingecko:"https://www.coingecko.com",s
 function a(k,t){return '<a href="'+L[k]+'" target="_blank" rel="noopener">'+t+'</a>'}
 /* id = status id; page; who (linked); what it provides; what it updates; how often */
 var CAT=[
- {id:"yahoo",pg:"vibes",who:a("yahoo","Yahoo Finance"),gives:"Prices for 9 currencies + the dollar index, 10 commodity futures, index leaders and ETF giants",upd:"Currencies, Commodities, Index leaders and ETF giants tiles, and every vibe score",every:"Hourly"},
+ {id:"yahoo",pg:"vibes",who:a("yahoo","Yahoo Finance"),gives:"Prices for 9 currencies + the dollar index, 10 commodity futures, index leaders and the 11 sector ETFs",upd:"Currencies, Commodities, Index leaders and ETF giants tiles, and every vibe score",every:"Hourly"},
  {id:"coingecko",pg:"vibes",who:a("coingecko","CoinGecko"),gives:"Top 10 coins by market value, with 7-day trend lines",upd:"Crypto tiles and their vibe scores",every:"Hourly, 24/7"},
  {id:"holdings",pg:"vibes",who:a("ssga","State Street (SSGA)")+" and "+a("nasdaq","Nasdaq.com"),gives:"The 10 biggest holdings of the Dow, S&P 500, Nasdaq-100 and Russell 2000 funds",upd:"Which stocks appear in Index leaders",every:"Every morning"},
- {id:"etfrank",pg:"vibes",who:a("nasdaq","Nasdaq.com"),gives:"Assets and fees of the largest US ETFs",upd:"Which funds appear in ETF giants, and their order",every:"Every morning"},
+ {id:"etfrank",pg:"vibes",who:a("yahoo","Yahoo Finance"),gives:"Daily trading volume of the S&P 500 sector funds",upd:"Which fund stands for each of the 11 sectors (the most traded one)",every:"Every morning"},
  {id:"plays",pg:"ins",who:"Brokerage option quotes",gives:"SPY, QQQ and DIA option prices each market morning",upd:"The 9 monthly spreads and the Spotlight",every:"Market mornings, about 10:05 AM ET"},
  {id:"tracker",pg:"ins",who:a("alpaca","Alpaca"),gives:"Live option and fund prices for the posted plays",upd:"Hourly play checks (better / steady / worse)",every:"Hourly in market hours"},
  {id:"weekly",pg:"ins",who:a("cboe","Cboe")+", "+a("yahoo","Yahoo Finance")+" and "+a("alpaca","Alpaca"),gives:"Option open interest, VIX term structure, credit and sector funds",upd:"Friday Play and the Market mood box",every:"Fridays, 3:40 PM ET"},

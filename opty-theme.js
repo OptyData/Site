@@ -81,6 +81,18 @@
       "--o-ink": b.ink, "--o-mute": b.mute, "--o-up": b.up, "--o-down": b.down, "--o-up-soft": b.upSoft, "--o-down-soft": b.downSoft,
       "--o-accent": d ? mixc(c[0], "#FFFFFF", .22) : mixc(c[0], "#000000", .12), "--o-accent2": d ? mixc(c[1], "#FFFFFF", .2) : c[1],
       "--o-accent3": c[2], "--o-glow": rgba(c[0], d ? .38 : .22), "--o-shadow": d ? "0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px rgba(0,0,0,.45)" : "0 1px 2px rgba(11,22,38,.06), 0 8px 24px rgba(11,22,38,.08)",
+      // the other pages' palettes (Index Insurance, KPI Tracker, Calendar, Home, Data Sources)
+      "--o-blue": d ? "#7EA2FF" : "#2456E0", "--o-blue-soft": d ? "rgba(126,162,255,.16)" : "#E6EDFF",
+      "--o-purple": d ? "#A993FF" : "#5B3BE0", "--o-purple-soft": d ? "rgba(169,147,255,.16)" : "#EEE9FF",
+      "--o-y": d ? "#F5C451" : "#A87600", "--o-y-soft": d ? "rgba(245,196,81,.15)" : "#FFF3D1",
+      "--o-orange": d ? "#FF9F4D" : "#B35300", "--o-orange-soft": d ? "rgba(255,159,77,.15)" : "#FFEBD8",
+      "--o-g-ink": d ? b.up : "#0E6B3A", "--o-y-ink": d ? "#F5C451" : "#7A5600", "--o-r-ink": d ? b.down : "#9B2419",
+      "--o-on-accent": d ? "#0B1626" : "#FFFFFF", "--o-wk": d ? "#0E1724" : mixc(b.soft, c[1], .05), "--o-shell": "transparent",
+      // the "spotlight / next up" boxes follow the mode too (they were always navy, which flipped the page from light to dark)
+      "--o-hero-a": d ? mixc("#0E1B2C", c[0], .28) : mixc("#FFFFFF", c[0], .16), "--o-hero-b": d ? mixc("#1A2D5C", c[1], .24) : mixc("#FFFFFF", c[1], .22),
+      "--o-hero-ink": d ? "#FFFFFF" : b.ink, "--o-hero-mute": d ? "#C9D4EA" : b.mute,
+      "--o-hero-chip": d ? "rgba(255,255,255,.14)" : "rgba(11,22,38,.07)", "--o-hero-line": d ? "rgba(255,255,255,.25)" : "rgba(11,22,38,.18)",
+      "--o-hero-btn": d ? "#FFFFFF" : b.ink, "--o-hero-btn-ink": d ? "#0E1B2C" : "#FFFFFF",
       "--o-head": "\"Bricolage Grotesque\",\"DM Sans\",system-ui,sans-serif", "--o-body": "\"DM Sans\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
     };
   }
@@ -102,7 +114,7 @@
   }
   var st = document.createElement("style"); st.id = "opty-theme-css";
   st.textContent =
-    "html{background:var(--o-bg)}" +
+    "html{background:var(--o-bg)}body{margin:0}" +
     "body{background:radial-gradient(1100px 620px at 8% -8%,var(--o-bg1),transparent 62%),radial-gradient(900px 560px at 102% 4%,var(--o-bg2),transparent 58%),radial-gradient(1000px 600px at 92% 100%,var(--o-bg3),transparent 60%),radial-gradient(900px 520px at 0% 96%,var(--o-bg4),transparent 58%),var(--o-bg);background-attachment:fixed;color:var(--o-ink);transition:background-color .4s}" +
     ":where(body>*:not(.opty-fall)){position:relative;z-index:1}" +
     ".opty-fall{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}" +
