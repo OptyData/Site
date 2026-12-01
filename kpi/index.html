@@ -82,20 +82,21 @@ h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em}h1{font-size:cla
 .combo{font-size:14px}
 .kpi-how summary{cursor:pointer;font-weight:700;font-size:13.5px}.kpi-how ul{margin:6px 0 0;padding-left:18px;font-size:13px;display:grid;gap:4px;color:var(--soft)}
 
+.stk-q{font-size:14px;letter-spacing:2px}.stk-kpi{font-size:12.5px;font-weight:600;line-height:1.3}
 </style>
 <div class="wrap">
   <header class="head"><div style="display:grid;gap:6px"><h1>📊 KPI Tracker</h1><span class="upd" id="upd"></span></div></header>
   <section class="card next" id="next"></section>
-  <section class="card"><h2>🧭 Two trackers, one view</h2>
+  <section class="card"><h2>🚦 How to read the stoplight</h2>
       <div class="legend2">
-        <div><b>Insurance price (options)</b><span>🟢 Rich · IV rank 60%+</span><span>🟡 Fair · 30–60%</span><span>🔴 Cheap · under 30%</span><span class="k">IV rank: where today's option prices sit in their 52-week range.</span></div>
-        <div><b>KPI emoji (fundamentals)</b><span>🚀 Beating the Street</span><span>⚖️ Mostly in line</span><span>⚠️ Miss risk</span><span class="k">From the last 4 quarters of earnings vs. estimates.</span></div>
+        <div><b>Earnings record</b><span>🟢 🚀 Beating the Street: beat estimates all 4 of the last 4 quarters</span><span>🟡 ⚖️ Mostly in line</span><span>🔴 ⚠️ Miss risk: missed 2+ of the last 4 quarters, or missed last quarter</span><span class="k">From each company's reported earnings per share vs. what analysts expected.</span></div>
+        <div><b>KPIs</b><span>✅ Named by Cboe for KPI contracts</span><span>👀 A metric worth watching</span><span class="k">Option insurance prices for these stocks are on the Index Insurance page.</span></div>
       </div></section>
   <section style="display:grid;gap:12px">
-    <div class="head"><h2>🏢 Index leaders and KPI companies</h2><span class="upd">👆 Tap a stock for its insurance price and KPIs</span></div>
+    <div class="head"><h2>🏢 Index leaders and KPI companies</h2><span class="upd">👆 Tap a stock for its KPIs and earnings record</span></div>
     <div class="filters" id="filters" role="group" aria-label="Filter stocks">
       <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="named" aria-pressed="false">✅ KPI contracts</button>
-      <button class="chip" data-f="rich" aria-pressed="false">🟢 Rich insurance</button><button class="chip" data-f="rocket" aria-pressed="false">🚀 Beating</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
+      <button class="chip" data-f="rocket" aria-pressed="false">🟢 Beating</button><button class="chip" data-f="cruise" aria-pressed="false">🟡 In line</button><button class="chip" data-f="bump" aria-pressed="false">🔴 Miss risk</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
     <div class="stks" id="grid"></div>
   </section>
   <section class="card"><h2>📡 KPI radar</h2><div style="overflow-x:auto"><table class="radar" id="radar"></table></div></section>
@@ -194,17 +195,39 @@ function bindIns(root, openSheet) {
 }
 
 const $=id=>document.getElementById(id);let filt="all";
+
+/* 2026-12: KPI cards show earnings + KPIs only; the stoplight is the earnings record */
+const EL = {rocket: {e: "🟢", c: "var(--g)", s: "var(--g-soft)"}, cruise: {e: "🟡", c: "var(--y)", s: "var(--y-soft)"}, bump: {e: "🔴", c: "var(--r)", s: "var(--r-soft)"}};
+const qMarks = s => s.eps.slice(-4).map(q => q.a > q.e ? "✅" : q.a === q.e ? "➖" : "❌").join("");
+function kpiTile(s) {
+  const B = beatOf(s), L = EL[B.k], k = s.kpis[0];
+  return `<button class="stk" style="--c:${L.c}" data-stk="${s.sym}" aria-label="${s.sym}: ${B.n}. Tap for KPIs and earnings record">
+    <span class="stk-top"><b>${s.sym}</b><span class="stk-e" title="${B.n}">${L.e}</span><span class="stk-e" title="${B.n}">${B.e}</span></span>
+    <span class="stk-name">${s.name} · $${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</span>
+    <span class="stk-ivr"><span>${B.n}</span><b>${B.beats}/4 beats</b></span>
+    <span class="stk-q" title="Last 4 quarters, oldest first">${qMarks(s)}</span>
+    <span class="stk-kpi">${k.ic} ${k.m} ${k.st === "named" ? "✅" : "👀"}</span>
+    <span class="stk-foot">${soon(s) ? `<b class="soon">⚡ Earnings ${daysUntil(s.earn) === 0 ? "today" : "in " + daysUntil(s.earn) + "d"}</b>` : `<span>📅 ${shortDate(s.earn)}</span>`}</span>
+  </button>`;
+}
+function kpiSheet(s) {
+  const B = beatOf(s), L = EL[B.k];
+  return `<div class="ins"><span class="tag" style="background:${L.s};color:${L.c}">${L.e} ${B.e} ${B.n} · ${B.beats}/4 beats</span>
+    <h2 id="sTitle">${s.sym} · ${s.name}</h2><p class="k">$${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
+    <p class="earn">${earnLine(s)}</p>
+    <div class="kpibox">${kpiPanel(s).replace(/<p class="combo">[\s\S]*?<\/p>/, "")}</div></div>`;
+}
 function render(){
-  $("upd").textContent=INS.updated?`💲 Updated ${INS.updated} ET · options from Alpaca, earnings from Nasdaq`:`💲 Snapshot: Robinhood data, ${shortDate(INS.asof)} close${INS.collected?" · collected "+shortDate(INS.collected):""}`;
+  $("upd").textContent=INS.updated?`💲 Updated ${INS.updated} ET · earnings from Nasdaq`:`💲 Snapshot: Robinhood data, ${shortDate(INS.asof)} close${INS.collected?" · collected "+shortDate(INS.collected):""}`;
   const up=INS.stocks.filter(s=>daysUntil(s.earn)>=0).sort((a,b)=>a.earn.localeCompare(b.earn))[0];
-  if(up){const B=beatOf(up),L=INSL[ivLight(up.ivr)],k=up.kpis[0];
+  if(up){const B=beatOf(up),L=EL[B.k],k=up.kpis[0];
     $("next").innerHTML=`<span class="tag" style="background:var(--o-hero-chip,rgba(255,255,255,.14))">⏭️ Next KPI moment</span><h2>${up.sym} ${k.ic} ${k.m}</h2><p>${earnLine(up)}</p>
-    <p class="k">${B.e} ${B.n} (${B.beats}/4 beats) · ${L.e} ${L.n} insurance, IV rank ${pct(up.ivr)}${k.st==="named"?" · ✅ named by Cboe for KPI contracts":""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${up.sym}">📊 View ${up.sym} KPIs</button>`}
-  const L=INS.stocks.filter(s=>filt==="all"||(filt==="named"&&s.kpis.some(k=>k.st==="named"))||(filt==="rich"&&ivLight(s.ivr)==="g")||(filt==="rocket"&&beatOf(s).k==="rocket")||(filt==="soon"&&soon(s)));
-  $("grid").innerHTML=L.map(stockTile).join("")||'<p class="upd">Nothing matches this filter right now.</p>';
-  $("radar").innerHTML=`<tr><th>Stock</th><th>KPIs</th><th>Track record</th><th>Insurance</th><th>Next report</th></tr>`+INS.stocks.map(s=>{const B=beatOf(s),Li=INSL[ivLight(s.ivr)];
-    return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td class="em">${Li.e} <span class="k" style="display:inline">${pct(s.ivr)}</span></td><td>${shortDate(s.earn)}</td></tr>`}).join("")}
-function openSheet(sym,opener){const s=INS.stocks.find(x=>x.sym===sym);if(!s)return;$("sbody").innerHTML=insPanel(s);$("ov").hidden=false;document.body.style.overflow="hidden";
+    <p class="k">${L.e} ${B.e} ${B.n} (${B.beats}/4 beats)${k.st==="named"?" · ✅ named by Cboe for KPI contracts":""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${up.sym}">📊 View ${up.sym} KPIs</button>`}
+  const L=INS.stocks.filter(s=>filt==="all"||(filt==="named"&&s.kpis.some(k=>k.st==="named"))||(["rocket","cruise","bump"].includes(filt)&&beatOf(s).k===filt)||(filt==="soon"&&soon(s)));
+  $("grid").innerHTML=L.map(kpiTile).join("")||'<p class="upd">Nothing matches this filter right now.</p>';
+  $("radar").innerHTML=`<tr><th>Stock</th><th>KPIs</th><th>Earnings record</th><th>Next report</th></tr>`+INS.stocks.map(s=>{const B=beatOf(s),Li=INSL[ivLight(s.ivr)];
+    return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${EL[B.k].e} ${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td>${shortDate(s.earn)}</td></tr>`}).join("")}
+function openSheet(sym,opener){const s=INS.stocks.find(x=>x.sym===sym);if(!s)return;$("sbody").innerHTML=kpiSheet(s);$("ov").hidden=false;document.body.style.overflow="hidden";
   const b=document.querySelector(`#sbody [data-kpi="${sym}"]`);if(b)b.click();$("sx").focus();$("ov")._opener=opener}
 function close(){$("ov").hidden=true;document.body.style.overflow="";$("ov")._opener?.focus()}
 bindIns(document.querySelector(".wrap"),openSheet);
