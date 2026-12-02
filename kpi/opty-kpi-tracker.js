@@ -118,7 +118,6 @@ function kpiTile(s) {
     <span class="stk-name">${s.name} \u00b7 $${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</span>
     <span class="stk-ivr"><span>${B.n}</span><b>${B.beats}/4 beats</b></span>
     <span class="stk-q" title="Last 4 quarters, oldest first">${qMarks(s)}</span>
-    <span class="stk-kpi">${k.ic} ${k.m} ${k.st === "named" ? "\u2705" : "\ud83d\udc40"}</span>
     <span class="stk-foot">${soon(s) ? `<b class="soon">\u26a1 Earnings ${daysUntil(s.earn) === 0 ? "today" : "in " + daysUntil(s.earn) + "d"}</b>` : `<span>\ud83d\udcc5 ${shortDate(s.earn)}</span>`}</span>
   </button>`;
 }
