@@ -1,0 +1,23 @@
+{
+ "asof": "2026-12-03T15:03-05:00",
+ "overall": "exhaustion",
+ "name": "Exhaustion Watch",
+ "emoji": "\ud83d\udfe0",
+ "idx": {
+  "SPY": {
+   "stage": "exhaustion",
+   "name": "Exhaustion Watch",
+   "since": "2026-11-23"
+  },
+  "QQQ": {
+   "stage": "exhaustion",
+   "name": "Exhaustion Watch",
+   "since": "2026-11-23"
+  },
+  "DIA": {
+   "stage": "exhaustion",
+   "name": "Exhaustion Watch",
+   "since": "2026-11-23"
+  }
+ }
+}
