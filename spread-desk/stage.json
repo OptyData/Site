@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-03T15:20-05:00",
+ "asof": "2026-12-03T15:37-05:00",
  "overall": "calm",
  "name": "Calm",
  "emoji": "\ud83d\udfe2",
@@ -15,9 +15,9 @@
    "since": "2026-12-02"
   },
   "DIA": {
-   "stage": "calm",
-   "name": "Calm",
-   "since": "2026-12-02"
+   "stage": "bounce",
+   "name": "Active Bounce",
+   "since": "2026-11-25"
   }
  }
 }
