@@ -92,7 +92,8 @@
     "fear": false,
     "expiry": false,
     "breakout": false
-   }
+   },
+   "conf": "Low"
   },
   "QQQ": {
    "stage": "calm",
@@ -181,7 +182,8 @@
     "fear": false,
     "expiry": false,
     "breakout": false
-   }
+   },
+   "conf": "Low"
   },
   "DIA": {
    "stage": "bounce",
@@ -270,7 +272,9 @@
     "fear": true,
     "expiry": false,
     "breakout": false
-   }
+   },
+   "conf": "Low"
   }
- }
+ },
+ "conf": "Low"
 }
