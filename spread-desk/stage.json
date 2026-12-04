@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-04T13:40-05:00",
+ "asof": "2026-12-04T14:40-05:00",
  "overall": "calm",
  "name": "Calm",
  "emoji": "\ud83d\udfe2",
@@ -11,9 +11,9 @@
    "since": "2026-12-02",
    "num": 1,
    "meters": {
-    "calm": 1.8,
+    "calm": 2.3,
     "warning": 9.7,
-    "crash": 3.6,
+    "crash": 3.3,
     "exhaustion": 0.0,
     "bounce": 0.0
    },
@@ -35,7 +35,7 @@
      5.1,
      5.7,
      5.3,
-     1.8
+     2.3
     ],
     "warning": [
      10.0,
@@ -59,7 +59,7 @@
      3.3,
      3.3,
      3.3,
-     3.6
+     3.3
     ],
     "exhaustion": [
      0.0,
@@ -85,6 +85,13 @@
      0.0,
      0.0
     ]
+   },
+   "sig": {
+    "drop": true,
+    "dealers": false,
+    "fear": false,
+    "expiry": false,
+    "breakout": false
    }
   },
   "QQQ": {
@@ -93,9 +100,9 @@
    "since": "2026-12-02",
    "num": 1,
    "meters": {
-    "calm": 2.0,
+    "calm": 2.7,
     "warning": 9.7,
-    "crash": 3.6,
+    "crash": 3.3,
     "exhaustion": 0.0,
     "bounce": 0.0
    },
@@ -117,7 +124,7 @@
      5.8,
      6.2,
      5.6,
-     2.0
+     2.7
     ],
     "warning": [
      10.0,
@@ -141,7 +148,7 @@
      3.3,
      3.3,
      3.3,
-     3.6
+     3.3
     ],
     "exhaustion": [
      0.0,
@@ -167,6 +174,13 @@
      0.0,
      0.0
     ]
+   },
+   "sig": {
+    "drop": true,
+    "dealers": false,
+    "fear": false,
+    "expiry": false,
+    "breakout": false
    }
   },
   "DIA": {
@@ -175,9 +189,9 @@
    "since": "2026-11-25",
    "num": 5,
    "meters": {
-    "calm": 2.7,
+    "calm": 3.1,
     "warning": 9.5,
-    "crash": 2.9,
+    "crash": 2.7,
     "exhaustion": 0.0,
     "bounce": 10.0
    },
@@ -199,7 +213,7 @@
      4.5,
      5.8,
      5.2,
-     2.7
+     3.1
     ],
     "warning": [
      10.0,
@@ -223,7 +237,7 @@
      3.1,
      2.4,
      2.1,
-     2.9
+     2.7
     ],
     "exhaustion": [
      0.0,
@@ -249,6 +263,13 @@
      10.0,
      10.0
     ]
+   },
+   "sig": {
+    "drop": false,
+    "dealers": false,
+    "fear": true,
+    "expiry": false,
+    "breakout": false
    }
   }
  }
