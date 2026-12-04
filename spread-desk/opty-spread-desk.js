@@ -554,6 +554,8 @@ const stDay = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {mont
 let STG = null;
 const STO = ["calm", "warning", "crash", "exhaustion", "bounce"];
 const STS = {calm: "Calm", warning: "Warning", crash: "Crash", exhaustion: "Tiring", bounce: "Bounce"};
+/* 2026-12-04: big-picture confidence (High / Medium / Low), e.g. "Low Confidence Bounce" */
+const stName = (c, k) => (c ? c + " Confidence " : "") + STS[k];
 const stArrow = d => d == null || Math.abs(d) < 0.05 ? `<span class="ar flat">\u25b6 0.0</span>` : d > 0 ? `<span class="ar up">\u25b2 ${d.toFixed(1)}</span>` : `<span class="ar down">\u25bc ${Math.abs(d).toFixed(1)}</span>`;
 /* intraday "Today" mood (2026-12-03): intraday.json, every 15 min over the last 30 min; same names as the big picture (2026-12-04) */
 const ITO = ["calm", "pressure", "flush", "tiring", "reversal"];
@@ -576,10 +578,10 @@ const SGI = [["drop", "Drop"], ["selling", "Selling"], ["lows", "Lows"], ["fadin
 const stSigs = (r, L) => r.sig ? `<div class="sigs">${L.map(([k, w]) => `<span class="sg ${r.sig[k] ? "on" : ""}" title="${w}: ${r.sig[k] ? "on" : "off"}"><i></i>${w}</span>`).join("")}</div>` : "";
 function openStages(opener) {
   const st = STG, td = TDY; if (!st || !st.idx) return;
-  $("sbody").innerHTML = `<div class="ins"><span class="tag" style="background:color-mix(in srgb,${STC[st.overall]} 18%,var(--card));color:var(--ink)">Market stage ${st.num || STO.indexOf(st.overall) + 1} \u00b7 ${STS[st.overall]}</span>
+  $("sbody").innerHTML = `<div class="ins"><span class="tag" style="background:color-mix(in srgb,${STC[st.overall]} 18%,var(--card));color:var(--ink)">Market stage ${st.num || STO.indexOf(st.overall) + 1} \u00b7 ${stName(st.conf, st.overall)}</span>
     <h2 id="sTitle">Index stages</h2>
-    <p class="istg-key">The three index stages make up the market stage. Stages: 1 Calm \u00b7 2 Warning \u00b7 3 Crash \u00b7 4 Tiring \u00b7 5 Bounce. <b>Big picture</b> (days to weeks, checked hourly): \u25b2\u25bc change since yesterday. <b>Today</b> (intraday, every 15 minutes over the last 30): \u25b2\u25bc change since the last reading. Each meter runs 0\u201310; 10 means that stage is active. A lit circle means that part is happening now.</p>
-    <div class="istg">${Object.entries(st.idx).map(([k, v]) => { const t = td && td.idx && td.idx[k]; return `<div class="ic" style="--sc:${STC[v.stage]}"><div class="row"><b class="ixn">${k}</b></div><div class="half" style="--hc:${STC[v.stage]}"><div class="row"><span class="istg-key"><b>Big picture</b></span><span class="nm">${STS[v.stage]} since ${stDay(v.since)}</span></div>${v.meters ? stThermos(v) : ""}</div>${t ? `<div class="half" style="--hc:${ITC[t.stage]}"><div class="row"><span class="istg-key"><b>Today</b></span><span class="nm">${ITS[t.stage]} ${tdAt(td, t)}</span></div>${t.meters ? stThermos(t, ITO, ITS, ITC) : ""}</div>` : ""}</div>`; }).join("")}</div></div>`;
+    <p class="istg-key">The three index stages make up the market stage. Stages: 1 Calm \u00b7 2 Warning \u00b7 3 Crash \u00b7 4 Tiring \u00b7 5 Bounce. <b>Big picture</b> (days to weeks, checked hourly): \u25b2\u25bc change since yesterday. <b>Today</b> (intraday, every 15 minutes over the last 30): \u25b2\u25bc change since the last reading. Each meter runs 0\u201310; 10 means that stage is active. Big-picture stages carry a confidence: High, Medium or Low. A lit circle means that part is happening now.</p>
+    <div class="istg">${Object.entries(st.idx).map(([k, v]) => { const t = td && td.idx && td.idx[k]; return `<div class="ic" style="--sc:${STC[v.stage]}"><div class="row"><b class="ixn">${k}</b></div><div class="half" style="--hc:${STC[v.stage]}"><div class="row"><span class="istg-key"><b>Big picture</b></span><span class="nm">${stName(v.conf, v.stage)} since ${stDay(v.since)}</span></div>${v.meters ? stThermos(v) : ""}</div>${t ? `<div class="half" style="--hc:${ITC[t.stage]}"><div class="row"><span class="istg-key"><b>Today</b></span><span class="nm">${ITS[t.stage]} ${tdAt(td, t)}</span></div>${t.meters ? stThermos(t, ITO, ITS, ITC) : ""}</div>` : ""}</div>`; }).join("")}</div></div>`;
   $("ov").hidden = false; document.body.style.overflow = "hidden"; $("sx").focus(); $("ov")._opener = opener;
 }
 function renderStage(st) {
@@ -587,7 +589,7 @@ function renderStage(st) {
   if (!el || !st || !st.idx || !st.name) return;
   STG = st;
   el.style.setProperty("--stc", STC[st.overall] || "var(--line)");
-  el.innerHTML = `<div class="st-top"><span class="st-e">${st.emoji || ""}</span><span><span class="st-k">Big picture</span><b>Market stage${st.num ? " " + st.num : ""}</b><span class="st-n">${STS[st.overall]}</span></span></div><div class="st-idx">${Object.entries(st.idx).map(([k, v]) => `<span><span class="dot" style="background:${STC[v.stage] || "var(--line)"}"></span><strong>${k}</strong> ${STS[v.stage]} <span class="st-at">since ${stDay(v.since)}</span></span>`).join("")}</div><span class="st-go">\ud83d\udcca Index stages \u203a</span>`;
+  el.innerHTML = `<div class="st-top"><span class="st-e">${st.emoji || ""}</span><span><span class="st-k">Big picture</span><b>Market stage${st.num ? " " + st.num : ""}</b><span class="st-n">${stName(st.conf, st.overall)}</span></span></div><div class="st-idx">${Object.entries(st.idx).map(([k, v]) => `<span><span class="dot" style="background:${STC[v.stage] || "var(--line)"}"></span><strong>${k}</strong> ${stName(v.conf, v.stage)} <span class="st-at">since ${stDay(v.since)}</span></span>`).join("")}</div><span class="st-go">\ud83d\udcca Index stages \u203a</span>`;
   if (!el._bound) { el._bound = true; el.addEventListener("click", () => openStages(el)); }
   el.hidden = false;
   const box = el.closest("section"); if (box) box.hidden = false;
