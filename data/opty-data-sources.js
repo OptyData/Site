@@ -1,7 +1,7 @@
 /* Opty Data Sources custom element. Tag: opty-data-sources. Reads ../status/status.json and ../data.json */
 (function(){
 if(customElements.get("opty-data-sources"))return;
-var SRC=(document.currentScript&&document.currentScript.src)||"https://data.optydata.com/data/opty-data-sources.js";
+var SRC=(document.currentScript&&document.currentScript.src)||"https://optydata.com/data/opty-data-sources.js";
 if(!window.OptyTheme&&!document.getElementById("opty-theme-js")){var ts=document.createElement("script");ts.id="opty-theme-js";ts.src=new URL("/opty-theme.js",SRC).href;document.head.appendChild(ts);}
 var STATUS_URL=new URL("../status/status.json",SRC).href, BOARD_URL=new URL("../data.json",SRC).href;
 var CSS=`
