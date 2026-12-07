@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T10:45",
+ "asof": "2026-12-07T11:00",
  "date": "2026-12-07",
  "overall": "pressure",
  "name": "Warning",
@@ -10,43 +10,48 @@
    "stage": "pressure",
    "name": "Warning",
    "num": 2,
-   "asof": "2026-12-07T10:45",
+   "asof": "2026-12-07T11:00",
    "meters": {
+    "calm": 5.8,
+    "pressure": 10.0,
+    "flush": 4.1,
+    "tiring": 0.0,
+    "reversal": 0.0
+   },
+   "prev": {
     "calm": 6.4,
     "pressure": 10.0,
     "flush": 4.0,
     "tiring": 0.0,
     "reversal": 0.0
    },
-   "prev": {
-    "calm": 6.5,
-    "pressure": 10.0,
-    "flush": 3.9,
-    "tiring": 0.0,
-    "reversal": 0.0
-   },
    "hist": {
     "calm": [
-     7.2,
-     7.1,
-     6.4
+     7.5,
+     7.7,
+     6.5,
+     5.8
     ],
     "pressure": [
-     6.9,
-     7.8,
+     6.3,
+     3.6,
+     10.0,
      10.0
     ],
     "flush": [
-     0.4,
-     0.9,
-     4.0
+     2.8,
+     0.8,
+     3.9,
+     4.1
     ],
     "tiring": [
+     0.0,
      0.0,
      0.0,
      0.0
     ],
     "reversal": [
+     0.0,
      0.0,
      0.0,
      0.0
@@ -64,46 +69,51 @@
    "stage": "pressure",
    "name": "Warning",
    "num": 2,
-   "asof": "2026-12-07T10:45",
+   "asof": "2026-12-07T11:00",
    "meters": {
+    "calm": 5.5,
+    "pressure": 10.0,
+    "flush": 1.5,
+    "tiring": 1.6,
+    "reversal": 0.1
+   },
+   "prev": {
     "calm": 6.1,
     "pressure": 10.0,
     "flush": 1.0,
     "tiring": 1.6,
     "reversal": 0.2
    },
-   "prev": {
-    "calm": 6.1,
-    "pressure": 10.0,
-    "flush": 1.1,
-    "tiring": 1.5,
-    "reversal": 0.3
-   },
    "hist": {
     "calm": [
-     6.7,
-     6.7,
-     6.1
+     6.4,
+     7.0,
+     6.1,
+     5.5
     ],
     "pressure": [
-     3.6,
+     3.4,
+     3.4,
      10.0,
      10.0
     ],
     "flush": [
-     0.1,
-     0.5,
-     1.0
+     2.7,
+     0.2,
+     1.1,
+     1.5
     ],
     "tiring": [
-     2.0,
-     1.7,
+     0.0,
+     1.9,
+     1.5,
      1.6
     ],
     "reversal": [
-     1.1,
-     0.4,
-     0.2
+     1.0,
+     1.2,
+     0.3,
+     0.1
     ]
    },
    "sig": {
@@ -118,16 +128,16 @@
    "stage": "pressure",
    "name": "Warning",
    "num": 2,
-   "asof": "2026-12-07T10:45",
+   "asof": "2026-12-07T11:00",
    "meters": {
-    "calm": 1.4,
+    "calm": 5.5,
     "pressure": 10.0,
-    "flush": 5.5,
+    "flush": 3.6,
     "tiring": 0.0,
     "reversal": 0.0
    },
    "prev": {
-    "calm": 1.5,
+    "calm": 1.4,
     "pressure": 10.0,
     "flush": 5.5,
     "tiring": 0.0,
@@ -135,26 +145,31 @@
    },
    "hist": {
     "calm": [
-     7.4,
-     6.7,
-     1.4
+     8.8,
+     7.6,
+     1.5,
+     5.5
     ],
     "pressure": [
-     6.0,
-     7.4,
+     4.5,
+     5.8,
+     10.0,
      10.0
     ],
     "flush": [
      2.5,
-     2.9,
-     5.5
+     2.5,
+     5.5,
+     3.6
     ],
     "tiring": [
+     0.0,
      0.0,
      0.0,
      0.0
     ],
     "reversal": [
+     0.0,
      0.0,
      0.0,
      0.0
