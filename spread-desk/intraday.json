@@ -1,56 +1,61 @@
 {
- "asof": "2026-12-07T10:15",
+ "asof": "2026-12-07T10:30",
  "date": "2026-12-07",
- "overall": "calm",
- "name": "Calm",
- "emoji": "\ud83d\udfe2",
- "num": 1,
+ "overall": "pressure",
+ "name": "Warning",
+ "emoji": "\ud83d\udfe1",
+ "num": 2,
  "idx": {
   "SPY": {
-   "stage": "calm",
-   "name": "Calm",
-   "num": 1,
-   "asof": "2026-12-07T10:15",
+   "stage": "pressure",
+   "name": "Warning",
+   "num": 2,
+   "asof": "2026-12-07T10:30",
    "meters": {
+    "calm": 6.5,
+    "pressure": 10.0,
+    "flush": 3.9,
+    "tiring": 0.0,
+    "reversal": 0.0
+   },
+   "prev": {
     "calm": 7.1,
     "pressure": 7.8,
     "flush": 0.9,
     "tiring": 0.0,
     "reversal": 0.0
    },
-   "prev": {
-    "calm": 7.7,
-    "pressure": 3.6,
-    "flush": 0.8,
-    "tiring": 0.0,
-    "reversal": 0.0
-   },
    "hist": {
     "calm": [
-     7.2,
-     7.1
+     7.5,
+     7.7,
+     6.5
     ],
     "pressure": [
-     6.9,
-     7.8
+     6.3,
+     3.6,
+     10.0
     ],
     "flush": [
-     0.4,
-     0.9
+     2.8,
+     0.8,
+     3.9
     ],
     "tiring": [
+     0.0,
      0.0,
      0.0
     ],
     "reversal": [
      0.0,
+     0.0,
      0.0
     ]
    },
    "sig": {
-    "drop": false,
+    "drop": true,
     "selling": true,
-    "lows": false,
+    "lows": true,
     "fading": false,
     "rebound": false
    }
@@ -59,41 +64,46 @@
    "stage": "pressure",
    "name": "Warning",
    "num": 2,
-   "asof": "2026-12-07T10:15",
+   "asof": "2026-12-07T10:30",
    "meters": {
+    "calm": 6.1,
+    "pressure": 10.0,
+    "flush": 1.1,
+    "tiring": 1.5,
+    "reversal": 0.3
+   },
+   "prev": {
     "calm": 6.7,
     "pressure": 10.0,
     "flush": 0.5,
     "tiring": 1.7,
     "reversal": 0.4
    },
-   "prev": {
-    "calm": 7.0,
-    "pressure": 3.4,
-    "flush": 0.2,
-    "tiring": 1.9,
-    "reversal": 1.2
-   },
    "hist": {
     "calm": [
-     6.7,
-     6.7
+     6.4,
+     7.0,
+     6.1
     ],
     "pressure": [
-     3.6,
+     3.4,
+     3.4,
      10.0
     ],
     "flush": [
-     0.1,
-     0.5
+     2.7,
+     0.2,
+     1.1
     ],
     "tiring": [
-     2.0,
-     1.7
+     0.0,
+     1.9,
+     1.5
     ],
     "reversal": [
-     1.1,
-     0.4
+     1.0,
+     1.2,
+     0.3
     ]
    },
    "sig": {
@@ -105,48 +115,53 @@
    }
   },
   "DIA": {
-   "stage": "calm",
-   "name": "Calm",
-   "num": 1,
-   "asof": "2026-12-07T10:15",
+   "stage": "pressure",
+   "name": "Warning",
+   "num": 2,
+   "asof": "2026-12-07T10:30",
    "meters": {
+    "calm": 1.5,
+    "pressure": 10.0,
+    "flush": 5.5,
+    "tiring": 0.0,
+    "reversal": 0.0
+   },
+   "prev": {
     "calm": 6.7,
     "pressure": 7.4,
     "flush": 2.9,
     "tiring": 0.0,
     "reversal": 0.0
    },
-   "prev": {
-    "calm": 7.6,
-    "pressure": 5.8,
-    "flush": 2.5,
-    "tiring": 0.0,
-    "reversal": 0.0
-   },
    "hist": {
     "calm": [
-     7.4,
-     6.7
+     8.8,
+     7.6,
+     1.5
     ],
     "pressure": [
-     6.0,
-     7.4
+     4.5,
+     5.8,
+     10.0
     ],
     "flush": [
      2.5,
-     2.9
+     2.5,
+     5.5
     ],
     "tiring": [
+     0.0,
      0.0,
      0.0
     ],
     "reversal": [
      0.0,
+     0.0,
      0.0
     ]
    },
    "sig": {
-    "drop": false,
+    "drop": true,
     "selling": true,
     "lows": true,
     "fading": false,
