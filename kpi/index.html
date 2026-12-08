@@ -98,6 +98,7 @@ h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em}h1{font-size:cla
       <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="named" aria-pressed="false">✅ KPI contracts</button>
       <button class="chip" data-f="fire" aria-pressed="false">🔥 On fire</button><button class="chip" data-f="rocket" aria-pressed="false">🚀 Beating</button><button class="chip" data-f="cruise" aria-pressed="false">🤙 In line</button><button class="chip" data-f="bump" aria-pressed="false">⚠️ Miss risk</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
     <div class="stks" id="grid"></div>
+    <div class="kx" id="kx" hidden></div>
   </section>
   <section class="card"><h2>📡 KPI radar</h2><div style="overflow-x:auto"><table class="radar" id="radar"></table></div></section>
   <p class="foot">🎨 A data-analysis art project for entertainment and education. Not investment advice and not a recommendation to buy or sell anything. KPI contracts were approved by the SEC in October 2026; Cboe hasn't published the full list of 23 companies, so metrics marked 👀 are ones to watch, not confirmed contracts.</p>
@@ -200,16 +201,48 @@ const $=id=>document.getElementById(id);let filt="all";
 /* 2026-12: KPI cards show earnings + KPIs only; the stoplight is the earnings record */
 const EL = {rocket: {e: "🟢", c: "var(--g)", s: "var(--g-soft)"}, cruise: {e: "🟡", c: "var(--y)", s: "var(--y-soft)"}, bump: {e: "🔴", c: "var(--r)", s: "var(--r-soft)"}};
 const qMarks = s => s.eps.slice(-4).map(q => q.a > q.e ? "✅" : q.a === q.e ? "➖" : "❌").join("");
+/* 2026-12-08: flip cards. Front: symbol, full name, the earnings emoji, beats out of 4.
+   Back: everything else + "View KPIs", which opens that stock's KPI list under the grid. */
+const KF = {}; let KX = null;
 function kpiTile(s) {
-  const B = beatOf(s), L = EL[B.k], k = s.kpis[0];
-  return `<button class="stk" style="--c:var(--line)" data-stk="${s.sym}" aria-label="${s.sym}: ${B.n}. Tap for KPIs and earnings record">
-    <span class="stk-top"><b>${s.sym}</b><span class="stk-e" title="${B.n}">${B.e}</span></span>
-    <span class="stk-name">${s.name} · $${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</span>
-    <span class="stk-ivr"><span>${B.n}</span><b>${B.beats}/4 beats</b></span>
-    <span class="stk-q" title="Last 4 quarters, oldest first">${qMarks(s)}</span>
-    <span class="stk-foot">${soon(s) ? `<b class="soon">⚡ Earnings ${daysUntil(s.earn) === 0 ? "today" : "in " + daysUntil(s.earn) + "d"}</b>` : `<span>📅 ${shortDate(s.earn)}</span>`}</span>
-  </button>`;
+  const B = beatOf(s), k = s.kpis[0], on = !!KF[s.sym];
+  return `<div class="flip kf" data-kf="${s.sym}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${s.sym}: ${B.n}, ${B.beats} of 4 beats. Tap to flip.">
+    <div class="inner"><div class="face front" aria-hidden="${on}">
+      <b class="ksym">${s.sym}</b>
+      <span class="kname">${s.name}</span>
+      <span class="kemo" title="${B.n}">${B.e}</span>
+      <span class="kbig num">${B.beats}<small>/4</small></span>
+      <span class="hint">Tap to flip</span></div>
+    <div class="face back" aria-hidden="${!on}">
+      <div class="kbt"><b>${s.sym}</b><span class="num">$${s.price.toLocaleString(undefined, {maximumFractionDigits: 2})}</span></div>
+      <span class="kbn">${B.e} ${B.n}</span>
+      <span class="k">${B.d}</span>
+      <span class="stk-q" title="Last 4 quarters, oldest first">${qMarks(s)}</span>
+      <span class="kbl">${k ? `${k.ic} ${k.m}` : ""}</span>
+      <span class="stk-foot">${soon(s) ? `<b class="soon">⚡ Earnings ${daysUntil(s.earn) === 0 ? "today" : "in " + daysUntil(s.earn) + "d"}</b>` : `<span>📅 ${shortDate(s.earn)}</span>`}</span>
+      <button class="kpibtn kvb" data-kx="${s.sym}" tabindex="${on ? 0 : -1}" aria-expanded="${KX === s.sym}">${KX === s.sym ? "🔼 Hide KPIs" : "📊 View KPIs"}</button>
+    </div></div></div>`;
 }
+function renderKx() {
+  const box = $("kx"), s = KX && INS.stocks.find(x => x.sym === KX);
+  if (!s) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="kxh"><h3>${s.sym} · ${s.name} KPIs</h3><button class="kxc" data-kxc="1" aria-label="Close the KPI list">✕</button></div>
+    <p class="earn">${earnLine(s)}</p><div class="kpibox">${kpiPanel(s).replace(/<p class="combo">[\s\S]*?<\/p>/, "")}</div>`;
+}
+function flipK(c) {
+  const on = c.getAttribute("aria-pressed") !== "true"; c.setAttribute("aria-pressed", String(on)); KF[c.dataset.kf] = on;
+  c.querySelector(".front").setAttribute("aria-hidden", String(on)); c.querySelector(".back").setAttribute("aria-hidden", String(!on));
+  c.querySelectorAll(".back button").forEach(b => { b.tabIndex = on ? 0 : -1; });
+}
+(function () {
+  const st = document.createElement("style");
+  st.textContent = ".flip{perspective:1100px;cursor:pointer;border-radius:18px;outline:none;-webkit-tap-highlight-color:transparent}.flip:focus-visible{box-shadow:0 0 0 3px var(--blue)}.flip .inner{display:grid;height:100%;transition:transform .6s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}.flip[aria-pressed=true] .inner{transform:rotateY(180deg)}.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:0 8px 20px rgba(14,27,44,.06)}.flip .back{transform:rotateY(180deg)}@media (prefers-reduced-motion:reduce){.flip .inner{transition:none}}"
+    + ".kf .front{align-items:center;text-align:center;justify-content:center}.ksym{font-family:var(--head,inherit);font-size:22px;font-weight:800}.kname{font-size:13px;color:var(--soft)}.kemo{font-size:44px;line-height:1.15}.kbig{font-family:var(--head,inherit);font-size:30px;font-weight:800}.kbig small{font-size:15px;color:var(--soft);font-weight:700}.kf .hint{font-size:12px;color:var(--soft);margin-top:auto}"
+    + ".kbt{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.kbt b{font-size:17px}.kbt span{font-size:13px;color:var(--soft)}.kbn{font-weight:700;font-size:14px}.kf .back .k{font-size:12.5px;line-height:1.35}.kbl{font-size:13px}.kvb{margin-top:auto;width:100%}"
+    + ".kx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:grid;gap:10px;margin-top:12px}.kxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.kxh h3{margin:0;font-size:18px}.kxc{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:32px;height:32px;cursor:pointer;font:inherit}";
+  document.head.appendChild(st);
+})();
 function kpiSheet(s) {
   const B = beatOf(s), L = EL[B.k];
   return `<div class="ins"><span class="tag" style="background:var(--bg);color:var(--ink)">${B.e} ${B.n} · ${B.beats}/4 beats</span>
@@ -230,6 +263,13 @@ function render(){
 function openSheet(sym,opener){const s=INS.stocks.find(x=>x.sym===sym);if(!s)return;$("sbody").innerHTML=kpiSheet(s);$("ov").hidden=false;document.body.style.overflow="hidden";
   const b=document.querySelector(`#sbody [data-kpi="${sym}"]`);if(b)b.click();$("sx").focus();$("ov")._opener=opener}
 function close(){$("ov").hidden=true;document.body.style.overflow="";$("ov")._opener?.focus()}
+$("grid").addEventListener("click", e => {
+  const v = e.target.closest("[data-kx]");
+  if (v) { e.stopPropagation(); KX = KX === v.dataset.kx ? null : v.dataset.kx; render(); renderKx(); if (KX) $("kx").scrollIntoView({behavior: "smooth", block: "nearest"}); return; }
+  const c = e.target.closest("[data-kf]"); if (c) flipK(c);
+});
+$("grid").addEventListener("keydown", e => { const c = e.target.closest && e.target.closest("[data-kf]"); if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); flipK(c); } });
+$("kx").addEventListener("click", e => { if (e.target.closest("[data-kxc]")) { KX = null; render(); renderKx(); } });
 bindIns(document.querySelector(".wrap"),openSheet);
 document.querySelector(".wrap").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-stk]");if(r&&e.key==="Enter")openSheet(r.dataset.stk,r)});
 $("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filt=b.dataset.f;document.querySelectorAll("#filters .chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));render()});
