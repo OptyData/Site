@@ -57,12 +57,27 @@ function vixMeter(v) {
     <div class="vixm-lab"><span>\ud83d\udd34 Cheap \u00b7 under 12</span><span>\ud83d\udfe1 Fair \u00b7 12\u201320</span><span>\ud83d\udfe2 Rich \u00b7 20+</span></div>
     <p class="vixm-p">${L.d}${v >= 18 && v < 20 ? ", close to the rich zone" : ""}. For insurance sellers the colors flip: green means fat premiums, red means thin ones.</p></div>`;
 }
+/* 2026-12-08: same feel as the KPI cards: a bouncing emoji for the insurance level, cards lift and glow on hover */
+const LVEMO = {Rich: "\ud83e\udd11", Fair: "\u2696\ufe0f", Cheap: "\ud83e\udee3"};
+(function () {
+  const st = document.createElement("style");
+  st.textContent = "@keyframes lvb{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}72%{transform:translateY(-2px)}}"
+    + ".lvemo{display:inline-block;font-size:30px;line-height:1.15;animation:lvb 2.2s ease-in-out infinite}.stkf:nth-child(3n+2) .lvemo{animation-delay:.35s}.stkf:nth-child(3n) .lvemo{animation-delay:.7s}"
+    + ".wxe{display:inline-block;animation:lvb 2.6s ease-in-out infinite}"
+    + ".stkf,.wxf{transition:transform .2s ease}.stkf .face,.wxf .face{transition:border-color .2s,box-shadow .2s,background .2s}"
+    + ".stkf:hover,.wxf:hover{transform:translateY(-3px)}"
+    + ".stkf:hover .face,.stkf:focus-visible .face,.wxf:hover .face,.wxf:focus-visible .face{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent),0 0 24px color-mix(in srgb,var(--c) 38%,transparent)}"
+    + ".stkf:hover .lvemo,.wxf:hover .wxe{animation-duration:.9s}"
+    + "@media (prefers-reduced-motion:reduce){.lvemo,.wxe{animation:none}.stkf,.wxf,.stkf:hover,.wxf:hover{transform:none}}";
+  R.appendChild(st);
+})();
 function stockTile(s) {
   const L = INSL[ivLight(s.ivr)], p = (INS.premium || {})[s.sym], id = "stk-" + s.sym, on = !!FLIP[id];
   return `<div class="flip stkf" style="--c:${L.c}" data-flip="${id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${s.sym}: insurance score ${(s.ivr * 10).toFixed(1)} out of 10, ${L.n}${p && p.w != null ? `, ${p.w < 0 ? "down" : "up"} ${Math.abs(p.w).toFixed(1)} this week` : ""}. Tap to flip.">
     <div class="inner"><div class="face front" aria-hidden="${on}">
       <b class="isym">${s.sym}</b>
       <span class="stk-name">${s.name}</span>
+      <span class="lvemo" aria-hidden="true">${LVEMO[L.n]}</span>
       ${scoreBig(s.ivr)}
       <span class="sins">${L.n} insurance</span>
       <span class="hint">Tap to flip</span></div>
@@ -359,6 +374,7 @@ function idxCard(tk) {
     <div class="inner"><div class="face front" aria-hidden="${on}">
       <b class="isym">${tk}</b>
       <span class="stk-name">${IDXN[tk]}</span>
+      <span class="lvemo" aria-hidden="true">${LVEMO[L.n]}</span>
       ${scoreBig(r)}
       <span class="sins">${L.n} insurance</span>
       <span class="hint">Tap to flip</span></div>
