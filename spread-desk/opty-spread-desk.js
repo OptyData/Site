@@ -57,7 +57,7 @@ function vixMeter(v) {
     <div class="vixm-lab"><span>\ud83d\udd34 Cheap \u00b7 under 12</span><span>\ud83d\udfe1 Fair \u00b7 12\u201320</span><span>\ud83d\udfe2 Rich \u00b7 20+</span></div>
     <p class="vixm-p">${L.d}${v >= 18 && v < 20 ? ", close to the rich zone" : ""}. For insurance sellers the colors flip: green means fat premiums, red means thin ones.</p></div>`;
 }
-/* 2026-12-08: same feel as the KPI cards: a bouncing emoji for the insurance level, cards lift and glow on hover */
+/* 2026-12-08: cards lift and glow on hover like the KPI cards (no emojis on these cards, user 2026-12-08) */
 const LVEMO = {Rich: "\ud83e\udd11", Fair: "\u2696\ufe0f", Cheap: "\ud83e\udee3"};
 (function () {
   const st = document.createElement("style");
@@ -77,7 +77,6 @@ function stockTile(s) {
     <div class="inner"><div class="face front" aria-hidden="${on}">
       <b class="isym">${s.sym}</b>
       <span class="stk-name">${s.name}</span>
-      <span class="lvemo" aria-hidden="true">${LVEMO[L.n]}</span>
       ${scoreBig(s.ivr)}
       <span class="sins">${L.n} insurance</span>
       <span class="hint">Tap to flip</span></div>
@@ -374,7 +373,6 @@ function idxCard(tk) {
     <div class="inner"><div class="face front" aria-hidden="${on}">
       <b class="isym">${tk}</b>
       <span class="stk-name">${IDXN[tk]}</span>
-      <span class="lvemo" aria-hidden="true">${LVEMO[L.n]}</span>
       ${scoreBig(r)}
       <span class="sins">${L.n} insurance</span>
       <span class="hint">Tap to flip</span></div>
