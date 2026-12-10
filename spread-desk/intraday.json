@@ -1,81 +1,93 @@
 {
- "asof": "2026-12-10T09:30",
+ "asof": "2026-12-10T09:45",
  "date": "2026-12-10",
- "overall": "calm",
- "name": "Calm",
- "emoji": "\ud83d\udfe2",
- "num": 1,
+ "overall": "pressure",
+ "name": "Warning",
+ "emoji": "\ud83d\udfe1",
+ "num": 2,
  "idx": {
   "SPY": {
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-10T09:30",
+   "asof": "2026-12-10T09:45",
    "meters": {
+    "calm": 5.7,
+    "pressure": 6.7,
+    "flush": 3.2,
+    "tiring": 0.0,
+    "reversal": 0.4
+   },
+   "prev": {
     "calm": 8.0,
     "pressure": 2.0,
     "flush": 2.5,
     "tiring": 0.0,
     "reversal": 1.2
    },
-   "prev": null,
    "hist": {
     "calm": [
-     8.0
+     5.7
     ],
     "pressure": [
-     2.0
+     6.7
     ],
     "flush": [
-     2.5
+     3.2
     ],
     "tiring": [
      0.0
     ],
     "reversal": [
-     1.2
+     0.4
     ]
    },
    "sig": {
-    "drop": false,
+    "drop": true,
     "selling": false,
     "lows": false,
     "fading": false,
-    "rebound": true
+    "rebound": false
    }
   },
   "QQQ": {
-   "stage": "calm",
-   "name": "Calm",
-   "num": 1,
-   "asof": "2026-12-10T09:30",
+   "stage": "pressure",
+   "name": "Warning",
+   "num": 2,
+   "asof": "2026-12-10T09:45",
    "meters": {
+    "calm": 6.6,
+    "pressure": 10.0,
+    "flush": 0.9,
+    "tiring": 1.0,
+    "reversal": 0.2
+   },
+   "prev": {
     "calm": 9.0,
     "pressure": 1.9,
     "flush": 3.0,
     "tiring": 0.0,
     "reversal": 1.0
    },
-   "prev": null,
    "hist": {
     "calm": [
-     9.0
+     6.6
     ],
     "pressure": [
-     1.9
+     10.0
     ],
     "flush": [
-     3.0
+     0.9
     ],
     "tiring": [
-     0.0
+     1.0
     ],
     "reversal": [
-     1.0
+     0.2
     ]
    },
    "sig": {
-    "drop": false,
+    "drop": true,
     "selling": true,
     "lows": false,
     "fading": false,
@@ -86,30 +98,36 @@
    "stage": "pressure",
    "name": "Warning",
    "num": 2,
-   "asof": "2026-12-10T09:30",
+   "asof": "2026-12-10T09:45",
    "meters": {
+    "calm": 1.2,
+    "pressure": 10.0,
+    "flush": 7.5,
+    "tiring": 0.0,
+    "reversal": 0.8
+   },
+   "prev": {
     "calm": 3.1,
     "pressure": 10.0,
     "flush": 5.5,
     "tiring": 0.0,
     "reversal": 0.4
    },
-   "prev": null,
    "hist": {
     "calm": [
-     3.1
+     1.2
     ],
     "pressure": [
      10.0
     ],
     "flush": [
-     5.5
+     7.5
     ],
     "tiring": [
      0.0
     ],
     "reversal": [
-     0.4
+     0.8
     ]
    },
    "sig": {
