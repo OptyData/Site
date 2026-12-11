@@ -1,22 +1,22 @@
 {
- "asof": "2026-12-11T14:40-05:00",
- "overall": "exhaustion",
- "name": "Tiring",
- "emoji": "\ud83d\udfe0",
- "conf": "Medium",
- "num": 4,
+ "asof": "2026-12-11T15:40-05:00",
+ "overall": "warning",
+ "name": "Warning",
+ "emoji": "\ud83d\udfe1",
+ "conf": "High",
+ "num": 2,
  "idx": {
   "SPY": {
-   "stage": "exhaustion",
-   "name": "Tiring",
+   "stage": "warning",
+   "name": "Warning",
    "since": "2026-12-11",
-   "num": 4,
+   "num": 2,
    "meters": {
     "calm": 0.0,
-    "warning": 9.9,
-    "crash": 8.0,
-    "exhaustion": 10.0,
-    "bounce": 4.3
+    "warning": 10.0,
+    "crash": 8.1,
+    "exhaustion": 5.8,
+    "bounce": 4.2
    },
    "prev": {
     "calm": 0.0,
@@ -48,7 +48,7 @@
      9.7,
      10.0,
      9.9,
-     9.9
+     10.0
     ],
     "crash": [
      4.7,
@@ -60,7 +60,7 @@
      3.8,
      4.7,
      10.0,
-     8.0
+     8.1
     ],
     "exhaustion": [
      10.0,
@@ -72,7 +72,7 @@
      0.0,
      0.0,
      0.0,
-     10.0
+     5.8
     ],
     "bounce": [
      8.6,
@@ -84,17 +84,17 @@
      0.0,
      0.0,
      3.8,
-     4.3
+     4.2
     ]
    },
    "sig": {
     "drop": true,
     "dealers": true,
-    "fear": true,
+    "fear": false,
     "expiry": false,
     "breakout": false
    },
-   "conf": "Medium"
+   "conf": "High"
   },
   "QQQ": {
    "stage": "warning",
@@ -102,11 +102,11 @@
    "since": "2026-12-11",
    "num": 2,
    "meters": {
-    "calm": 0.6,
+    "calm": 0.4,
     "warning": 10.0,
-    "crash": 8.0,
+    "crash": 8.1,
     "exhaustion": 4.7,
-    "bounce": 4.7
+    "bounce": 4.5
    },
    "prev": {
     "calm": 0.0,
@@ -126,7 +126,7 @@
      1.1,
      2.3,
      0.0,
-     0.6
+     0.4
     ],
     "warning": [
      9.0,
@@ -150,7 +150,7 @@
      3.8,
      4.7,
      10.0,
-     8.0
+     8.1
     ],
     "exhaustion": [
      10.0,
@@ -174,7 +174,7 @@
      0.0,
      0.0,
      3.8,
-     4.7
+     4.5
     ]
    },
    "sig": {
@@ -187,15 +187,15 @@
    "conf": "High"
   },
   "DIA": {
-   "stage": "exhaustion",
-   "name": "Tiring",
+   "stage": "warning",
+   "name": "Warning",
    "since": "2026-12-11",
-   "num": 4,
+   "num": 2,
    "meters": {
     "calm": 0.0,
-    "warning": 9.9,
-    "crash": 8.0,
-    "exhaustion": 10.0,
+    "warning": 10.0,
+    "crash": 8.1,
+    "exhaustion": 5.8,
     "bounce": 4.0
    },
    "prev": {
@@ -228,7 +228,7 @@
      9.7,
      9.7,
      9.9,
-     9.9
+     10.0
     ],
     "crash": [
      4.7,
@@ -240,7 +240,7 @@
      3.4,
      4.4,
      10.0,
-     8.0
+     8.1
     ],
     "exhaustion": [
      1.6,
@@ -252,7 +252,7 @@
      0.0,
      0.0,
      0.0,
-     10.0
+     5.8
     ],
     "bounce": [
      10.0,
@@ -270,11 +270,11 @@
    "sig": {
     "drop": true,
     "dealers": true,
-    "fear": true,
+    "fear": false,
     "expiry": false,
     "breakout": false
    },
-   "conf": "Medium"
+   "conf": "High"
   }
  }
 }
