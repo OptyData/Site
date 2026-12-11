@@ -681,22 +681,15 @@ if (DATA) setInterval(() => Promise.all([j(DATA_URL).catch(() => null), j(HOURLY
 .fcview.l{animation-name:fcinl}
 @keyframes fcin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes fcinl{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.wxs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(52px,1fr);gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
-.wxd{scroll-snap-align:start;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:color-mix(in srgb,var(--wc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--wc) 35%,var(--line));font-size:11.5px;font-variant-numeric:tabular-nums}
+.wxs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.wxd{display:grid;justify-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:color-mix(in srgb,var(--wc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--wc) 35%,var(--line));font-size:11.5px;font-variant-numeric:tabular-nums}
 .wxd.fr{box-shadow:inset 0 -3px 0 var(--purple)}
-.wxd b{font-size:12px}.wxd i{font-style:normal;font-size:22px;line-height:1.2}.wxd span{color:var(--soft)}
+.wxd b{font-size:12.5px}.wxd i{font-style:normal;font-size:26px;line-height:1.2}.wxd span{color:var(--soft)}
 .wxd .wi{animation:wxb 2.6s ease-in-out infinite}
 @keyframes wxb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.fcch{width:100%;height:auto;display:block}
-.fcch text{font-size:11px;fill:var(--soft);font-family:inherit}
-.fctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.fct{display:grid;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center}
-.fct em{font-style:normal;font-size:12px;color:var(--soft)}.fct b{font-size:22px;font-variant-numeric:tabular-nums}
-.fcrng{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12.5px}
-.fcrng span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
 .fclg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:12px;color:var(--soft)}
 .fclg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
-@media (max-width:480px){.fctiles{grid-template-columns:1fr 1fr 1fr}.fct b{font-size:18px}.fcnav h2{font-size:18px}}
+@media (max-width:480px){.fcnav h2{font-size:18px}.wxd i{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.fcview,.wxd .wi{animation:none}}
 `;R.appendChild(st);})();
 var FC = null, FCI = 0;
@@ -704,45 +697,17 @@ const FCK = ["SPY", "QQQ", "DIA"];
 const FCURL = new URL("forecast.json", DATA_URL).href;
 const fcWx = s => s > 44 ? {e: "\u26c8\ufe0f", n: "Storm", c: "var(--r)"} : s > 36 ? {e: "\ud83c\udf27\ufe0f", n: "Rain", c: "var(--y)"} : s > 28 ? {e: "\u26c5", n: "Clouds", c: "var(--blue)"} : {e: "\u2600\ufe0f", n: "Sun", c: "var(--g)"};
 const fcDay = (iso, o) => D(iso).toLocaleDateString(undefined, Object.assign({timeZone: "UTC"}, o));
-function fcChart(x) {
-  const W = 640, H = 250, L = 46, Rr = 12, T = 22, B = 26, h = x.hist, c = x.cone, n = h.length + c.length;
-  const xs = i => L + i * (W - L - Rr) / (n - 1);
-  const vals = h.map(p => p.c).concat(c.map(p => p.b["5"]), c.map(p => p.b["95"]));
-  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .06; lo -= pad; hi += pad;
-  const ys = v => T + (hi - v) * (H - T - B) / (hi - lo);
-  const i0 = h.length - 1, P0 = h[i0].c;
-  const band = (a, b) => [`${xs(i0)},${ys(P0)}`].concat(c.map((p, k) => `${xs(i0 + 1 + k).toFixed(1)},${ys(p.b[a]).toFixed(1)}`), c.slice().reverse().map((p, k) => `${xs(i0 + c.length - k).toFixed(1)},${ys(p.b[b]).toFixed(1)}`)).join(" ");
-  const step = (hi - lo) > 80 ? 20 : (hi - lo) > 40 ? 10 : 5, ticks = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
-  const fr = (x.fronts || []).map(f => { const k = c.findIndex(p => p.date === f.date); return k < 0 ? "" : `<line x1="${xs(i0 + 1 + k)}" x2="${xs(i0 + 1 + k)}" y1="${T - 6}" y2="${H - B}" stroke="var(--purple)" stroke-dasharray="3 4" stroke-width="1.2"/><text x="${xs(i0 + 1 + k)}" y="${T - 9}" text-anchor="middle" style="fill:var(--purple);font-weight:700">${f.kind === "vix" ? "VIX exp" : f.kind === "opx" ? "Expiration" : "Weekly"}</text>`; }).join("");
-  const xl = [0, 5, 10, i0].map(i => `<text x="${xs(i)}" y="${H - 8}" text-anchor="middle">${fcDay(h[i].date, {month: "short", day: "numeric"})}</text>`).join("")
-    + [3, 7, 11].filter(k => k < c.length).map(k => `<text x="${xs(i0 + 1 + k)}" y="${H - 8}" text-anchor="middle">${fcDay(c[k].date, {month: "short", day: "numeric"})}</text>`).join("");
-  return `<svg class="fcch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${x.sym} price path and 12-day range">
-    ${ticks.map(v => `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end">${v}</text>`).join("")}
-    <polygon points="${band("5", "95")}" fill="var(--blue)" fill-opacity=".12"/>
-    <polygon points="${band("16", "84")}" fill="var(--blue)" fill-opacity=".24"/>
-    ${fr}
-    <polyline points="${xs(i0)},${ys(P0)} ${c.map((p, k) => `${xs(i0 + 1 + k).toFixed(1)},${ys(p.b["50"]).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
-    <polyline points="${h.map((p, i) => `${xs(i).toFixed(1)},${ys(p.c).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
-    <circle cx="${xs(i0)}" cy="${ys(P0)}" r="4.5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>
-    ${xl}
-  </svg>`;
-}
 function fcSlide(dir) {
-  const sym = FCK[FCI], x = Object.assign({sym}, FC.idx[sym]), c = x.cone, last = c[c.length - 1];
-  const opx = c.find(p => p.date === x.opx), frd = Object.fromEntries((x.fronts || []).map(f => [f.date, f]));
+  const sym = FCK[FCI], x = Object.assign({sym}, FC.idx[sym]), c = x.cone;
+  const frd = Object.fromEntries((x.fronts || []).map(f => [f.date, f]));
   const iss = new Date(FC.issued);
-  const tile = (lab, v) => v == null ? "" : `<div class="fct"><em>${lab}</em><b style="color:${v >= 55 ? "var(--g)" : v <= 45 ? "var(--r)" : "var(--ink)"}">${v}%</b><em>chance higher</em></div>`;
   return `<div class="fcnav"><button class="ar" data-fcgo="-1" aria-label="Previous index">\u2039</button><h2 id="sTitle">${sym} \u00b7 Index Forecast</h2><button class="ar" data-fcgo="1" aria-label="Next index">\u203a</button></div>
     <div class="fcdots" role="tablist">${FCK.map((k, i) => `<button role="tab" data-fcto="${i}" aria-current="${i === FCI}">${k}</button>`).join("")}</div>
     <p class="fcsub">${IDXN[sym]} \u00b7 $${x.price.toFixed(2)} \u00b7 issued ${iss.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})} ${iss.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})} ET</p>
     <div class="fcview${dir < 0 ? " l" : ""}" data-fcswipe>
-      <div class="wxs">${c.map((p, k) => { const w = fcWx(p.storm); return `<div class="wxd${frd[p.date] ? " fr" : ""}" style="--wc:${w.c}" title="${w.n}: ${p.storm}% big move (${p.dn}% down, ${p.ups}% up)"><b>${fcDay(p.date, {weekday: "short"})}</b><span>${fcDay(p.date, {month: "numeric", day: "numeric"})}</span><i class="wi" style="animation-delay:${k * .12}s">${w.e}</i><span>${p.storm}%</span><b>${Math.round(p.b["50"])}</b></div>`; }).join("")}</div>
+      <h3 style="margin:0;font-size:15px;text-align:center">12-day outlook \u00b7 how rough each day looks</h3>
+      <div class="wxs">${c.map((p, k) => { const w = fcWx(p.storm); return `<div class="wxd${frd[p.date] ? " fr" : ""}" style="--wc:${w.c}" title="${w.n}: ${p.storm}% big move (${p.dn}% down, ${p.ups}% up)"><b>${fcDay(p.date, {weekday: "short"})}</b><span>${fcDay(p.date, {month: "numeric", day: "numeric"})}</span><i class="wi" style="animation-delay:${k * .12}s">${w.e}</i><b>${p.storm}%</b></div>`; }).join("")}</div>
       <div class="fclg"><span>\u2600\ufe0f Sun</span><span>\u26c5 Clouds</span><span>\ud83c\udf27\ufe0f Rain</span><span>\u26c8\ufe0f Storm</span><span>% = chance of a big move</span></div>
-      ${fcChart(x)}
-      <div class="fclg"><span><i style="background:var(--ink)"></i>Price</span><span><i style="background:var(--blue)"></i>Middle path</span><span><i style="background:var(--blue);opacity:.45"></i>68% range</span><span><i style="background:var(--blue);opacity:.2"></i>90% range</span></div>
-      <div class="fctiles">${tile(fcDay(c[0].date, {weekday: "short"}), x.chance.next)}${tile(fcDay(x.opx, {month: "short", day: "numeric"}) + " exp", x.chance.opx)}${tile("Week after", x.chance.after)}</div>
-      <div class="fcrng">${opx ? `<span>${fcDay(x.opx, {month: "short", day: "numeric"})}: $${Math.round(opx.b["16"])} \u2013 $${Math.round(opx.b["84"])}</span>` : ""}<span>${fcDay(last.date, {month: "short", day: "numeric"})}: $${Math.round(last.b["16"])} \u2013 $${Math.round(last.b["84"])}</span>${(x.fronts || []).map(f => `<span style="border-color:var(--purple)">${fcDay(f.date, {month: "short", day: "numeric"})} ${f.kind === "vix" ? "VIX expiration" : f.kind === "opx" ? f.name : "Weekly expiration"}</span>`).join("")}</div>
     </div>`;
 }
 function fcRender(dir) { $("sbody").innerHTML = `<div class="fcx">${fcSlide(dir || 0)}</div>`; }
@@ -759,7 +724,7 @@ $("sbody").addEventListener("click", e => {
 });
 (function () {
   let x0 = null, y0 = null;
-  $("sbody").addEventListener("touchstart", e => { if (!e.target.closest("[data-fcswipe]") || e.target.closest(".wxs")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  $("sbody").addEventListener("touchstart", e => { if (!e.target.closest("[data-fcswipe]")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
   $("sbody").addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) fcGo(dx < 0 ? 1 : -1); }, {passive: true});
 })();
 document.addEventListener("keydown", e => { if ($("ov").hidden || !$("sbody").querySelector(".fcx")) return; if (e.key === "ArrowRight") fcGo(1); else if (e.key === "ArrowLeft") fcGo(-1); });
