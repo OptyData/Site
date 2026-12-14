@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-14T14:40-05:00",
+ "asof": "2026-12-14T15:40-05:00",
  "overall": "exhaustion",
  "name": "Tiring",
  "emoji": "\ud83d\udfe0",
@@ -14,7 +14,7 @@
    "meters": {
     "calm": 0.0,
     "warning": 9.9,
-    "crash": 6.0,
+    "crash": 6.5,
     "exhaustion": 10.0,
     "bounce": 5.8
    },
@@ -60,7 +60,7 @@
      4.7,
      10.0,
      5.5,
-     6.0
+     6.5
     ],
     "exhaustion": [
      0.0,
@@ -102,10 +102,10 @@
    "since": "2026-12-11",
    "num": 2,
    "meters": {
-    "calm": 0.2,
+    "calm": 0.0,
     "warning": 10.0,
-    "crash": 6.0,
-    "exhaustion": 4.0,
+    "crash": 6.5,
+    "exhaustion": 4.1,
     "bounce": 5.8
    },
    "prev": {
@@ -126,7 +126,7 @@
      2.3,
      0.0,
      0.4,
-     0.2
+     0.0
     ],
     "warning": [
      6.4,
@@ -150,7 +150,7 @@
      4.7,
      10.0,
      5.5,
-     6.0
+     6.5
     ],
     "exhaustion": [
      0.0,
@@ -162,7 +162,7 @@
      0.0,
      0.0,
      3.8,
-     4.0
+     4.1
     ],
     "bounce": [
      10.0,
@@ -194,7 +194,7 @@
    "meters": {
     "calm": 0.0,
     "warning": 9.9,
-    "crash": 6.0,
+    "crash": 6.5,
     "exhaustion": 10.0,
     "bounce": 5.8
    },
@@ -240,7 +240,7 @@
      4.4,
      10.0,
      5.5,
-     6.0
+     6.5
     ],
     "exhaustion": [
      0.5,
