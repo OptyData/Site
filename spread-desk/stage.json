@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-14T09:40-05:00",
+ "asof": "2026-12-14T10:40-05:00",
  "overall": "exhaustion",
  "name": "Tiring",
  "emoji": "\ud83d\udfe0",
@@ -12,11 +12,11 @@
    "since": "2026-12-11",
    "num": 4,
    "meters": {
-    "calm": 0.3,
+    "calm": 0.1,
     "warning": 9.9,
-    "crash": 5.5,
+    "crash": 4.9,
     "exhaustion": 10.0,
-    "bounce": 6.5
+    "bounce": 6.3
    },
    "prev": {
     "calm": 0.0,
@@ -36,7 +36,7 @@
      1.8,
      0.0,
      0.0,
-     0.3
+     0.1
     ],
     "warning": [
      8.0,
@@ -60,7 +60,7 @@
      4.7,
      10.0,
      5.5,
-     5.5
+     4.9
     ],
     "exhaustion": [
      0.0,
@@ -84,7 +84,7 @@
      0.0,
      3.8,
      5.1,
-     6.5
+     6.3
     ]
    },
    "sig": {
@@ -97,16 +97,16 @@
    "conf": "Medium"
   },
   "QQQ": {
-   "stage": "warning",
-   "name": "Warning",
-   "since": "2026-12-11",
-   "num": 2,
+   "stage": "exhaustion",
+   "name": "Tiring",
+   "since": "2026-12-14",
+   "num": 4,
    "meters": {
-    "calm": 2.0,
-    "warning": 10.0,
-    "crash": 5.5,
-    "exhaustion": 0.4,
-    "bounce": 9.5
+    "calm": 1.8,
+    "warning": 9.9,
+    "crash": 4.9,
+    "exhaustion": 10.0,
+    "bounce": 9.0
    },
    "prev": {
     "calm": 0.4,
@@ -126,7 +126,7 @@
      2.3,
      0.0,
      0.4,
-     2.0
+     1.8
     ],
     "warning": [
      6.4,
@@ -138,7 +138,7 @@
      10.0,
      9.9,
      10.0,
-     10.0
+     9.9
     ],
     "crash": [
      3.3,
@@ -150,7 +150,7 @@
      4.7,
      10.0,
      5.5,
-     5.5
+     4.9
     ],
     "exhaustion": [
      0.0,
@@ -162,7 +162,7 @@
      0.0,
      0.0,
      3.8,
-     0.4
+     10.0
     ],
     "bounce": [
      10.0,
@@ -174,13 +174,13 @@
      0.0,
      3.8,
      5.9,
-     9.5
+     9.0
     ]
    },
    "sig": {
     "drop": true,
     "dealers": false,
-    "fear": false,
+    "fear": true,
     "expiry": false,
     "breakout": false
    },
@@ -194,7 +194,7 @@
    "meters": {
     "calm": 0.0,
     "warning": 9.9,
-    "crash": 5.5,
+    "crash": 4.9,
     "exhaustion": 10.0,
     "bounce": 5.8
    },
@@ -240,7 +240,7 @@
      4.4,
      10.0,
      5.5,
-     5.5
+     4.9
     ],
     "exhaustion": [
      0.5,
