@@ -133,6 +133,7 @@ const pct = v => Math.round(v * 100) + "%";
 const sgnPct = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(Math.abs(v) < .1 ? 1 : 0) + "%";
 function earnLine(s) {
   const n = daysUntil(s.earn), when = s.timing === "am" ? "before the open" : "after the close";
+  if (s.earn_est && n >= 0) return "\ud83d\udcc5 About " + shortDate(s.earn) + " (date not announced yet) \u00b7 in " + n + " days";
   if (n < 0) return `📅 Last reported ${shortDate(s.earn)}`;
   return `📅 Reports ${shortDate(s.earn)} ${when} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"}`;
 }
@@ -175,6 +176,7 @@ function kpiPanel(s) {
   const st = {named: `<span class="kst named">✅ Named by Cboe for KPI contracts · not tradable in Robinhood yet</span>`, watch: `<span class="kst watch">👀 Metric to watch · not a confirmed KPI contract</span>`};
   return `<div class="kpi-head"><span class="kpi-big">${B.e}</span><div><b>${B.n}</b><span class="k">${B.d}</span></div></div>
     <div class="kpi-list">${s.kpis.map(k => `<div class="kpi-row"><span class="kpi-ic">${k.ic}</span><div><b>${k.m}</b>${st[k.st]}</div><span class="kpi-e" title="${B.n}">${B.e}</span></div>`).join("")}</div>
+    ${kpiExtra(s)}
     <div class="kpi-sub">Earnings vs. estimates, last ${s.eps.length} quarters</div>
     <div class="eps">${s.eps.map(q => { const v = surp(q), hit = q.a > q.e, eq = q.a === q.e; return `<span class="ep ${hit ? "hit" : eq ? "eq" : "miss"}" title="${q.d}: estimate ${q.e}, actual ${q.a}">${hit ? "✅" : eq ? "➖" : "❌"} ${eq ? "0%" : sgnPct(v)}<small>${new Date(q.d + "T12:00:00Z").toLocaleDateString(undefined, {month: "short", year: "2-digit", timeZone: "UTC"})}</small></span>`; }).join("")}</div>
     <p class="combo">${L.e} + ${B.e} <b>${L.n} insurance, ${B.n.toLowerCase()}</b></p>
@@ -204,6 +206,29 @@ const qMarks = s => s.eps.slice(-4).map(q => q.a > q.e ? "✅" : q.a === q.e ? "
 /* 2026-12-08: flip cards. Front: symbol, full name, the earnings emoji, beats out of 4.
    Back: everything else + "View KPIs", which opens that stock's KPI list under the grid. */
 const KF = {}; let KX = null;
+/* 2026-12-15: KPI numbers by quarter (kh), outlook mark (gd), expected earnings move (em), KPI moments, estimated dates */
+const GD = {raised:{e:"⬆️",n:"Outlook raised"},kept:{e:"➡️",n:"Outlook kept"},cut:{e:"⬇️",n:"Outlook cut"},
+  given:{e:"📣",n:"New outlook given"},none:{e:"➖",n:"No outlook given"}};
+const KCSS = ".khq{display:flex;gap:6px;flex-wrap:wrap}.khq span{display:grid;justify-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}.khq small{font-weight:500;font-size:11px;color:var(--soft)}.khq em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--soft)}.kgdb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;display:grid;gap:3px}.kgdb b{font-size:15px}.kgd{font-size:13px;font-weight:700}.moms{display:grid;gap:8px;margin-bottom:12px}.mom{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);cursor:pointer}.mom b{font-size:15px}.mom .k{display:inline}.kx[hidden]{display:none}";
+const qShort = p => p.replace(/ (\d{2})(\d{2})$/, " '$2");
+function kpiExtra(s) {
+  let h = "";
+  if (s.kh && s.kh.q && s.kh.q.length) h += `<div class="kpi-sub">${s.kh.m}, last reports</div><div class="khq">${s.kh.q.map(q => `<span>${q.t}<small>${qShort(q.p)}</small>${q.chg ? `<em>${q.chg}</em>` : ""}</span>`).join("")}</div>`;
+  if (s.gd && GD[s.gd.mark]) h += `<div class="kgdb"><b>${GD[s.gd.mark].e} ${GD[s.gd.mark].n}</b><span class="k">${s.gd.t} (${qShort(s.gd.p)} report)</span></div>`;
+  if (s.em) h += `<div class="kgdb"><b>↕️ Options expect about ±${s.em.pct}%</b><span class="k">A move of about $${s.em.usd} either way by ${shortDate(s.em.exp)}, from the at-the-money straddle</span></div>`;
+  const mo = (INS.moments || []).filter(m => m.sym === s.sym && daysUntil(m.date) >= 0);
+  if (mo.length) h += mo.map(m => `<div class="kgdb"><b>🗓️ ${m.what}</b><span class="k">${m.est ? "About " : ""}${shortDate(m.date)}${m.est ? " (date not announced yet)" : ""}</span></div>`).join("");
+  return h;
+}
+function renderMoms() {
+  const sec = $("radar").closest("section"); if (!sec) return;
+  let box = sec.querySelector(".moms");
+  const mo = (INS.moments || []).filter(m => daysUntil(m.date) >= 0);
+  if (!mo.length) { if (box) box.hidden = true; return; }
+  if (!box) { box = document.createElement("div"); box.className = "moms"; sec.insertBefore(box, sec.children[1]); }
+  box.hidden = false;
+  box.innerHTML = `<div class="kpi-sub">🗓️ KPI moments before earnings</div>` + mo.map(m => `<div class="mom" data-stk="${m.sym}" tabindex="0"><b>${m.sym}</b><span>${m.what}</span><span class="k">${m.est ? "about " : ""}${shortDate(m.date)}</span></div>`).join("");
+}
 function kpiTile(s) {
   const B = beatOf(s), k = s.kpis[0], on = !!KF[s.sym];
   return `<div class="flip kf" data-kf="${s.sym}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${s.sym}: ${B.n}, ${B.beats} of 4 beats. Tap to flip.">
@@ -218,7 +243,7 @@ function kpiTile(s) {
       <span class="kbn">${B.e} ${B.n}</span>
       <span class="k">${B.d}</span>
       <span class="stk-q" title="Last 4 quarters, oldest first">${qMarks(s)}</span>
-      <span class="kbl">${k ? `${k.ic} ${k.m}` : ""}</span>
+      <span class="kbl">${k ? `${k.ic} ${k.m}` : ""}${s.kh && s.kh.q.length ? `: <b>${s.kh.q[s.kh.q.length - 1].t}</b>` : ""}</span>${s.gd && GD[s.gd.mark] ? `<span class="kgd">${GD[s.gd.mark].e} ${GD[s.gd.mark].n}</span>` : ""}
       <span class="stk-foot">${soon(s) ? `<b class="soon">⚡ Earnings ${daysUntil(s.earn) === 0 ? "today" : "in " + daysUntil(s.earn) + "d"}</b>` : `<span>📅 ${shortDate(s.earn)}</span>`}</span>
       <button class="kpibtn kvb" data-kx="${s.sym}" tabindex="${on ? 0 : -1}" aria-expanded="${KX === s.sym}">${KX === s.sym ? "🔼 Hide KPIs" : "📊 View KPIs"}</button>
     </div></div></div>`;
@@ -240,7 +265,7 @@ function flipK(c) {
   st.textContent = ".flip{perspective:1100px;cursor:pointer;border-radius:18px;outline:none;-webkit-tap-highlight-color:transparent}.flip:focus-visible{box-shadow:0 0 0 3px var(--blue)}.flip .inner{display:grid;height:100%;transition:transform .6s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}.flip[aria-pressed=true] .inner{transform:rotateY(180deg)}.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:0 8px 20px rgba(14,27,44,.06)}.flip .back{transform:rotateY(180deg)}@media (prefers-reduced-motion:reduce){.flip .inner{transition:none}}"
     + ".kf .front{align-items:center;text-align:center;justify-content:center}.ksym{font-family:var(--head,inherit);font-size:22px;font-weight:800}.kname{font-size:13px;color:var(--soft)}.kemo{font-size:44px;line-height:1.15}.kbig{font-family:var(--head,inherit);font-size:30px;font-weight:800}.kbig small{font-size:15px;color:var(--soft);font-weight:700}.kf .hint{font-size:12px;color:var(--soft);margin-top:auto}"
     + ".kbt{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.kbt b{font-size:17px}.kbt span{font-size:13px;color:var(--soft)}.kbn{font-weight:700;font-size:14px}.kf .back .k{font-size:12.5px;line-height:1.35}.kbl{font-size:13px}.kvb{margin-top:auto;width:100%}"
-    + ".kf .stk-q{align-self:center;text-align:center;letter-spacing:3px;font-size:15px}@keyframes kbounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}72%{transform:translateY(-2px)}}.kemo{display:inline-block;animation:kbounce 2.2s ease-in-out infinite}.kf:nth-child(3n+2) .kemo{animation-delay:.35s}.kf:nth-child(3n) .kemo{animation-delay:.7s}.kf{transition:transform .2s ease}.kf .face{transition:border-color .2s,box-shadow .2s}.kf:hover{transform:translateY(-3px)}.kf:hover .face,.kf:focus-visible .face{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent),0 12px 28px color-mix(in srgb,var(--blue) 22%,transparent)}.kf:hover .kemo{animation-duration:.9s}.kf:hover .face,.kf:focus-visible .face{background:color-mix(in srgb,var(--blue) 9%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 40%,transparent),0 0 24px color-mix(in srgb,var(--blue) 35%,transparent)}@media (prefers-reduced-motion:reduce){.kemo{animation:none}.kf,.kf:hover{transform:none}}.kx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:grid;gap:10px;margin-top:12px}.kxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.kxh h3{margin:0;font-size:18px}.kxc{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:32px;height:32px;cursor:pointer;font:inherit}";
+    + ".kf .stk-q{align-self:center;text-align:center;letter-spacing:3px;font-size:15px}@keyframes kbounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}72%{transform:translateY(-2px)}}.kemo{display:inline-block;animation:kbounce 2.2s ease-in-out infinite}.kf:nth-child(3n+2) .kemo{animation-delay:.35s}.kf:nth-child(3n) .kemo{animation-delay:.7s}.kf{transition:transform .2s ease}.kf .face{transition:border-color .2s,box-shadow .2s}.kf:hover{transform:translateY(-3px)}.kf:hover .face,.kf:focus-visible .face{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent),0 12px 28px color-mix(in srgb,var(--blue) 22%,transparent)}.kf:hover .kemo{animation-duration:.9s}.kf:hover .face,.kf:focus-visible .face{background:color-mix(in srgb,var(--blue) 9%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 40%,transparent),0 0 24px color-mix(in srgb,var(--blue) 35%,transparent)}@media (prefers-reduced-motion:reduce){.kemo{animation:none}.kf,.kf:hover{transform:none}}.kx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:grid;gap:10px;margin-top:12px}.kxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.kxh h3{margin:0;font-size:18px}.kxc{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:32px;height:32px;cursor:pointer;font:inherit}" + KCSS;
   document.head.appendChild(st);
 })();
 function kpiSheet(s) {
@@ -256,10 +281,14 @@ function render(){
   if(up){const B=beatOf(up),L=EL[B.k],k=up.kpis[0];
     $("next").innerHTML=`<span class="tag" style="background:var(--o-hero-chip,rgba(255,255,255,.14))">⏭️ Next KPI moment</span><h2>${up.sym} ${k.ic} ${k.m}</h2><p>${earnLine(up)}</p>
     <p class="k">${B.e} ${B.n} (${B.beats}/4 beats)${k.st==="named"?" · ✅ named by Cboe for KPI contracts":""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${up.sym}">📊 View ${up.sym} KPIs</button>`}
+  {const mo=(INS.moments||[]).filter(m=>daysUntil(m.date)>=0)[0],ms=mo&&INS.stocks.find(x=>x.sym===mo.sym);
+   if(mo&&ms&&(!up||mo.date<up.earn)){const n=daysUntil(mo.date);$("next").innerHTML=`<span class="tag" style="background:var(--o-hero-chip,rgba(255,255,255,.14))">\u23ed\ufe0f Next KPI moment</span><h2>${mo.sym} \ud83d\uddd3\ufe0f ${mo.what}</h2><p>${mo.est?"About ":""}${shortDate(mo.date)}${mo.est?" (date not announced yet)":""} \u00b7 ${n===0?"today":n===1?"tomorrow":"in "+n+" days"}</p>
+    <p class="k">Then earnings: ${up?up.sym+" "+shortDate(up.earn):""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${mo.sym}">\ud83d\udcca View ${mo.sym} KPIs</button>`}}
+  renderMoms();
   const L=INS.stocks.filter(s=>filt==="all"||(filt==="named"&&s.kpis.some(k=>k.st==="named"))||(["rocket","cruise","bump"].includes(filt)&&beatOf(s).k===filt)||(filt==="fire"&&beatOf(s).star)||(filt==="soon"&&soon(s)));
   $("grid").innerHTML=L.map(kpiTile).join("")||'<p class="upd">Nothing matches this filter right now.</p>';
-  $("radar").innerHTML=`<tr><th>Stock</th><th>KPIs</th><th>Earnings record</th><th>Next report</th></tr>`+INS.stocks.slice().sort((a,b)=>{const ka=a.earn&&daysUntil(a.earn)>=0?"0"+a.earn:"1"+(a.earn||""),kb=b.earn&&daysUntil(b.earn)>=0?"0"+b.earn:"1"+(b.earn||"");return ka.localeCompare(kb)}).map(s=>{const B=beatOf(s),Li=INSL[ivLight(s.ivr)];
-    return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td>${shortDate(s.earn)}</td></tr>`}).join("")}
+  $("radar").innerHTML=`<tr><th>Stock</th><th>KPIs</th><th>Earnings record</th><th>Outlook</th><th>Next report</th></tr>`+INS.stocks.slice().sort((a,b)=>{const ka=a.earn&&daysUntil(a.earn)>=0?"0"+a.earn:"1"+(a.earn||""),kb=b.earn&&daysUntil(b.earn)>=0?"0"+b.earn:"1"+(b.earn||"");return ka.localeCompare(kb)}).map(s=>{const B=beatOf(s),Li=INSL[ivLight(s.ivr)];
+    return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td class="em" title="${s.gd && GD[s.gd.mark] ? GD[s.gd.mark].n : ""}">${s.gd && GD[s.gd.mark] ? GD[s.gd.mark].e : ""}</td><td>${s.earn_est ? "~" : ""}${shortDate(s.earn)}${s.earn_est ? `<span class="k">estimated</span>` : ""}${s.em ? `<span class="k">\u00b1${s.em.pct}% expected move</span>` : ""}</td></tr>`}).join("")}
 function openSheet(sym,opener){const s=INS.stocks.find(x=>x.sym===sym);if(!s)return;$("sbody").innerHTML=kpiSheet(s);$("ov").hidden=false;document.body.style.overflow="hidden";
   const b=document.querySelector(`#sbody [data-kpi="${sym}"]`);if(b)b.click();$("sx").focus();$("ov")._opener=opener}
 function close(){$("ov").hidden=true;document.body.style.overflow="";$("ov")._opener?.focus()}
