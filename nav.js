@@ -19,13 +19,27 @@
     "html[data-opty-mode] .onav-links a:focus-visible,html[data-opty-mode] .onav-brand:focus-visible{outline-color:var(--o-accent)}" +
     ".onav-tg{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--o-line,#3a4a63);background:var(--o-soft,transparent);color:inherit;font-size:17px;cursor:pointer;display:none}" +
     "html[data-opty-mode] .onav-tg{display:inline-grid;place-items:center}" +
+    ".onav-home{position:relative;flex:none}" +
+    "button.onav-brand{background:none;border:0;padding:6px 8px;margin-left:-8px;border-radius:12px;cursor:pointer}button.onav-brand:hover{background:rgba(255,255,255,.08)}html[data-opty-mode] button.onav-brand:hover{background:var(--o-soft)}" +
+    ".onav-car{font-size:12px;opacity:.7;transition:transform .15s}.onav-brand[aria-expanded=true] .onav-car{transform:rotate(180deg)}" +
+    ".onav-menu{position:absolute;left:-8px;top:calc(100% + 6px);min-width:230px;display:grid;gap:2px;padding:6px;border-radius:14px;background:#13233a;border:1px solid #2b3a52;box-shadow:0 14px 34px rgba(0,0,0,.28);z-index:60}.onav-menu[hidden]{display:none}" +
+    ".onav-menu a{display:grid;gap:2px;padding:9px 11px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700}.onav-menu a small{font-weight:500;font-size:12.5px;color:#aebacc}" +
+    ".onav-menu a:hover,.onav-menu a:focus-visible{background:rgba(255,255,255,.1);outline:none}" +
+    "html[data-opty-mode] .onav-menu{background:var(--o-panel);border-color:var(--o-line)}html[data-opty-mode] .onav-menu a{color:var(--o-ink)}html[data-opty-mode] .onav-menu a small{color:var(--o-mute)}" +
+    "html[data-opty-mode] .onav-menu a:hover,html[data-opty-mode] .onav-menu a:focus-visible{background:var(--o-soft)}" +
     "@media (max-width:820px){.onav-tg{position:absolute;right:16px;top:9px}.onav-in{position:relative}.onav-in{height:auto;flex-wrap:wrap;padding:10px 16px 6px;gap:6px}.onav-links{margin-left:0;width:100%;padding-bottom:4px;flex-wrap:wrap;overflow:visible}.onav-links a{padding:7px 10px;font-size:13.5px}}";
   var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   var n = document.createElement("nav"); n.className = "onav"; n.setAttribute("aria-label", "Opty Data");
-  n.innerHTML = '<div class="onav-in"><a class="onav-brand" href="/"><span class="onav-dot" aria-hidden="true"></span>Opty Data</a><div class="onav-links">' +
+  n.innerHTML = '<div class="onav-in"><div class="onav-home"><button type="button" class="onav-brand" aria-haspopup="true" aria-expanded="false" aria-controls="onav-menu"><span class="onav-dot" aria-hidden="true"></span>Opty Data<span class="onav-car" aria-hidden="true">▾</span></button>' +
+    '<div class="onav-menu" id="onav-menu" hidden><a href="/">Opty Data home<small>Back to the Opty Data front page</small></a><a href="https://www.optymystz.com/">OptyMystz.com<small>The main OptyMystz website</small></a></div></div><div class="onav-links">' +
     L.slice(1).map(function (x) { return '<a href="' + x[0] + '"' + (p === x[0] ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + x[2] + '</i>' + x[1] + '</a>'; }).join("") +
     '</div><button type="button" class="opty-toggle onav-tg" aria-label="Switch between light and dark mode" title="Light / dark">\ud83c\udf19</button></div>';
   document.body.insertBefore(n, document.body.firstChild);
+  var hb = n.querySelector(".onav-brand"), hm = n.querySelector(".onav-menu");
+  function home(open) { hm.hidden = !open; hb.setAttribute("aria-expanded", String(open)); }
+  hb.addEventListener("click", function (e) { e.stopPropagation(); home(hm.hidden); if (!hm.hidden) hm.querySelector("a").focus(); });
+  document.addEventListener("click", function (e) { if (!hm.hidden && !hm.contains(e.target)) home(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !hm.hidden) { home(false); hb.focus(); } });
   var tg = n.querySelector(".onav-tg");
   function sync() { var T = window.OptyTheme; if (!T) return; var d = T.mode === "dark";
     tg.textContent = d ? "\u2600\ufe0f" : "\ud83c\udf19"; tg.setAttribute("aria-label", "Switch to " + (d ? "light" : "dark") + " mode"); }
