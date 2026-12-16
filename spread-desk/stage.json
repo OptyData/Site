@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16T13:40-05:00",
+ "asof": "2026-12-16T14:40-05:00",
  "overall": "exhaustion",
  "name": "Tiring",
  "emoji": "\ud83d\udfe0",
@@ -14,9 +14,9 @@
    "meters": {
     "calm": 0.0,
     "warning": 9.9,
-    "crash": 7.9,
+    "crash": 7.5,
     "exhaustion": 10.0,
-    "bounce": 3.7
+    "bounce": 4.3
    },
    "prev": {
     "calm": 0.0,
@@ -60,7 +60,7 @@
      5.5,
      8.8,
      8.9,
-     7.9
+     7.5
     ],
     "exhaustion": [
      0.0,
@@ -84,29 +84,29 @@
      5.1,
      4.6,
      2.7,
-     3.7
+     4.3
     ]
    },
    "sig": {
     "drop": true,
     "dealers": true,
-    "fear": false,
+    "fear": true,
     "expiry": false,
     "breakout": false
    },
    "conf": "Medium"
   },
   "QQQ": {
-   "stage": "warning",
-   "name": "Warning",
-   "since": "2026-12-11",
-   "num": 2,
+   "stage": "exhaustion",
+   "name": "Tiring",
+   "since": "2026-12-16",
+   "num": 4,
    "meters": {
-    "calm": 0.5,
-    "warning": 10.0,
-    "crash": 7.9,
-    "exhaustion": 7.4,
-    "bounce": 3.9
+    "calm": 1.0,
+    "warning": 9.9,
+    "crash": 7.5,
+    "exhaustion": 10.0,
+    "bounce": 4.7
    },
    "prev": {
     "calm": 0.0,
@@ -126,7 +126,7 @@
      0.4,
      0.0,
      0.0,
-     0.5
+     1.0
     ],
     "warning": [
      5.8,
@@ -138,7 +138,7 @@
      10.0,
      10.0,
      10.0,
-     10.0
+     9.9
     ],
     "crash": [
      3.3,
@@ -150,7 +150,7 @@
      5.5,
      8.8,
      8.9,
-     7.9
+     7.5
     ],
     "exhaustion": [
      0.0,
@@ -162,7 +162,7 @@
      3.8,
      4.8,
      6.2,
-     7.4
+     10.0
     ],
     "bounce": [
      0.0,
@@ -174,17 +174,17 @@
      5.9,
      4.6,
      2.7,
-     3.9
+     4.7
     ]
    },
    "sig": {
     "drop": true,
     "dealers": true,
-    "fear": false,
+    "fear": true,
     "expiry": false,
     "breakout": false
    },
-   "conf": "High"
+   "conf": "Medium"
   },
   "DIA": {
    "stage": "exhaustion",
@@ -194,9 +194,9 @@
    "meters": {
     "calm": 0.0,
     "warning": 9.9,
-    "crash": 7.9,
+    "crash": 7.5,
     "exhaustion": 10.0,
-    "bounce": 3.0
+    "bounce": 3.2
    },
    "prev": {
     "calm": 0.0,
@@ -240,7 +240,7 @@
      5.5,
      8.8,
      8.9,
-     7.9
+     7.5
     ],
     "exhaustion": [
      0.0,
@@ -264,13 +264,13 @@
      5.1,
      4.6,
      2.7,
-     3.0
+     3.2
     ]
    },
    "sig": {
     "drop": true,
     "dealers": true,
-    "fear": false,
+    "fear": true,
     "expiry": false,
     "breakout": false
    },
