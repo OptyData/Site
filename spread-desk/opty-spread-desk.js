@@ -695,7 +695,7 @@ if (DATA) setInterval(() => Promise.all([j(DATA_URL).catch(() => null), j(HOURLY
 var FC = null, FCI = 0;
 const FCK = ["SPY", "QQQ", "DIA"];
 const FCURL = new URL("forecast.json", DATA_URL).href;
-const fcWx = s => s > 44 ? {e: "\u26c8\ufe0f", n: "Storm", c: "var(--r)"} : s > 36 ? {e: "\ud83c\udf27\ufe0f", n: "Rain", c: "var(--y)"} : s > 28 ? {e: "\u26c5", n: "Clouds", c: "var(--blue)"} : {e: "\u2600\ufe0f", n: "Sun", c: "var(--g)"};
+const fcWx = s => s > 44 ? {e: "\ud83c\udfa2", n: "Roller coaster", c: "var(--r)"} : s > 36 ? {e: "\ud83c\udf0a", n: "Wavy", c: "var(--y)"} : s > 28 ? {e: "\u3030\ufe0f", n: "Choppy", c: "var(--blue)"} : {e: "\ud83d\udef6", n: "Smooth", c: "var(--g)"};
 const fcDay = (iso, o) => D(iso).toLocaleDateString(undefined, Object.assign({timeZone: "UTC"}, o));
 function fcSlide(dir) {
   const sym = FCK[FCI], x = Object.assign({sym}, FC.idx[sym]), c = x.cone;
@@ -706,11 +706,10 @@ function fcSlide(dir) {
     <p class="fcsub">${IDXN[sym]} \u00b7 $${x.price.toFixed(2)} \u00b7 issued ${iss.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})} ${iss.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})} ET</p>
     <div class="fcview${dir < 0 ? " l" : ""}" data-fcswipe>
       <h3 style="margin:0;font-size:15px;text-align:center">12-day outlook \u00b7 how rough each day looks</h3>
-      <div class="wxs">${c.map((p, k) => { const w = fcWx(p.storm); return `<div class="wxd${frd[p.date] ? " fr" : ""}" style="--wc:${w.c}" title="${w.n}: ${p.storm}% chance of a big move (${p.dn}% down, ${p.ups}% up)${frd[p.date] ? " \u00b7 " + frd[p.date].name : ""}"><b>${fcDay(p.date, {weekday: "short"})}</b><span>${fcDay(p.date, {month: "numeric", day: "numeric"})}</span><i class="wi" style="animation-delay:${k * .12}s">${w.e}</i><b>${p.storm}%</b><small class="fcud"><em class="dn">\u25bc${p.dn}</em> <em class="up">\u25b2${p.ups}</em></small></div>`; }).join("")}</div>
+      <div class="wxs">${c.map((p, k) => { const w = fcWx(p.storm); return `<div class="wxd${frd[p.date] ? " fr" : ""}" style="--wc:${w.c}" title="${w.n}: ${p.storm}% chance of a big move (${p.dn}% down, ${p.ups}% up)${frd[p.date] ? " \u00b7 " + frd[p.date].name : ""}"><b>${fcDay(p.date, {weekday: "short"})}</b><span>${fcDay(p.date, {month: "numeric", day: "numeric"})}</span><i class="wi" style="animation-delay:${k * .12}s">${w.e}</i><b>${p.storm}%</b></div>`; }).join("")}</div>
       <div class="fckey">
-        <div class="fclg"><span>\u2600\ufe0f <b>Sun</b> quiet day likely</span><span>\u26c5 <b>Clouds</b> some chance of a big swing</span><span>\ud83c\udf27\ufe0f <b>Rain</b> good chance of a big swing</span><span>\u26c8\ufe0f <b>Storm</b> big swing likely</span></div>
-        <p><b>%</b> = chance the day moves more than a normal day, <b>up or down</b>. The weather is not a call on direction.</p>
-        <p><b class="dn">\u25bc</b> <b class="up">\u25b2</b> = that chance split into a big move down and a big move up.</p>
+        <div class="fclg"><span>\ud83d\udef6 <b>Smooth</b> quiet day likely</span><span>\u3030\ufe0f <b>Choppy</b> some chance of a big swing</span><span>\ud83c\udf0a <b>Wavy</b> good chance of a big swing</span><span>\ud83c\udfa2 <b>Roller coaster</b> big swing likely</span></div>
+        <p><b>%</b> = chance the day moves more than a normal day, <b>up or down</b>. It shows how bumpy, not which way.</p>
         ${c.some(p => frd[p.date]) ? `<p><i class="frk"></i> Event day: ${c.filter(p => frd[p.date]).map(p => `${fcDay(p.date, {month: "short", day: "numeric"})} ${frd[p.date].name}`).join(" \u00b7 ")}</p>` : ""}
       </div>
     </div>`;
