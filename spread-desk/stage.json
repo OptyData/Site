@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17T10:40-05:00",
+ "asof": "2026-12-17T11:40-05:00",
  "overall": "exhaustion",
  "name": "Tiring",
  "emoji": "\ud83d\udfe0",
@@ -12,11 +12,11 @@
    "since": "2026-12-11",
    "num": 4,
    "meters": {
-    "calm": 2.2,
+    "calm": 2.9,
     "warning": 9.9,
     "crash": 6.7,
     "exhaustion": 10.0,
-    "bounce": 9.4
+    "bounce": 9.5
    },
    "prev": {
     "calm": 0.0,
@@ -36,7 +36,7 @@
      0.0,
      0.0,
      0.0,
-     2.2
+     2.9
     ],
     "warning": [
      9.9,
@@ -84,7 +84,7 @@
      4.6,
      2.7,
      6.8,
-     9.4
+     9.5
     ]
    },
    "sig": {
@@ -92,9 +92,9 @@
     "dealers": true,
     "fear": true,
     "expiry": false,
-    "breakout": false
+    "breakout": true
    },
-   "conf": "Medium"
+   "conf": "High"
   },
   "QQQ": {
    "stage": "exhaustion",
@@ -102,8 +102,8 @@
    "since": "2026-12-16",
    "num": 4,
    "meters": {
-    "calm": 4.2,
-    "warning": 7.0,
+    "calm": 4.4,
+    "warning": 6.7,
     "crash": 6.7,
     "exhaustion": 10.0,
     "bounce": 9.5
@@ -126,7 +126,7 @@
      0.0,
      0.0,
      1.0,
-     4.2
+     4.4
     ],
     "warning": [
      9.9,
@@ -138,7 +138,7 @@
      10.0,
      10.0,
      9.9,
-     7.0
+     6.7
     ],
     "crash": [
      4.1,
@@ -192,11 +192,11 @@
    "since": "2026-12-11",
    "num": 4,
    "meters": {
-    "calm": 0.8,
+    "calm": 1.2,
     "warning": 9.9,
     "crash": 6.7,
     "exhaustion": 10.0,
-    "bounce": 8.2
+    "bounce": 8.6
    },
    "prev": {
     "calm": 0.0,
@@ -216,7 +216,7 @@
      0.0,
      0.0,
      0.0,
-     0.8
+     1.2
     ],
     "warning": [
      9.9,
@@ -264,7 +264,7 @@
      4.6,
      2.7,
      5.9,
-     8.2
+     8.6
     ]
    },
    "sig": {
@@ -274,7 +274,7 @@
     "expiry": false,
     "breakout": false
    },
-   "conf": "Medium"
+   "conf": "High"
   }
  }
 }
