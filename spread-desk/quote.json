@@ -1,21 +1,21 @@
 {
- "date": "2026-12-21",
- "asof": "2026-12-21T21:05:02Z",
+ "date": "2026-12-22",
+ "asof": "2026-12-22T14:32:02Z",
  "funds": {
   "SPY": {
-   "price": 731.94,
-   "prev_close": 727.39,
-   "day_pct": 0.63
+   "price": 728.21,
+   "prev_close": 731.48,
+   "day_pct": -0.45
   },
   "QQQ": {
-   "price": 677.89,
-   "prev_close": 677.9,
-   "day_pct": -0.0
+   "price": 668.84,
+   "prev_close": 677.99,
+   "day_pct": -1.35
   },
   "DIA": {
-   "price": 497.55,
-   "prev_close": 495.34,
-   "day_pct": 0.45
+   "price": 497.88,
+   "prev_close": 497.38,
+   "day_pct": 0.1
   }
  }
 }
