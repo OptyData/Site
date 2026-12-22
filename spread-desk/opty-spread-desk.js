@@ -397,7 +397,7 @@ function idxCard(tk) {
 }
 function renderBoard() {
   $("psum").innerHTML = premSummary();
-  $("icards").innerHTML = ["SPY", "QQQ", "DIA"].map(idxCard).join("");
+  $("icards").innerHTML = ["SPY", "QQQ", "DIA"].map(idxCard).join("") + ["SPY", "QQQ", "DIA"].map(tk => `<button class="vf vfq" data-fc="${tk}" style="--c:${INSL[ivLight((INS.etf[tk] || {}).ivr ?? .5)].c}" aria-label="View the ${tk} forecast">${tk} forecast</button>`).join("");
   const tk = OPENIDX, ip = $("iplays");
   if (!tk) { ip.hidden = true; ip.innerHTML = ""; return; }
   const rows = idxPlays(tk);
@@ -668,6 +668,7 @@ if (DATA) setInterval(() => Promise.all([j(DATA_URL).catch(() => null), j(HOURLY
 (function(){var st=document.createElement("style");st.textContent=`
 .vf{margin-top:auto;justify-self:center;font:inherit;font-size:12.5px;font-weight:700;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .vf:hover,.vf:focus-visible{background:color-mix(in srgb,var(--c) 24%,var(--card));outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.vfq{margin-top:0;justify-self:stretch;font-size:13.5px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fcx{display:grid;gap:14px}
 .fcnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .fcnav h2{margin:0;font-size:22px;text-wrap:balance}
