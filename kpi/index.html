@@ -286,7 +286,11 @@ function render(){
     <p class="k">Then earnings: ${up?up.sym+" "+shortDate(up.earn):""}</p><button class="kpibtn" style="background:var(--o-hero-btn,#fff)!important;color:var(--o-hero-btn-ink,#0e1b2c)!important;width:fit-content" data-stk="${mo.sym}">\ud83d\udcca View ${mo.sym} KPIs</button>`}}
   renderMoms();
   const L=INS.stocks.filter(s=>filt==="all"||(filt==="named"&&s.kpis.some(k=>k.st==="named"))||(["rocket","cruise","bump"].includes(filt)&&beatOf(s).k===filt)||(filt==="fire"&&beatOf(s).star)||(filt==="soon"&&soon(s)));
-  $("grid").innerHTML=L.map(kpiTile).join("")||'<p class="upd">Nothing matches this filter right now.</p>';
+  /* 2026-12-24: grouped by index, 10 per index; a stock shows in every top 10 it is in */
+  const G=[["QQQ","Nasdaq-100"],["SPY","S&P 500"],["DIA","Dow"]].map(([tag,n])=>{const g=L.filter(s=>(s.idx||"").split(" \u00b7 ").includes(tag));
+    return g.length?`<div style="display:grid;gap:10px;min-width:0"><h3 style="margin:6px 0 0;font-size:19px">${n} <span style="font-family:var(--body,inherit);font-size:13px;font-weight:600;color:var(--soft)">\u00b7 ${tag} top 10${filt==="all"?"":` \u00b7 ${g.length} match`}</span></h3><div class="stks">${g.map(kpiTile).join("")}</div></div>`:""}).join("");
+  $("grid").className="";$("grid").style.cssText="display:grid;gap:22px";
+  $("grid").innerHTML=G||'<p class="upd">Nothing matches this filter right now.</p>';
   $("radar").innerHTML=`<tr><th>Stock</th><th>KPIs</th><th>Earnings record</th><th>Outlook</th><th>Next report</th></tr>`+INS.stocks.slice().sort((a,b)=>{const ka=a.earn&&daysUntil(a.earn)>=0?"0"+a.earn:"1"+(a.earn||""),kb=b.earn&&daysUntil(b.earn)>=0?"0"+b.earn:"1"+(b.earn||"");return ka.localeCompare(kb)}).map(s=>{const B=beatOf(s),Li=INSL[ivLight(s.ivr)];
     return `<tr data-stk="${s.sym}" tabindex="0"><td><b>${s.sym}</b><span class="k">${s.name}</span></td><td>${s.kpis.map(k=>`${k.ic} ${k.m} ${k.st==="named"?"✅":"👀"}`).join("<br>")}</td><td class="em">${B.e} <span class="k" style="display:inline">${B.beats}/4</span></td><td class="em" title="${s.gd && GD[s.gd.mark] ? GD[s.gd.mark].n : ""}">${s.gd && GD[s.gd.mark] ? GD[s.gd.mark].e : ""}</td><td>${s.earn_est ? "~" : ""}${shortDate(s.earn)}${s.earn_est ? `<span class="k">estimated</span>` : ""}${s.em ? `<span class="k">\u00b1${s.em.pct}% expected move</span>` : ""}</td></tr>`}).join("")}
 function openSheet(sym,opener){const s=INS.stocks.find(x=>x.sym===sym);if(!s)return;$("sbody").innerHTML=kpiSheet(s);$("ov").hidden=false;document.body.style.overflow="hidden";
