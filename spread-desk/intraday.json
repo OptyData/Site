@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24T12:00",
+ "asof": "2026-12-24T12:15",
  "date": "2026-12-24",
  "overall": "calm",
  "name": "Calm",
@@ -10,57 +10,57 @@
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-24T12:00",
+   "asof": "2026-12-24T12:15",
    "meters": {
+    "calm": 8.3,
+    "pressure": 4.3,
+    "flush": 2.2,
+    "tiring": 0.8,
+    "reversal": 5.0
+   },
+   "prev": {
     "calm": 9.9,
     "pressure": 1.4,
     "flush": 0.7,
     "tiring": 5.5,
     "reversal": 5.0
    },
-   "prev": {
-    "calm": 9.5,
-    "pressure": 0.9,
-    "flush": 0.3,
-    "tiring": 6.7,
-    "reversal": 5.0
-   },
    "hist": {
     "calm": [
-     9.8,
+     10.0,
      9.9,
-     9.7,
      9.9,
-     9.6,
-     9.9
+     9.2,
+     9.5,
+     8.3
     ],
     "pressure": [
+     1.1,
+     2.8,
+     2.0,
+     3.2,
      0.9,
-     1.3,
-     3.5,
-     0.9,
-     2.1,
-     1.4
+     4.3
     ],
     "flush": [
-     2.9,
      0.6,
-     1.9,
-     0.4,
+     1.5,
      1.0,
-     0.7
+     1.4,
+     0.3,
+     2.2
     ],
     "tiring": [
-     0.0,
-     5.2,
-     1.8,
-     6.2,
-     4.6,
-     5.5
+     5.3,
+     2.8,
+     4.2,
+     3.4,
+     6.7,
+     0.8
     ],
     "reversal": [
-     4.1,
-     4.7,
+     4.6,
+     4.8,
      4.8,
      5.0,
      5.0,
@@ -71,7 +71,7 @@
     "drop": false,
     "selling": true,
     "lows": false,
-    "fading": true,
+    "fading": false,
     "rebound": false
    }
   },
@@ -79,61 +79,61 @@
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-24T12:00",
+   "asof": "2026-12-24T12:15",
    "meters": {
+    "calm": 8.3,
+    "pressure": 6.5,
+    "flush": 0.8,
+    "tiring": 5.6,
+    "reversal": 2.8
+   },
+   "prev": {
     "calm": 9.2,
     "pressure": 1.3,
     "flush": 0.3,
     "tiring": 7.3,
     "reversal": 5.5
    },
-   "prev": {
-    "calm": 9.1,
-    "pressure": 0.9,
-    "flush": 0.0,
-    "tiring": 8.3,
-    "reversal": 6.3
-   },
    "hist": {
     "calm": [
+     9.9,
      9.7,
-     9.5,
-     9.6,
-     9.7,
-     9.3,
-     9.2
+     9.9,
+     9.1,
+     9.1,
+     8.3
     ],
     "pressure": [
-     0.3,
-     0.5,
+     0.9,
      0.7,
-     0.3,
-     0.7,
-     1.3
+     0.1,
+     1.5,
+     0.9,
+     6.5
     ],
     "flush": [
-     2.5,
+     0.5,
+     0.3,
      0.0,
-     0.2,
-     2.5,
+     0.4,
      0.0,
-     0.3
+     0.8
     ],
     "tiring": [
      0.0,
      0.0,
      0.0,
-     0.0,
+     7.0,
      8.3,
-     7.3
+     5.6
     ],
     "reversal": [
      0.0,
      0.0,
      0.0,
-     5.7,
-     6.2,
-     5.5
+     5.5,
+     6.3,
+     2.8
     ]
    },
    "sig": {
@@ -148,68 +148,68 @@
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-24T12:00",
+   "asof": "2026-12-24T12:15",
    "meters": {
+    "calm": 9.2,
+    "pressure": 0.8,
+    "flush": 2.5,
+    "tiring": 0.0,
+    "reversal": 3.2
+   },
+   "prev": {
     "calm": 9.8,
     "pressure": 0.2,
     "flush": 0.0,
     "tiring": 0.7,
     "reversal": 0.7
    },
-   "prev": {
-    "calm": 9.5,
-    "pressure": 0.5,
-    "flush": 0.0,
-    "tiring": 0.5,
-    "reversal": 0.5
-   },
    "hist": {
     "calm": [
-     9.5,
-     10.0,
-     9.8,
      9.9,
+     10.0,
      9.6,
-     9.8
+     9.0,
+     9.5,
+     9.2
     ],
     "pressure": [
-     1.9,
+     2.1,
      0.0,
-     0.2,
-     0.1,
      0.4,
-     0.2
+     3.1,
+     0.5,
+     0.8
     ],
     "flush": [
-     3.3,
+     1.1,
      0.0,
      0.0,
+     1.2,
      0.0,
-     0.0,
-     0.0
+     2.5
     ],
     "tiring": [
      0.0,
      0.0,
      0.2,
-     0.4,
+     0.2,
      0.5,
-     0.7
+     0.0
     ],
     "reversal": [
      0.0,
      0.0,
      0.1,
      0.3,
-     0.4,
-     0.7
+     0.5,
+     3.2
     ]
    },
    "sig": {
     "drop": false,
     "selling": false,
-    "lows": false,
-    "fading": true,
+    "lows": true,
+    "fading": false,
     "rebound": true
    }
   }
