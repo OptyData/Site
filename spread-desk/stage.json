@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24T10:40-05:00",
+ "asof": "2026-12-24T11:40-05:00",
  "overall": "bounce",
  "name": "Bounce",
  "emoji": "\ud83d\udd35",
@@ -14,7 +14,7 @@
    "meters": {
     "calm": 9.9,
     "warning": 0.0,
-    "crash": 3.0,
+    "crash": 3.1,
     "exhaustion": 0.0,
     "bounce": 10.0
    },
@@ -60,7 +60,7 @@
      3.3,
      3.3,
      3.3,
-     3.0
+     3.1
     ],
     "exhaustion": [
      10.0,
