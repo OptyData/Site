@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24T09:40-05:00",
+ "asof": "2026-12-24T10:40-05:00",
  "overall": "bounce",
  "name": "Bounce",
  "emoji": "\ud83d\udd35",
@@ -14,7 +14,7 @@
    "meters": {
     "calm": 9.9,
     "warning": 0.0,
-    "crash": 3.3,
+    "crash": 3.0,
     "exhaustion": 0.0,
     "bounce": 10.0
    },
@@ -60,7 +60,7 @@
      3.3,
      3.3,
      3.3,
-     3.3
+     3.0
     ],
     "exhaustion": [
      10.0,
@@ -182,7 +182,7 @@
     "dealers": false,
     "fear": true,
     "expiry": false,
-    "breakout": false
+    "breakout": true
    },
    "conf": "High"
   },
@@ -193,7 +193,7 @@
    "num": 5,
    "meters": {
     "calm": 9.9,
-    "warning": 1.8,
+    "warning": 1.4,
     "crash": 3.3,
     "exhaustion": 0.0,
     "bounce": 10.0
@@ -228,7 +228,7 @@
      3.9,
      5.0,
      2.7,
-     1.8
+     1.4
     ],
     "crash": [
      5.5,
