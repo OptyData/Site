@@ -89,14 +89,14 @@ h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em}h1{font-size:cla
   <section class="card next" id="next"></section>
   <section class="card"><h2>🧭 How to read the emojis</h2>
       <div class="legend2">
-        <div><b>Earnings record</b><span>🔥 On fire: beat estimates all 4 of the last 4 quarters, by 5%+ on average</span><span>🚀 Beating the Street: beat all 4, by smaller margins</span><span>🤙 Mostly in line: beat 3 of the last 4</span><span>⚠️ Miss risk: missed 2+ of the last 4 quarters, or missed last quarter</span><span class="k">From each company's reported earnings per share vs. what analysts expected.</span></div>
+        <div><b>Earnings record</b><span>🌌 Among the stars: beat estimates all 4 of the last 4 quarters, by 5%+ on average</span><span>🚀 Beating the Street: beat all 4, by smaller margins</span><span>🤙 Mostly in line: beat 3 of the last 4</span><span>⚠️ Miss risk: missed 2+ of the last 4 quarters, or missed last quarter</span><span class="k">From each company's reported earnings per share vs. what analysts expected.</span></div>
         <div><b>KPIs</b><span>✅ Named by Cboe for KPI contracts</span><span>👀 A metric worth watching</span><span class="k">Option insurance prices for these stocks are on the Index Insurance page.</span></div>
       </div></section>
   <section style="display:grid;gap:12px">
     <div class="head"><h2>🏢 Index leaders and KPI companies</h2><span class="upd">👆 Tap a stock for its KPIs and earnings record</span></div>
     <div class="filters" id="filters" role="group" aria-label="Filter stocks">
       <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="named" aria-pressed="false">✅ KPI contracts</button>
-      <button class="chip" data-f="fire" aria-pressed="false">🔥 On fire</button><button class="chip" data-f="rocket" aria-pressed="false">🚀 Beating</button><button class="chip" data-f="cruise" aria-pressed="false">🤙 In line</button><button class="chip" data-f="bump" aria-pressed="false">⚠️ Miss risk</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
+      <button class="chip" data-f="fire" aria-pressed="false">🌌 Among the stars</button><button class="chip" data-f="rocket" aria-pressed="false">🚀 Beating</button><button class="chip" data-f="cruise" aria-pressed="false">🤙 In line</button><button class="chip" data-f="bump" aria-pressed="false">⚠️ Miss risk</button><button class="chip" data-f="soon" aria-pressed="false">⚡ Earnings soon</button></div>
     <div class="stks" id="grid"></div>
     <div class="kx" id="kx" hidden></div>
   </section>
@@ -122,8 +122,8 @@ const surp = q => (q.a - q.e) / Math.max(Math.abs(q.e), .01);
 function beatOf(s) {
   const L = s.eps.slice(-4), beats = L.filter(q => q.a > q.e).length, avg = L.reduce((t, q) => t + surp(q), 0) / L.length, last = L[L.length - 1];
   const k = beats === 4 ? "rocket" : (beats <= 2 || last.a < last.e) ? "bump" : "cruise";
-  const star = beats === 4 && avg >= .05;   /* on fire: beat all 4 by 5%+ on average */
-  return star ? {k, ...BEAT[k], beats, avg, star, e: "\ud83d\udd25", n: "On fire", d: "Beat estimates in all 4 of the last 4 quarters, by 5%+ on average"} : {k, ...BEAT[k], beats, avg, star};
+  const star = beats === 4 && avg >= .05;   /* among the stars: beat all 4 by 5%+ on average */
+  return star ? {k, ...BEAT[k], beats, avg, star, e: "\ud83c\udf0c", n: "Among the stars", d: "Beat estimates in all 4 of the last 4 quarters, by 5%+ on average"} : {k, ...BEAT[k], beats, avg, star};
 }
 const dayNum = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const etToday = () => new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
@@ -235,7 +235,7 @@ function kpiTile(s) {
     <div class="inner"><div class="face front" aria-hidden="${on}">
       <b class="ksym">${s.sym}</b>
       <span class="kname">${s.name}</span>
-      <span class="kemo" title="${B.n}">${B.e}</span>
+      <span class="kemo${B.star ? " kstar" : ""}" title="${B.n}">${B.e}</span>
       <span class="kbig num">${B.beats}<small>/4</small></span>
       <span class="hint">Tap to flip</span></div>
     <div class="face back" aria-hidden="${!on}">
@@ -265,7 +265,7 @@ function flipK(c) {
   st.textContent = ".flip{perspective:1100px;cursor:pointer;border-radius:18px;outline:none;-webkit-tap-highlight-color:transparent}.flip:focus-visible{box-shadow:0 0 0 3px var(--blue)}.flip .inner{display:grid;height:100%;transition:transform .6s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}.flip[aria-pressed=true] .inner{transform:rotateY(180deg)}.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:0 8px 20px rgba(14,27,44,.06)}.flip .back{transform:rotateY(180deg)}@media (prefers-reduced-motion:reduce){.flip .inner{transition:none}}"
     + ".kf .front{align-items:center;text-align:center;justify-content:center}.ksym{font-family:var(--head,inherit);font-size:22px;font-weight:800}.kname{font-size:13px;color:var(--soft)}.kemo{font-size:44px;line-height:1.15}.kbig{font-family:var(--head,inherit);font-size:30px;font-weight:800}.kbig small{font-size:15px;color:var(--soft);font-weight:700}.kf .hint{font-size:12px;color:var(--soft);margin-top:auto}"
     + ".kbt{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.kbt b{font-size:17px}.kbt span{font-size:13px;color:var(--soft)}.kbn{font-weight:700;font-size:14px}.kf .back .k{font-size:12.5px;line-height:1.35}.kbl{font-size:13px}.kvb{margin-top:auto;width:100%}"
-    + ".kf .stk-q{align-self:center;text-align:center;letter-spacing:3px;font-size:15px}@keyframes kbounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}72%{transform:translateY(-2px)}}.kemo{display:inline-block;animation:kbounce 2.2s ease-in-out infinite}.kf:nth-child(3n+2) .kemo{animation-delay:.35s}.kf:nth-child(3n) .kemo{animation-delay:.7s}.kf{transition:transform .2s ease}.kf .face{transition:border-color .2s,box-shadow .2s}.kf:hover{transform:translateY(-3px)}.kf:hover .face,.kf:focus-visible .face{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent),0 12px 28px color-mix(in srgb,var(--blue) 22%,transparent)}.kf:hover .kemo{animation-duration:.9s}.kf:hover .face,.kf:focus-visible .face{background:color-mix(in srgb,var(--blue) 9%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 40%,transparent),0 0 24px color-mix(in srgb,var(--blue) 35%,transparent)}@media (prefers-reduced-motion:reduce){.kemo{animation:none}.kf,.kf:hover{transform:none}}.kx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:grid;gap:10px;margin-top:12px}.kxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.kxh h3{margin:0;font-size:18px}.kxc{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:32px;height:32px;cursor:pointer;font:inherit}" + KCSS;
+    + ".kf .stk-q{align-self:center;text-align:center;letter-spacing:3px;font-size:15px}@keyframes kbounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}60%{transform:translateY(0)}72%{transform:translateY(-2px)}}.kemo{display:inline-block;animation:kbounce 2.2s ease-in-out infinite}.kf:nth-child(3n+2) .kemo{animation-delay:.35s}.kf:nth-child(3n) .kemo{animation-delay:.7s}.kf{transition:transform .2s ease}.kf .face{transition:border-color .2s,box-shadow .2s}.kf:hover{transform:translateY(-3px)}.kf:hover .face,.kf:focus-visible .face{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent),0 12px 28px color-mix(in srgb,var(--blue) 22%,transparent)}.kf:hover .kemo{animation-duration:.9s}.kf:hover .face,.kf:focus-visible .face{background:color-mix(in srgb,var(--blue) 9%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 40%,transparent),0 0 24px color-mix(in srgb,var(--blue) 35%,transparent)}@keyframes kglow{0%,100%{filter:drop-shadow(0 0 3px rgba(150,170,255,.55))}50%{filter:drop-shadow(0 0 14px rgba(170,140,255,.95))}}.kemo.kstar{animation:kbounce 2.2s ease-in-out infinite,kglow 2.6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.kemo.kstar{animation:none;filter:drop-shadow(0 0 8px rgba(160,150,255,.8))}}@media (prefers-reduced-motion:reduce){.kemo{animation:none}.kf,.kf:hover{transform:none}}.kx{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:grid;gap:10px;margin-top:12px}.kxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.kxh h3{margin:0;font-size:18px}.kxc{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:32px;height:32px;cursor:pointer;font:inherit}" + KCSS;
   document.head.appendChild(st);
 })();
 function kpiSheet(s) {

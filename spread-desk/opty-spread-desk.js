@@ -34,8 +34,8 @@ const surp = q => (q.a - q.e) / Math.max(Math.abs(q.e), .01);
 function beatOf(s) {
   const L = s.eps.slice(-4), beats = L.filter(q => q.a > q.e).length, avg = L.reduce((t, q) => t + surp(q), 0) / L.length, last = L[L.length - 1];
   const k = beats === 4 ? "rocket" : (beats <= 2 || last.a < last.e) ? "bump" : "cruise";
-  const star = beats === 4 && avg >= .05;   /* on fire: beat all 4 by 5%+ on average */
-  return star ? {k, ...BEAT[k], beats, avg, star, e: "\ud83d\udd25", n: "On fire", d: "Beat estimates in all 4 of the last 4 quarters, by 5%+ on average"} : {k, ...BEAT[k], beats, avg, star};
+  const star = beats === 4 && avg >= .05;   /* among the stars: beat all 4 by 5%+ on average */
+  return star ? {k, ...BEAT[k], beats, avg, star, e: "\ud83c\udf0c", n: "Among the stars", d: "Beat estimates in all 4 of the last 4 quarters, by 5%+ on average"} : {k, ...BEAT[k], beats, avg, star};
 }
 const dayNum = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const etToday = () => new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
