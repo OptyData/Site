@@ -169,9 +169,11 @@ function overview(){
 /* Weather note on commodity cards (from weather.json, written by ~/cee/cee.py). "View forecast" opens the AES
    coming-soon page for now; later each commodity's own AES view (change AES_LINK). */
 const AES_LINK={_:"https://www.optymystz.com/aes"};
-const WX_TXT={warm:["\u2600\ufe0f Warmer weather ahead","Less heating needed for the next 2 weeks. That can push gas prices down."],
-  cold:["\u2744\ufe0f Colder weather ahead","More heating needed for the next 2 weeks. That can push gas prices up."],
-  normal:["\u26c5 Normal winter weather ahead","Heating needs look about normal for the next 2 weeks. No big push from the weather."]};
+const WX_TXT={warm:["\u2600\ufe0f Warmer weather ahead","Across the US, homes and businesses need less heat for the next 2 weeks. Weather is one thing that moves gas prices, and this can push them down."],
+  bitwarm:["\ud83c\udf24\ufe0f A bit warmer ahead","Across the US, homes and businesses need a little less heat for the next 2 weeks. Weather is one thing that moves gas prices; this is a small push down."],
+  normal:["\u26c5 Normal winter weather ahead","Across the US, heating needs look about normal for the next 2 weeks. No big push on gas prices from the weather."],
+  bitcold:["\ud83c\udf25\ufe0f A bit colder ahead","Across the US, homes and businesses need a little more heat for the next 2 weeks. Weather is one thing that moves gas prices; this is a small push up."],
+  cold:["\u2744\ufe0f Colder weather ahead","Across the US, homes and businesses need more heat for the next 2 weeks. Weather is one thing that moves gas prices, and this can push them up."]};
 function wxOf(i){const w=D._wx;if(i.sym!=="NG=F"||!w||!w.ng||!WX_TXT[w.ng.state]||w.ng.pct==null)return null;
   if(Date.now()-new Date(w.asof).getTime()>36*3600*1000)return null;return w.ng;}
 function wxBox(i,f){const w=wxOf(i);if(!w)return "";const t=WX_TXT[w.state],pos=Math.max(3,Math.min(97,w.pct-50));
