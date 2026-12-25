@@ -168,7 +168,7 @@ function overview(){
 
 /* Weather note on commodity cards (from weather.json, written by ~/cee/cee.py). "View forecast" opens the AES
    coming-soon page for now; later each commodity's own AES view (change AES_LINK). */
-const AES_LINK={_:"https://www.optymystz.com/aes"};
+const AES_LINK={_:"https://www.optymystz.com/a-e-s"};
 const WX_TXT={warm:["\u2600\ufe0f Warmer weather ahead","Across the US, homes and businesses need less heat for the next 2 weeks. Weather is one thing that moves gas prices, and this can push them down."],
   bitwarm:["\ud83c\udf24\ufe0f A bit warmer ahead","Across the US, homes and businesses need a little less heat for the next 2 weeks. Weather is one thing that moves gas prices; this is a small push down."],
   normal:["\u26c5 Normal winter weather ahead","Across the US, heating needs look about normal for the next 2 weeks. No big push on gas prices from the weather."],
