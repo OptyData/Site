@@ -69,6 +69,20 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.card,.card.wide{grid-column:span 3}.how{grid-template-columns:1fr}}
 @media (max-width:640px){.card,.card.wide{grid-column:span 6}.hero .wrap{padding-top:28px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.getapp{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:11px 18px 11px 12px;border-radius:14px;border:0;background:var(--ink);color:var(--card);font:700 15px/1 var(--body);cursor:pointer;text-decoration:none}
+.getapp img{width:28px;height:28px;border-radius:8px}
+.getapp:hover{filter:brightness(1.12)}.getapp:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.appbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.appbox[hidden]{display:none}
+.appbox>img{width:64px;height:64px;border-radius:16px}
+.appbox h2{font-size:22px;font-weight:800}
+.appbox p{margin:4px 0 0;color:var(--soft);font-size:14.5px}
+.appbox ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.appbox .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.appbox .btn{border-radius:12px;padding:10px 16px;font:700 14.5px/1 var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.appbox .btn.main{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.appbox .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:520px){.appbox{grid-template-columns:1fr}.appbox>img{width:52px;height:52px}}
 </style>
 <script src="/opty-theme.js"></script>
 </head>
@@ -80,6 +94,7 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
       <div class="kicker">Opty Data · live market reads</div>
       <h1>The market's mood, in one glance.</h1>
       <p class="lead">Hourly vibe scores for 70 assets, what option "insurance" costs today, earnings track records and market hours. Everything updates on its own, and every source is checked every 15 minutes.</p>
+      <button type="button" class="getapp" id="getApp"><img src="/icons/icon-192.png" alt="">Get the app</button>
     </div>
     <div class="pulse" aria-live="polite">
       <div class="pulse-top"><span class="big-emo" id="hEmo">…</span><div><b id="hScore">–</b><small id="hLabel">Overall market vibe</small></div></div>
@@ -91,6 +106,15 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
 </header>
 <main>
   <div class="wrap">
+    <section class="appbox" id="appBox" hidden aria-labelledby="appH">
+      <img src="/icons/icon-192.png" alt="">
+      <div>
+        <h2 id="appH">Get the Opty Data app</h2>
+        <p>It's this website on your home screen: one tap to open, full screen, no app store, and always up to date. Free.</p>
+        <ol id="appSteps"></ol>
+        <div class="row"><button type="button" class="btn main" id="appGo" hidden>Install now</button><button type="button" class="btn" id="appX">Close</button></div>
+      </div>
+    </section>
     <section>
       <div class="sec-h"><h2>Today on Opty Data</h2><p>Tap a card to open the full page.</p></div>
       <div class="grid" style="margin-top:14px">
@@ -236,6 +260,26 @@ const DESK={fx:"Currencies",crypto:"Crypto",commodities:"Commodities",stocks:"In
   unsk("dCount",`${c.g}/${T.sources.length}`);$("dWord").textContent=c.r?`${c.r} need attention`:c.y?`${c.y} running late`:"All clear";$("dWord").className=c.r?"r":c.y?"y":"g";
   $("dDots").innerHTML=T.sources.map(s=>`<i class="d${st(s)}" title="${esc(s.name)}"></i>`).join("");}
  else unsk("dCount","–");
+})();
+</script>
+<script>
+/* 2026-12-25 Get the app: the app IS this website installed to the home screen (manifest + offline helper from nav.js). */
+(function(){
+  var A=window.OptyApp||{},b=document.getElementById("getApp"),box=document.getElementById("appBox"),ol=document.getElementById("appSteps"),go=document.getElementById("appGo");
+  if(A.installed){b.hidden=true;return;}
+  var share='<b>Share</b> (the square with the arrow, at the bottom of Safari)';
+  function steps(){
+    if(A.prompt){ol.innerHTML="<li>Tap <b>Install now</b>.</li><li>Opty Data shows up on your home screen.</li>";go.hidden=false;return;}
+    go.hidden=true;
+    if(A.ios) ol.innerHTML="<li>Open this page in <b>Safari</b>.</li><li>Tap "+share+".</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>";
+    else ol.innerHTML="<li>Open your browser menu (<b>⋮</b> at the top or bottom).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Opty Data shows up on your home screen.</li>";
+  }
+  function open(){steps();box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"center"});(A.prompt?go:document.getElementById("appX")).focus({preventScroll:true});}
+  b.addEventListener("click",function(){ if(A.prompt){A.prompt.prompt();A.prompt.userChoice.then(function(c){if(c&&c.outcome==="accepted"){b.hidden=true;box.hidden=true;}});A.prompt=null;} else open(); });
+  go.addEventListener("click",function(){ if(A.prompt){A.prompt.prompt();A.prompt=null;} box.hidden=true; });
+  document.getElementById("appX").addEventListener("click",function(){box.hidden=true;b.focus();});
+  window.addEventListener("opty-app",function(){ if(A.installed){b.hidden=true;box.hidden=true;} else if(!box.hidden) steps(); });
+  if(/[?&]getapp/.test(location.search)) open();
 })();
 </script>
 </body>

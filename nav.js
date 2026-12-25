@@ -1,7 +1,7 @@
 /* Opty Data site header. Include right after <body>: <script src="/nav.js"></script> */
 (function () {
   var L = [["/", "Home", "🏠"], ["/vibes/", "Market Vibes", "🎛️"], ["/spread-desk/", "Index Insurance", "🧾"],
-           ["/kpi/", "KPI Tracker", "📊"], ["/calendar/", "Calendar", "🗓️"], ["/data/", "Data Sources", "🛰️"]];
+           ["/kpi/", "KPI Tracker", "📊"], ["/calendar/", "Calendar", "🗓️"], ["/data/", "Data Sources", "🛰️"], ["/alerts/", "Alerts", "\ud83d\udd14"]];
   var p = location.pathname.replace(/index\.html$/, "");
   var css = ".onav{position:sticky;top:0;z-index:50;background:rgba(14,27,44,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);color:#fff;font:500 14.5px/1.2 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}" +
     ".onav-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 16px;height:54px}" +
@@ -52,4 +52,27 @@
     f.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap";
     document.head.appendChild(f);
   }
+  /* 2026-12-25: the website is the Opty Data app. Every page gets the install files (manifest, icon,
+     offline helper), so "Add to Home Screen" installs this same site and the app always matches it. */
+  (function () {
+    var hd = document.head;
+    function tag(t, a) { if (a.rel && hd.querySelector('link[rel="' + a.rel + '"]') && a.rel !== "icon") return;
+      if (a.name && hd.querySelector('meta[name="' + a.name + '"]')) return;
+      var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); hd.appendChild(e); }
+    tag("link", { rel: "manifest", href: "/manifest.webmanifest" });
+    tag("link", { rel: "apple-touch-icon", href: "/icons/icon-192.png" });
+    tag("meta", { name: "theme-color", content: "#101a2b" });
+    tag("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+    tag("meta", { name: "mobile-web-app-capable", content: "yes" });
+    tag("meta", { name: "apple-mobile-web-app-title", content: "Opty Data" });
+    var A = window.OptyApp = window.OptyApp || {};
+    A.installed = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
+    A.ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    A.prompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); A.prompt = e; window.dispatchEvent(new Event("opty-app")); });
+    window.addEventListener("appinstalled", function () { A.installed = true; A.prompt = null; window.dispatchEvent(new Event("opty-app")); });
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+    }
+  })();
 })();
