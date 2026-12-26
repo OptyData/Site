@@ -40,8 +40,7 @@ p{margin:0}a{color:var(--blue);text-decoration:none;font-weight:700}a:hover{text
 `;
 var SITE=new URL("../",SRC).href;
 var P={vibes:{n:"Market Vibes",e:"\ud83c\udf9b\ufe0f",href:SITE+"vibes/"},ins:{n:"Index Insurance",e:"\ud83e\uddfe",href:SITE+"spread-desk/"},
- kpi:{n:"KPI Tracker",e:"\ud83d\udcca",href:SITE+"kpi/"},cal:{n:"Market Calendar",e:"\ud83d\uddd3\ufe0f",href:SITE+"calendar/"},
- site:{n:"Every page",e:"\ud83d\udda5\ufe0f",href:""}};
+ kpi:{n:"KPI Tracker",e:"\ud83d\udcca",href:SITE+"kpi/"},cal:{n:"Market Calendar",e:"\ud83d\uddd3\ufe0f",href:SITE+"calendar/"}};
 var L={yahoo:"https://finance.yahoo.com",coingecko:"https://www.coingecko.com",ssga:"https://www.ssga.com",nasdaq:"https://www.nasdaq.com",alpaca:"https://alpaca.markets",cboe:"https://www.cboe.com",
  nyse:"https://www.nyse.com/markets/hours-calendars",sifma:"https://www.sifma.org/resources/general/holiday-schedule/",fed:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"};
 function a(k,t){return '<a href="'+L[k]+'" target="_blank" rel="noopener">'+t+'</a>'}
@@ -60,8 +59,7 @@ var CAT=[
  {id:"earnings",pg:"kpi",who:a("nasdaq","Nasdaq.com"),gives:"Next earnings dates and the last quarters of results vs. estimates",upd:"\ud83d\ude80\u2696\ufe0f\u26a0\ufe0f emoji, quarter boxes, earnings countdowns",every:"Weekdays, 7:40 AM ET"},
  {id:"kpilist",pg:"kpi",who:a("cboe","Cboe")+" announcement (October 2026)",gives:"Which companies and metrics have KPI contracts",upd:"\u2705 and \ud83d\udc40 labels",every:"Updated by hand"},
  {id:"calendar",pg:"cal",who:a("nyse","NYSE")+", "+a("sifma","SIFMA")+" and the "+a("fed","Federal Reserve"),gives:"Market holidays, early closes, bond-only closures, Fed meetings and minutes",upd:"Calendar days and the open/closed stoplight on Market Vibes",every:"Built in for 2026 to 2027"},
- {id:"earnings",pg:"cal",who:a("nasdaq","Nasdaq.com"),gives:"Earnings dates for the tracked companies",upd:"\ud83d\udcc5 earnings days on the calendar",every:"Weekdays, 7:40 AM ET"},
- {id:"pages",pg:"site",who:"Opty Data page check",gives:"Opens every page the way a visitor does and checks that it draws",upd:"The page check row",every:"Hourly"}];
+ {id:"earnings",pg:"cal",who:a("nasdaq","Nasdaq.com"),gives:"Earnings dates for the tracked companies",upd:"\ud83d\udcc5 earnings days on the calendar",every:"Weekdays, 7:40 AM ET"}];
 function fmt(s){if(!s)return"";var d=new Date(s);if(isNaN(d))return s;
  var m=Math.round((Date.now()-d)/60000),ago=m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago";
  return d.toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"2-digit"})+" ET \u00b7 "+ago}
