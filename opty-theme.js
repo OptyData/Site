@@ -75,7 +75,7 @@
 
   /* ---- tokens: fixed text and up/down colors per mode (high contrast), seasonal everything else */
   var BASECOL = {
-    light: {bg: "#F2F5F9", panel: "#FFFFFF", soft: "#E9EEF5", line: "#C6D0DD", ink: "#0B1626", mute: "#44526A",
+    light: {bg: "#E3E8EF", panel: "#FFFFFF", soft: "#E2E8F0", line: "#C6D0DD", ink: "#0B1626", mute: "#44526A",
             up: "#04784A", down: "#C0222B", upSoft: "#DCF4E8", downSoft: "#FCE3E3"},
     dark:  {bg: "#090F1A", panel: "#111B2B", soft: "#192538", line: "#2B3A52", ink: "#F3F6FC", mute: "#AEBACC",
             up: "#3DDC97", down: "#FF7B7B", upSoft: "rgba(61,220,151,.16)", downSoft: "rgba(255,123,123,.16)"}
