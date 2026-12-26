@@ -150,6 +150,18 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
           <div class="dots" id="dDots" aria-hidden="true"></div>
           <span class="go">Open Data Sources →</span>
         </a>
+        <a class="card wide" href="/indexes/">
+          <div class="card-h"><span class="ic">📈</span><div><h3>OPTY Indexes</h3><span>Six League team indexes and the League index</span></div></div>
+          <div class="stat"><b id="xLvl" class="sk">0.000</b><em id="xDay"></em></div>
+          <p class="line" id="xNote"></p>
+          <span class="go">Open OPTY Indexes →</span>
+        </a>
+        <a class="card wide" href="/alerts/">
+          <div class="card-h"><span class="ic">🔔</span><div><h3>Market Alerts</h3><span>Every stage change for SPY, QQQ and DIA</span></div></div>
+          <div class="chips" id="aNow"></div>
+          <p class="line">Macro is the big picture, Today is the last 30 minutes.</p>
+          <span class="go">Open Market Alerts →</span>
+        </a>
       </div>
     </section>
     <section>
@@ -280,6 +292,22 @@ const DESK={fx:"Currencies",crypto:"Crypto",commodities:"Commodities",stocks:"In
   document.getElementById("appX").addEventListener("click",function(){box.hidden=true;b.focus();});
   window.addEventListener("opty-app",function(){ if(A.installed){b.hidden=true;box.hidden=true;} else if(!box.hidden) steps(); });
   if(/[?&]getapp/.test(location.search)) open();
+})();
+</script>
+<script>
+/* 2026-12-25 OPTY Indexes + Market Alerts cards */
+(function(){
+  function g(u){return fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function pct(v){v=+v||0;return (v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(2)+"%";}
+  g("/indexes/data.json").then(function(d){ if(!d) return; var L=d.league,b=document.getElementById("xLvl"),e=document.getElementById("xDay");
+    b.textContent=(+L.level).toFixed(3); b.classList.remove("sk");
+    if(d.started){e.textContent=pct(L.since)+" since start"; e.className=L.since>0?"g":L.since<0?"r":"";}
+    var n=document.getElementById("xNote");
+    n.textContent=!d.started?"League Index. Trial run starts Mon, Dec 28.":d.phase.key==="trial"?"League Index. Trial run; official tracking starts Jan 4, 2027.":"League Index, all 78 stocks.";
+  });
+  g("/spread-desk/stage.json").then(function(s){ if(!s||!s.idx) return;
+    document.getElementById("aNow").innerHTML=["SPY","QQQ","DIA"].map(function(k){var x=s.idx[k]||{};return '<span class="chip">'+k+" \u00b7 "+String(x.name||"").replace(/[<>&]/g,"")+"</span>";}).join("");
+  });
 })();
 </script>
 </body>

@@ -1,7 +1,7 @@
 /* Opty Data site header. Include right after <body>: <script src="/nav.js"></script> */
 (function () {
   var L = [["/", "Home", "🏠"], ["/vibes/", "Market Vibes", "🎛️"], ["/spread-desk/", "Index Insurance", "🧾"],
-           ["/kpi/", "KPI Tracker", "📊"], ["/calendar/", "Calendar", "🗓️"], ["/data/", "Data Sources", "🛰️"], ["/alerts/", "Alerts", "\ud83d\udd14"]];
+           ["/kpi/", "KPI Tracker", "📊"], ["/indexes/", "Indexes", "\ud83d\udcc8"], ["/calendar/", "Calendar", "🗓️"], ["/data/", "Data Sources", "🛰️"], ["/alerts/", "Alerts", "\ud83d\udd14"]];
   var p = location.pathname.replace(/index\.html$/, "");
   var css = ".onav{position:sticky;top:0;z-index:50;background:rgba(14,27,44,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);color:#fff;font:500 14.5px/1.2 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}" +
     ".onav-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 16px;height:54px}" +
@@ -27,6 +27,7 @@
     ".onav-menu a:hover,.onav-menu a:focus-visible{background:rgba(255,255,255,.1);outline:none}" +
     "html[data-opty-mode] .onav-menu{background:var(--o-panel);border-color:var(--o-line)}html[data-opty-mode] .onav-menu a{color:var(--o-ink)}html[data-opty-mode] .onav-menu a small{color:var(--o-mute)}" +
     "html[data-opty-mode] .onav-menu a:hover,html[data-opty-mode] .onav-menu a:focus-visible{background:var(--o-soft)}" +
+    "@media (max-width:1240px) and (min-width:821px){.onav-links a{padding:8px 8px;font-size:13.5px}.onav-in{gap:8px}}" +
     "@media (max-width:820px){.onav-tg{position:absolute;right:16px;top:9px}.onav-in{position:relative}.onav-in{height:auto;flex-wrap:wrap;padding:10px 16px 6px;gap:6px}.onav-links{margin-left:0;width:100%;padding-bottom:4px;flex-wrap:wrap;overflow:visible}.onav-links a{padding:7px 10px;font-size:13.5px}}";
   var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   var n = document.createElement("nav"); n.className = "onav"; n.setAttribute("aria-label", "Opty Data");

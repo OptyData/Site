@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPTY Indexes</title><meta name="description" content="Six team indexes and the League index, built from the OPTY Investment League rosters. Paper indexes, not investable.">
+<link rel="icon" href="/icons/icon.svg">
+<style>
+:root{--bg:var(--o-bg,#f4f7fb);--card:var(--o-panel,#fff);--ink:var(--o-ink,#0e1b2c);--mute:var(--o-mute,#5d6b7d);--line:var(--o-line,#e3e9f1);--soft:var(--o-soft,#eef2f8);
+--up:var(--o-up,#16a457);--down:var(--o-down,#d64545);--acc:var(--o-blue,#2f6bff);
+--head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:26px max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px));display:grid;gap:20px}
+h1{font:800 clamp(30px,6vw,44px)/1.03 var(--head);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font:800 20px var(--head);letter-spacing:-.02em;margin:0}
+.lead{color:var(--mute);margin:8px 0 0;max-width:62ch;font-size:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--soft);border:1px solid var(--line)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--acc))}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--down)}
+.lg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.lg .tk{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.lg b{display:block;font:800 22px var(--head);letter-spacing:-.02em}
+.lg p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.big{font:800 42px/1 var(--head);letter-spacing:-.03em;text-align:right}
+.big small{display:block;font:700 13px var(--body);margin-top:6px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0;grid-template-rows:auto auto 1fr auto}
+.tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,27,44,.08)}
+.tile:focus-visible,.lg:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tile .tk{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.tile b{font:800 18px var(--head);letter-spacing:-.02em}
+.tile p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.4}
+.tile .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tile .lv{font:800 28px/1 var(--head);letter-spacing:-.03em}
+.tile .ch{font-size:13px;font-weight:700;text-align:right}
+.tile .ch span{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:14px}
+.sheet[hidden]{display:none}
+.sh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sh-top h2{font-size:24px}
+.x{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 14px;font:700 13.5px var(--body);cursor:pointer}
+.x:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats span{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.stats b{display:block;color:var(--ink);font:800 18px var(--head)}
+.chart{width:100%;height:auto;display:block}
+.cnote{font-size:13px;color:var(--mute);margin:0}
+.tier h3{font:800 15px var(--head);margin:6px 0 4px}
+.tier h3 span{font:500 12.5px var(--body);color:var(--mute);margin-left:6px}
+.st{display:grid;grid-template-columns:62px minmax(0,1fr) 64px 70px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.st:last-child{border-bottom:0}
+.st .s{font-weight:800}
+.st .n{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .w,.st .d{text-align:right}
+.st .w{color:var(--mute);font-size:13px}
+.sthead{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+summary{cursor:pointer;font:800 17px var(--head);padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--mute)}
+details[open] summary::after{content:"\2212"}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.rules{display:grid;gap:10px;padding-bottom:16px;font-size:14.5px}
+.rules p{margin:0}
+.rules dl{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:8px 14px;margin:0}
+.rules dt{font-weight:700}.rules dd{margin:0;color:var(--mute)}
+.log{display:grid;gap:8px;padding-bottom:16px;font-size:14px}
+.log div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}
+.log span{color:var(--mute);font-variant-numeric:tabular-nums}
+.foot{font-size:12.5px;color:var(--mute);margin:0}
+.empty{color:var(--mute);text-align:center;padding:30px 8px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.lg{grid-template-columns:1fr}.big{text-align:left}.st{grid-template-columns:54px minmax(0,1fr) 52px 62px;font-size:13.5px}.rules dl{grid-template-columns:1fr}.rules dd{margin-bottom:6px}.log div{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+<script src="/opty-theme.js"></script>
+</head><body><script src="/nav.js"></script>
+<div class="wrap">
+  <header>
+    <h1>OPTY Indexes</h1>
+    <p class="lead">Six team indexes and one League index, built from the OPTY Investment League rosters. Each one starts at 1.000. If it reads 1.050, those stocks are up 5% together since the start.</p>
+    <span class="chip" id="phase"><i></i>Loading...</span>
+  </header>
+  <div id="app"><div class="empty">Loading the indexes...</div></div>
+  <section class="sheet" id="sheet" hidden aria-live="polite"></section>
+  <details id="how">
+    <summary>How the indexes work</summary>
+    <div class="rules">
+      <p>Every index follows the same written rules, so anyone can check the math.</p>
+      <dl>
+        <dt>Starting point</dt><dd>Each index starts at 1.000 on its base date's closing prices. The trial run starts from the Dec 24, 2026 close. Official tracking starts Mon, Jan 4, 2027, from the Dec 31, 2026 close (Jan 1 is a market holiday).</dd>
+        <dt>13 stocks per team</dt><dd>Starting 5 count the most (about 10.4% each, 52% together), Rotation next (about 7.0% each, 35%), Bench the least (about 4.3% each, 13%).</dd>
+        <dt>How the level moves</dt><dd>Each stock gets a fixed number of "units" on the base date: its weight divided by its closing price. The level is the units times today's prices, added up. Price only, dividends not included.</dd>
+        <dt>League Index</dt><dd>All 78 stocks. Each team counts the same, so the League level is the average of the six team levels.</dd>
+        <dt>Updates</dt><dd>Every 15 minutes while the market is open, and an official close each trading day. Prices from Alpaca (SIP feed).</dd>
+        <dt>Roster changes</dt><dd>Reviewed on Fridays and rebalanced back to the target weights each quarter. A Starting 5 stock that falls 15% below its high moves to the Bench at the next review. When a stock comes in or out, the units are reset at that close so the level does not jump. Every change is logged below with its date and reason, and past levels are never edited.</dd>
+        <dt>Company events</dt><dd>Stock splits change the units, not the level. A stock that is bought out or delisted leaves at its last close and the next stock in line takes its place.</dd>
+      </dl>
+    </div>
+  </details>
+  <details id="chg"><summary>Change log</summary><div class="log" id="log"></div></details>
+  <p class="foot">Paper indexes for information only. They are not investable and are not investment advice. Trial-run levels are practice numbers, not a track record.</p>
+</div>
+<script>
+(function(){
+  var D=null,open=null;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function pct(v){v=+v||0;return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"%";}
+  function cls(v){return v>0?"up":v<0?"dn":"";}
+  function lv(v){return (+v).toFixed(3);}
+  function day(d){return new Date(d+"T12:00:00Z").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});}
+  function tm(a){var h=+a.slice(11,13),m=a.slice(14,16);return (h%12||12)+":"+m+(h<12?" AM":" PM")+" ET";}
+  function phaseText(d){
+    var p=d.phase,n=d.next,c="var(--acc)",t;
+    if(!d.started){t=p.label+" starts "+day(p.start);c="var(--mute)";}
+    else if(p.key==="trial"){t="Trial run: practice numbers. Official tracking starts "+(n?day(n.start):"soon");c="#c98a00";}
+    else{t="Official since "+day(p.start);c="var(--up)";}
+    if(d.started) t+=" · "+(d.mode==="close"?"Close of "+day(d.date):"As of "+tm(d.asof));
+    var el=document.getElementById("phase");el.style.setProperty("--c",c);el.innerHTML="<i></i>"+esc(t);
+  }
+  function tile(x){
+    return '<button type="button" class="tile" data-t="'+esc(x.ticker)+'" aria-label="'+esc(x.name)+' index details"><span class="tk">'+esc(x.ticker)+'</span><b>'+esc(x.name)+'</b><p>'+esc(x.plain)+'</p>'+
+      '<div class="row"><span class="lv num">'+lv(x.level)+'</span><span class="ch num '+cls(x.day)+'">'+pct(x.day)+' today<span>'+pct(x.since)+' since start</span></span></div></button>';
+  }
+  function chart(x){
+    var pts=(x.hist||[]).slice();
+    var base=D.phase.base_date;
+    pts.unshift([base,D.base_level]);
+    if(D.mode!=="close"&&D.traded_today) pts.push([D.date,x.level]);
+    var seen={},P=[];pts.forEach(function(p){if(!seen[p[0]]||p===pts[pts.length-1]){seen[p[0]]=1;P=P.filter(function(q){return q[0]!==p[0];});P.push(p);}});
+    if(P.length<2) return '<p class="cnote">The chart fills in after the first trading day.</p>';
+    var W=640,H=220,L=54,R=12,T=12,B=26,ys=P.map(function(p){return p[1];}).concat([D.base_level]);
+    var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=Math.max((hi-lo)*.15,.004);lo-=pad;hi+=pad;
+    function X(i){return L+(W-L-R)*i/(P.length-1);} function Y(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo));}
+    var line=P.map(function(p,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(p[1]).toFixed(1);}).join(" ");
+    var last=P[P.length-1][1],col=last>=D.base_level?"var(--up)":"var(--down)";
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(x.name)+' level since the start">';
+    [hi-pad,(hi+lo)/2,lo+pad].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="13" fill="var(--mute)">'+v.toFixed(3)+'</text>';});
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(D.base_level).toFixed(1)+'" y2="'+Y(D.base_level).toFixed(1)+'" stroke="var(--mute)" stroke-dasharray="4 4" stroke-width="1"/>';
+    s+='<path d="'+line+' L'+X(P.length-1).toFixed(1)+' '+(H-B)+' L'+L+' '+(H-B)+' Z" fill="'+col+'" opacity=".10"/>';
+    s+='<path d="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/>';
+    s+='<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(last).toFixed(1)+'" r="4" fill="'+col+'"/>';
+    s+='<text x="'+L+'" y="'+(H-6)+'" font-size="13" fill="var(--mute)">'+esc(day(P[0][0]))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="13" fill="var(--mute)">'+esc(day(P[P.length-1][0]))+'</text></svg>';
+    return s+'<p class="cnote">Dashed line = 1.000, the starting point.</p>';
+  }
+  function members(x){
+    var tiers=["Starting 5","Rotation","Bench"],h="";
+    tiers.forEach(function(t){
+      var m=x.members.filter(function(s){return s.tier===t;}); if(!m.length) return;
+      h+='<div class="tier"><h3>'+esc(t)+'<span>'+(m[0].w).toFixed(1)+'% each</span></h3><div class="st sthead"><span>Stock</span><span>Company</span><span class="w">Counts</span><span class="d">Today</span></div>';
+      m.forEach(function(s){h+='<div class="st"><span class="s">'+esc(s.s)+'</span><span class="n">'+esc(s.n)+'</span><span class="w num">'+s.share.toFixed(1)+'%</span><span class="d num '+cls(s.day)+'">'+pct(s.day)+'</span></div>';});
+      h+='</div>';
+    });
+    return h;
+  }
+  function sheet(t){
+    var el=document.getElementById("sheet");
+    var x=t===D.league.ticker?D.league:D.indexes.filter(function(i){return i.ticker===t;})[0];
+    if(!x){el.hidden=true;open=null;return;}
+    open=t;
+    var h='<div class="sh-top"><div><span class="tk" style="font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)">'+esc(x.ticker)+'</span><h2>'+esc(x.name)+'</h2><p class="cnote" style="font-size:14px;margin-top:4px">'+esc(x.plain)+'</p></div><button type="button" class="x" id="close">Close</button></div>';
+    h+='<div class="stats"><span>Level<b class="num">'+lv(x.level)+'</b></span><span>Today<b class="num '+cls(x.day)+'">'+pct(x.day)+'</b></span><span>Since start<b class="num '+cls(x.since)+'">'+pct(x.since)+'</b></span></div>';
+    h+=chart(x);
+    if(x.members) h+=members(x)+'<p class="cnote">"Counts" is how much of the index each stock makes up right now. It drifts as prices move and resets at each quarterly rebalance.</p>';
+    else h+='<p class="cnote">The League Index is the six team indexes averaged together. Tap a team to see its 13 stocks.</p>';
+    el.innerHTML=h;el.hidden=false;
+    document.getElementById("close").onclick=function(){el.hidden=true;open=null;var b=document.querySelector('[data-t="'+t+'"]');if(b)b.focus();};
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function render(){
+    phaseText(D);
+    var L=D.league;
+    var h='<button type="button" class="lg" data-t="'+esc(L.ticker)+'" aria-label="League Index details"><div><span class="tk">'+esc(L.ticker)+'</span><b>'+esc(L.name)+'</b><p>'+esc(L.plain)+'</p></div>'+
+      '<div class="big num">'+lv(L.level)+'<small class="'+cls(L.day)+'">'+pct(L.day)+' today · '+pct(L.since)+' since start</small></div></button>';
+    h+='<h2 style="margin:22px 0 10px">The six teams</h2><div class="grid">'+D.indexes.map(tile).join("")+'</div>';
+    document.getElementById("app").innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(b){b.addEventListener("click",function(){sheet(b.getAttribute("data-t"));});});
+    document.getElementById("log").innerHTML=(D.changes||[]).slice().reverse().map(function(c){return '<div><span>'+esc(day(c.date))+'</span><p style="margin:0">'+esc(c.what)+'</p></div>';}).join("")||'<p class="cnote">No changes yet.</p>';
+    if(open) sheet(open);
+  }
+  function load(){
+    fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){D=d;render();})
+      .catch(function(){if(!D)document.getElementById("app").innerHTML='<div class="empty">The indexes could not load right now. They refresh every few minutes, so try again shortly.</div>';});
+  }
+  load(); setInterval(load,5*60*1000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+})();
+</script>
+</body></html>
