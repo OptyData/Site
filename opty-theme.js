@@ -28,7 +28,8 @@
     valentine: {n: "Valentine's",    c: ["#DE3F78", "#F28AB0", "#AE1240"], fx: ["💗", "💕"], b: "💗"},
     july4:     {n: "Fourth of July", c: ["#D62839", "#1D4ED8", "#B9C3D6"], fx: ["🎆", "⭐", "🎇"], b: "🎆"},
     halloween: {n: "Halloween",      c: ["#F57212", "#3A2950", "#7B3AED"], fx: ["🎃", "🦇", "🍂"], b: "🎃"},
-    thanks:    {n: "Thanksgiving",   c: ["#C88A1A", "#8C4A1C", "#B4502A"], fx: ["🍂", "🦃", "🌽"], b: "🦃"}
+    thanks:    {n: "Thanksgiving",   c: ["#C88A1A", "#8C4A1C", "#B4502A"], fx: ["🍂", "🦃", "🌽"], b: "🦃"},
+    newyear:   {n: "New Year",       c: ["#C9971C", "#3B3F9E", "#B8C0D0"], fx: ["🎆", "🎉", "✨", "🥂", "🎊"], b: "🎉"}
   };
   // base seasons peak on these dates and blend in between (Sept is already mostly autumn, Dec mostly Christmas)
   var BASE = [[1, 20, "winter"], [4, 20, "spring"], [7, 20, "summer"], [10, 5, "autumn"], [12, 15, "christmas"]];
@@ -45,7 +46,8 @@
     u = u * u * (3 - 2 * u);                                   // smoothstep: slow at the peaks, faster in between
     var mix = [[a[1], 1 - u], [b[1], u]];
     var hol = [["valentine", day(y, 2, 14), 7, .7], ["july4", day(y, 7, 4), 6, .75], ["halloween", day(y, 10, 31), 8, .8],
-               ["thanks", thanksgiving(y), 5, .6]], hw = 0, hk = null;
+               ["thanks", thanksgiving(y), 5, .6],
+               ["newyear", Math.abs(now - day(y, 1, 1)) < Math.abs(now - day(y + 1, 1, 1)) ? day(y, 1, 1) : day(y + 1, 1, 1), 7, .85]], hw = 0, hk = null;
     hol.forEach(function (h) { var dd = Math.abs(now - h[1]), w = dd < h[2] ? h[3] * (1 - dd / h[2]) : 0; if (w > hw) { hw = w; hk = h[0]; } });
     if (hk) { mix = mix.map(function (m) { return [m[0], m[1] * (1 - hw)]; }); mix.push([hk, hw]); }
     mix.sort(function (p, q) { return q[1] - p[1]; });
