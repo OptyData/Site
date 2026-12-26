@@ -32,7 +32,7 @@
   var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   var n = document.createElement("nav"); n.className = "onav"; n.setAttribute("aria-label", "Opty Data");
   n.innerHTML = '<div class="onav-in"><div class="onav-home"><button type="button" class="onav-brand" aria-haspopup="true" aria-expanded="false" aria-controls="onav-menu"><span class="onav-dot" aria-hidden="true"></span>Opty Data<span class="onav-car" aria-hidden="true">▾</span></button>' +
-    '<div class="onav-menu" id="onav-menu" hidden><a href="/">Opty Data home<small>Back to the Opty Data front page</small></a><a href="https://www.optymystz.com/">OptyMystz.com<small>The main OptyMystz website</small></a></div></div><div class="onav-links">' +
+    '<div class="onav-menu" id="onav-menu" hidden><a href="/">Opty Data home<small>Back to the Opty Data front page</small></a><a href="https://www.optymystz.com/">OptyMystz.com<small>The main OptyMystz website</small></a>' + (function(){var d=new Date(),m=d.getMonth(),n=d.getDate();return (m===11&&n>=20)||(m===0&&n<=7)?'<a href="/newyear/">\ud83c\udf86 New Year countdown<small>Watch the Opty Ball drop and pop the champagne</small></a>':"";})() + '</div></div><div class="onav-links">' +
     L.slice(1).map(function (x) { return '<a href="' + x[0] + '"' + (p === x[0] ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + x[2] + '</i>' + x[1] + '</a>'; }).join("") +
     '</div><button type="button" class="opty-toggle onav-tg" aria-label="Switch between light and dark mode" title="Light / dark">\ud83c\udf19</button></div>';
   document.body.insertBefore(n, document.body.firstChild);

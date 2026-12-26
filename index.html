@@ -74,6 +74,10 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
 .getapp:hover{filter:brightness(1.12)}.getapp:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .appbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
 .appbox[hidden]{display:none}
+.nyb{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;text-decoration:none;color:#f4f1e6;background:radial-gradient(120% 140% at 20% 0%,#2a3480 0%,#141a44 45%,#070b1d 100%);border:1px solid rgba(232,184,74,.5)}
+.nyb[hidden]{display:none}.nyb:hover{border-color:#e8b84a}.nyb:focus-visible{outline:3px solid #e8b84a;outline-offset:2px}
+.nyb-e{font-size:30px}.nyb b{display:block;font:800 18px var(--head);color:#e8b84a}.nyb small{display:block;font-size:13.5px;opacity:.85}
+.nyb-go{margin-left:auto;font-weight:700;white-space:nowrap}
 .appbox>img{width:64px;height:64px;border-radius:16px}
 .appbox h2{font-size:22px;font-weight:800}
 .appbox p{margin:4px 0 0;color:var(--soft);font-size:14.5px}
@@ -106,6 +110,7 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
 </header>
 <main>
   <div class="wrap">
+    <a class="nyb" id="nyBanner" href="/newyear/" hidden><span class="nyb-e" aria-hidden="true">🎆</span><span><b>Countdown to 2027</b><small>Watch the Opty Ball drop and pop the champagne to see which asset comes out.</small></span><span class="nyb-go">Open →</span></a>
     <section class="appbox" id="appBox" hidden aria-labelledby="appH">
       <img src="/icons/icon-192.png" alt="">
       <div>
@@ -126,10 +131,10 @@ footer .wrap{padding-top:18px;padding-bottom:28px;display:flex;justify-content:s
           <span class="go">Open Market Vibes →</span>
         </a>
         <a class="card wide" href="/spread-desk/">
-          <div class="card-h"><span class="ic">🧾</span><div><h3>Index Insurance</h3><span>VIX, monthly spreads on SPY, QQQ and DIA, Friday Play</span></div></div>
+          <div class="card-h"><span class="ic">🧾</span><div><h3>Index Insurance</h3><span>VIX, insurance prices, the weekly forecast and the 12-day index outlook</span></div></div>
           <div class="stat"><b id="iVix" class="sk">00.0</b><em id="iVixL"></em></div>
-          <p class="line" id="iPlay"></p>
           <p class="line" id="iWeek"></p>
+          <p class="line" id="iPlay"></p>
           <span class="go">Open Index Insurance →</span>
         </a>
         <a class="card" href="/kpi/">
@@ -235,6 +240,7 @@ const daysTo=iso=>Math.round((Date.parse(iso+"T12:00:00Z")-Date.parse(new Date()
 const pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"%";
 function mkt(){$("mkt").innerHTML=mktPills();}
 mkt();setInterval(mkt,60000);
+(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=20)||(m===0&&n<=7)){var b=$("nyBanner");b.hidden=false;if(m===0)b.querySelector("b").textContent="Happy New Year!";}})();
 const DESK={fx:"Currencies",crypto:"Crypto",commodities:"Commodities",stocks:"Index leaders",etfs:"Sector ETFs"};
 (async()=>{
  const [B,S,I,T]=await Promise.all([get("/data.json"),get("/spread-desk/data.json"),get("/insurance/data.json"),get("/status/status.json")]);
@@ -253,9 +259,18 @@ const DESK={fx:"Currencies",crypto:"Crypto",commodities:"Commodities",stocks:"In
  // Index Insurance
  if(I&&I.vix!=null){const v=I.vix,c=v>=20?["g","🟢 Rich"]:v>=12?["y","🟡 Fair"]:["r","🔴 Cheap"];unsk("iVix","VIX "+v.toFixed(1));$("iVixL").textContent=c[1];$("iVixL").className=c[0];}
  else unsk("iVix","VIX –");
- if(S&&S.trades&&S.trades.length){const p=S.trades.slice().sort((a,b)=>(a.rank??9)-(b.rank??9))[0],lv={green:"Chill",yellow:"Balanced",red:"Spicy"}[p.lv]||"";
-  $("iPlay").innerHTML=`Spotlight ${S.date===new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"})?"today":"("+shortDate(S.date)+")"}: <b>${esc(p.tk)} ${lv}</b> · collect $${p.collect} for $${p.risk} at risk · ${p.odds}% odds`;}
- if(S&&S.weekly){const w=S.weekly;$("iWeek").innerHTML=w.sitOut?`Friday Play: <b>sitting out this week</b>`:`Friday Play for ${shortDate(w.friday)}: <b>posted</b>`+(w.mood?" · mood: "+w.mood.map(m=>m.emo+" "+esc(m.word)).join(", "):"");}
+ // Weekly forecast + 12-day outlook (no plays on the site)
+ const nextFri=()=>{let d=new Date(tdy+"T12:00:00Z");for(let i=0;i<21;i++){const iso=d.toISOString().slice(0,10);if(d.getUTCDay()===5&&!(typeof MKCAL!=="undefined"&&MKCAL.stockClosed&&MKCAL.stockClosed[iso]))return iso===tdy?"today":shortDate(iso);d=new Date(d.getTime()+864e5);}return "Friday";};
+ const F=await get("/spread-desk/forecast.json"), tdy=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
+ if(S&&S.weekly){const w=S.weekly,t=!w.sitOut&&w.trades&&w.trades[0];
+  const wx=!t?["🌦️","Mixed skies","no clear direction, expect ups and downs"]:t.kind==="call_debit"?["🌈","After the storm","fear is peaking and a bounce looks likely"]:t.kind==="iron_condor"?["☀️","Sunny & calm",esc(t.tk)+" likely drifts sideways"]:["🌤️","Mostly sunny",esc(t.tk)+" likely holds up"];
+  $("iWeek").innerHTML=w.expiry&&w.expiry<tdy?`Weekly forecast: <b>the next one comes ${nextFri()}</b> after the close`:`Weekly forecast: <b>${wx[0]} ${wx[1]}</b> · ${wx[2]} through ${shortDate(w.expiry)}`;}
+ if(F&&F.idx){const sky=s=>s>44?["🎢","Roller coaster"]:s>36?["🌊","Wavy"]:s>28?["〰️","Choppy"]:["🛶","Smooth"];
+  const parts=["SPY","QQQ","DIA"].filter(k=>F.idx[k]&&F.idx[k].cone).map(k=>{const c=F.idx[k].cone.filter(d=>d.date>=tdy).slice(0,12);if(!c.length)return"";
+   const avg=c.reduce((a,d)=>a+d.storm,0)/c.length,rough=c.filter(d=>d.storm>36).length,x=sky(avg);
+   return `<b>${k}</b> ${x[0]} ${x[1]}${rough?` <small>(${rough} rough day${rough>1?"s":""})</small>`:""}`}).filter(Boolean);
+  const fr=(F.idx.SPY&&F.idx.SPY.fronts||[]).filter(f=>f.date>=tdy&&f.kind!=="weekly")[0];
+  if(parts.length)$("iPlay").innerHTML=`Next 12 trading days: ${parts.join(" · ")}`+(fr?`<br>Next big date: <b>${shortDate(fr.date)}</b>, ${esc(fr.name.toLowerCase())}`:"");}
  // KPI
  if(I&&I.stocks){const L=s=>s.ivr>=.6?"g":s.ivr>=.3?"y":"r",n={g:0,y:0,r:0};I.stocks.forEach(s=>n[L(s)]++);
   $("kMix").innerHTML=`<span class="chip">🟢 ${n.g} rich</span><span class="chip">🟡 ${n.y} fair</span><span class="chip">🔴 ${n.r} cheap</span>`;
