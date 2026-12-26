@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25T20:31-05:00",
+ "asof": "2026-12-25T20:32-05:00",
  "date": "2026-12-25",
  "started": false,
  "traded_today": false,
@@ -11,10 +11,10 @@
   "start": "2026-12-28"
  },
  "next": {
-  "key": "trial",
-  "label": "Trial run",
-  "base_date": "2026-12-24",
-  "start": "2026-12-28"
+  "key": "official",
+  "label": "Official",
+  "base_date": "2026-12-31",
+  "start": "2027-01-04"
  },
  "base_level": 1.0,
  "tiers": {
