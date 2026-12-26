@@ -46,9 +46,16 @@
     u = u * u * (3 - 2 * u);                                   // smoothstep: slow at the peaks, faster in between
     var mix = [[a[1], 1 - u], [b[1], u]];
     var hol = [["valentine", day(y, 2, 14), 7, .7], ["july4", day(y, 7, 4), 6, .75], ["halloween", day(y, 10, 31), 8, .8],
-               ["thanks", thanksgiving(y), 5, .6],
-               ["newyear", Math.abs(now - day(y, 1, 1)) < Math.abs(now - day(y + 1, 1, 1)) ? day(y, 1, 1) : day(y + 1, 1, 1), 7, .85]], hw = 0, hk = null;
+               ["thanks", thanksgiving(y), 5, .6]], hw = 0, hk = null;
     hol.forEach(function (h) { var dd = Math.abs(now - h[1]), w = dd < h[2] ? h[3] * (1 - dd / h[2]) : 0; if (w > hw) { hw = w; hk = h[0]; } });
+    // Christmas ends on Dec 25: from Dec 26 its share turns into winter, and New Year leads from Dec 26 (peak Jan 1, gone by Jan 8)
+    var md = t.getUTCMonth() + 1, dm = t.getUTCDate();
+    if ((md === 12 && dm >= 26) || (md === 1 && dm <= 20)) {
+      var wsum = 0; mix = mix.filter(function (m) { if (m[0] === "christmas" || m[0] === "winter") { wsum += m[1]; return false; } return true; });
+      mix.push(["winter", wsum]);
+    }
+    var ny = md === 12 && dm >= 26 ? .7 + .2 * (dm - 26) / 6 : md === 1 && dm <= 7 ? .9 * (1 - (dm - 1) / 7) : 0;
+    if (ny > hw) { hw = ny; hk = "newyear"; }
     if (hk) { mix = mix.map(function (m) { return [m[0], m[1] * (1 - hw)]; }); mix.push([hk, hw]); }
     mix.sort(function (p, q) { return q[1] - p[1]; });
     // colors crossfade (each season keeps its own pure colors and fades in or out) instead of averaging,
