@@ -152,6 +152,20 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
     });
     return h;
   }
+  /* 2026-12-28: the League Index lists all 78 stocks, grouped by team; a stock's share of the League =
+     its share of its team x that team's level / (6 x the League level) */
+  function leagueMembers(){
+    var lvl=D.league.level||1,h="";
+    D.indexes.forEach(function(x){
+      if(!x.members) return;
+      var f=(x.level||1)/(D.indexes.length*lvl),tw=0;
+      x.members.forEach(function(s){tw+=s.share*f;});
+      h+='<div class="tier"><h3>'+esc(x.name)+'<span>'+esc(x.ticker)+' \u00b7 '+tw.toFixed(1)+'% of the League</span></h3><div class="st sthead"><span>Stock</span><span>Company</span><span class="w">Counts</span><span class="d">Today</span></div>';
+      x.members.forEach(function(s){h+='<div class="st"><span class="s">'+esc(s.s)+'</span><span class="n">'+esc(s.n)+'</span><span class="w num">'+(s.share*f).toFixed(1)+'%</span><span class="d num '+cls(s.day)+'">'+pct(s.day)+'</span></div>';});
+      h+='</div>';
+    });
+    return h;
+  }
   function sheet(t){
     var el=document.getElementById("sheet");
     var x=t===D.league.ticker?D.league:D.indexes.filter(function(i){return i.ticker===t;})[0];
@@ -161,7 +175,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
     h+='<div class="stats"><span>Level<b class="num">'+lv(x.level)+'</b></span><span>Today<b class="num '+cls(x.day)+'">'+pct(x.day)+'</b></span><span>Since start<b class="num '+cls(x.since)+'">'+pct(x.since)+'</b></span></div>';
     h+=chart(x);
     if(x.members) h+=members(x)+'<p class="cnote">"Counts" is how much of the index each stock makes up right now. It drifts as prices move and resets at each quarterly rebalance.</p>';
-    else h+='<p class="cnote">The League Index is the six team indexes averaged together. Tap a team to see its 13 stocks.</p>';
+    else h+=leagueMembers()+'<p class="cnote">The League Index is the six team indexes averaged together, so each team counts the same. "Counts" is how much of the whole League Index each stock makes up right now.</p>';
     el.innerHTML=h;el.hidden=false;
     document.getElementById("close").onclick=function(){el.hidden=true;open=null;var b=document.querySelector('[data-t="'+t+'"]');if(b)b.focus();};
     el.scrollIntoView({behavior:"smooth",block:"start"});
