@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-28T11:40-05:00",
+ "asof": "2026-12-28T12:40-05:00",
  "overall": "bounce",
  "name": "Bounce",
  "emoji": "\ud83d\udd35",
@@ -13,7 +13,7 @@
    "num": 5,
    "meters": {
     "calm": 9.6,
-    "warning": 0.7,
+    "warning": 0.4,
     "crash": 3.3,
     "exhaustion": 0.0,
     "bounce": 10.0
@@ -48,7 +48,7 @@
      2.6,
      0.0,
      0.3,
-     0.7
+     0.4
     ],
     "crash": [
      8.8,
@@ -103,7 +103,7 @@
    "num": 5,
    "meters": {
     "calm": 9.6,
-    "warning": 0.7,
+    "warning": 0.4,
     "crash": 3.3,
     "exhaustion": 0.0,
     "bounce": 10.0
@@ -138,7 +138,7 @@
      1.6,
      0.0,
      0.3,
-     0.7
+     0.4
     ],
     "crash": [
      8.8,
@@ -193,7 +193,7 @@
    "num": 5,
    "meters": {
     "calm": 9.6,
-    "warning": 2.2,
+    "warning": 1.7,
     "crash": 3.3,
     "exhaustion": 0.0,
     "bounce": 10.0
@@ -228,7 +228,7 @@
      5.0,
      2.7,
      1.6,
-     2.2
+     1.7
     ],
     "crash": [
      8.8,
