@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29T10:49-05:00",
+ "asof": "2026-12-29T11:04-05:00",
  "date": "2026-12-29",
  "started": true,
  "traded_today": true,
@@ -26,10 +26,10 @@
   "ticker": "OPTY.LGE",
   "name": "League Index",
   "plain": "All 78 stocks together, each of the six teams counting the same.",
-  "level": 1.0006,
+  "level": 0.9991,
   "prev": 0.9993,
-  "day": 0.14,
-  "since": 0.06,
+  "day": -0.02,
+  "since": -0.09,
   "hist": [
    [
     "2026-12-28",
@@ -43,27 +43,27 @@
    "name": "Energy",
    "mission": "Traditional energy, electrification, petrochemicals and the grid.",
    "plain": "Oil, gas, pipelines, power and the companies building new energy.",
-   "level": 1.0114,
+   "level": 1.0091,
    "prev": 1.0045,
-   "day": 0.68,
-   "since": 1.14,
+   "day": 0.45,
+   "since": 0.91,
    "members": [
     {
      "s": "XOM",
      "n": "Exxon Mobil",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.92,
-     "since": 1.7,
-     "share": 10.45
+     "day": 0.81,
+     "since": 1.59,
+     "share": 10.46
     },
     {
      "s": "CVX",
      "n": "Chevron Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.8,
-     "since": 2.47,
+     "day": 0.62,
+     "since": 2.29,
      "share": 10.53
     },
     {
@@ -71,71 +71,71 @@
      "n": "Shell plc",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.96,
-     "since": 1.45,
-     "share": 10.42
+     "day": 0.89,
+     "since": 1.37,
+     "share": 10.44
     },
     {
      "s": "COP",
      "n": "ConocoPhillips",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 1.13,
-     "since": 2.16,
-     "share": 10.49
+     "day": 0.97,
+     "since": 2.0,
+     "share": 10.5
     },
     {
      "s": "EOG",
      "n": "EOG Resources",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.86,
-     "since": 1.32,
-     "share": 10.41
+     "day": 0.73,
+     "since": 1.19,
+     "share": 10.42
     },
     {
      "s": "OXY",
      "n": "Occidental Petroleum Corporation",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.53,
-     "since": 1.52,
-     "share": 7.04
+     "day": 0.4,
+     "since": 1.39,
+     "share": 7.05
     },
     {
      "s": "SLB",
      "n": "SLB Limited",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.36,
-     "since": 0.43,
-     "share": 6.96
+     "day": -0.47,
+     "since": 0.31,
+     "share": 6.97
     },
     {
      "s": "WMB",
      "n": "Williams Companies",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.64,
-     "since": -1.43,
-     "share": 6.83
+     "day": -0.63,
+     "since": -1.42,
+     "share": 6.85
     },
     {
      "s": "KMI",
      "n": "Kinder Morgan",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.07,
-     "since": -0.95,
-     "share": 6.87
+     "day": -0.13,
+     "since": -1.01,
+     "share": 6.88
     },
     {
      "s": "NEE",
      "n": "NextEra Energy",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.33,
-     "since": -0.11,
+     "day": -0.5,
+     "since": -0.27,
      "share": 6.93
     },
     {
@@ -143,27 +143,27 @@
      "n": "Oklo Inc.",
      "tier": "Bench",
      "w": 4.33,
-     "day": 2.94,
-     "since": 1.54,
-     "share": 4.35
+     "day": 2.03,
+     "since": 0.65,
+     "share": 4.32
     },
     {
      "s": "SMR",
      "n": "NuScale Power Corporation",
      "tier": "Bench",
      "w": 4.33,
-     "day": 3.11,
-     "since": 3.8,
-     "share": 4.44
+     "day": 1.5,
+     "since": 2.17,
+     "share": 4.38
     },
     {
      "s": "FSLR",
      "n": "First Solar",
      "tier": "Bench",
      "w": 4.33,
-     "day": -0.15,
-     "since": -0.02,
-     "share": 4.28
+     "day": -0.56,
+     "since": -0.43,
+     "share": 4.27
     }
    ],
    "hist": [
@@ -178,18 +178,18 @@
    "name": "Computing",
    "mission": "Semiconductors, hyperscale cloud and AI infrastructure.",
    "plain": "Chips, cloud and the companies building AI.",
-   "level": 0.9937,
+   "level": 0.9917,
    "prev": 0.9957,
-   "day": -0.2,
-   "since": -0.63,
+   "day": -0.39,
+   "since": -0.83,
    "members": [
     {
      "s": "NVDA",
      "n": "NVIDIA Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.22,
-     "since": -0.2,
+     "day": -0.45,
+     "since": -0.44,
      "share": 10.43
     },
     {
@@ -197,35 +197,35 @@
      "n": "Microsoft Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.48,
-     "since": -1.1,
-     "share": 10.34
+     "day": -0.54,
+     "since": -1.16,
+     "share": 10.35
     },
     {
      "s": "AVGO",
      "n": "Broadcom Inc.",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.03,
-     "since": 1.47,
-     "share": 10.61
+     "day": -0.04,
+     "since": 1.4,
+     "share": 10.62
     },
     {
      "s": "GOOGL",
      "n": "Alphabet Inc.",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -1.07,
-     "since": -2.0,
-     "share": 10.25
+     "day": -1.68,
+     "since": -2.6,
+     "share": 10.2
     },
     {
      "s": "TSM",
      "n": "Taiwan Semiconductor (TSMC)",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.63,
-     "since": -0.65,
+     "day": -0.78,
+     "since": -0.81,
      "share": 10.39
     },
     {
@@ -233,44 +233,44 @@
      "n": "Advanced Micro Devices",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.64,
-     "since": -0.01,
-     "share": 7.06
+     "day": -0.53,
+     "since": 0.1,
+     "share": 7.08
     },
     {
      "s": "ORCL",
      "n": "Oracle",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -1.28,
-     "since": -3.2,
-     "share": 6.83
+     "day": -1.73,
+     "since": -3.64,
+     "share": 6.81
     },
     {
      "s": "CRM",
      "n": "Salesforce",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.13,
-     "since": -0.54,
-     "share": 7.02
+     "day": -0.48,
+     "since": -0.89,
+     "share": 7.01
     },
     {
      "s": "ANET",
      "n": "Arista Networks",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.3,
-     "since": 0.36,
-     "share": 7.08
+     "day": 0.42,
+     "since": 0.49,
+     "share": 7.11
     },
     {
      "s": "PLTR",
      "n": "Palantir Technologies Inc.",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 1.36,
-     "since": 0.71,
+     "day": 1.25,
+     "since": 0.6,
      "share": 7.11
     },
     {
@@ -278,27 +278,27 @@
      "n": "SoundHound AI",
      "tier": "Bench",
      "w": 4.33,
-     "day": -0.39,
-     "since": -4.15,
-     "share": 4.18
+     "day": -0.9,
+     "since": -4.64,
+     "share": 4.16
     },
     {
      "s": "PATH",
      "n": "UiPath",
      "tier": "Bench",
      "w": 4.33,
-     "day": -0.77,
-     "since": -2.16,
-     "share": 4.26
+     "day": -1.15,
+     "since": -2.53,
+     "share": 4.25
     },
     {
      "s": "AI",
      "n": "C3.ai",
      "tier": "Bench",
      "w": 4.33,
-     "day": 2.84,
-     "since": 1.98,
-     "share": 4.44
+     "day": 3.05,
+     "since": 2.19,
+     "share": 4.46
     }
    ],
    "hist": [
@@ -313,18 +313,18 @@
    "name": "Treat Yo Self",
    "mission": "Consumer discretionary. The things people want rather than need.",
    "plain": "Things people want rather than need: shopping, food, travel and fun.",
-   "level": 1.0013,
+   "level": 1.0002,
    "prev": 1.0024,
-   "day": -0.11,
-   "since": 0.13,
+   "day": -0.23,
+   "since": 0.02,
    "members": [
     {
      "s": "AMZN",
      "n": "Amazon.com",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.35,
-     "since": -0.41,
+     "day": -0.52,
+     "since": -0.58,
      "share": 10.33
     },
     {
@@ -332,35 +332,35 @@
      "n": "Costco Wholesale Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.05,
-     "since": 0.07,
-     "share": 10.38
+     "day": 0.09,
+     "since": 0.21,
+     "share": 10.41
     },
     {
      "s": "NKE",
      "n": "Nike",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.22,
-     "since": 1.43,
-     "share": 10.52
+     "day": -0.13,
+     "since": 1.07,
+     "share": 10.5
     },
     {
      "s": "MCD",
      "n": "McDonald's Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.28,
-     "since": 0.56,
-     "share": 10.43
+     "day": 0.29,
+     "since": 0.57,
+     "share": 10.45
     },
     {
      "s": "DIS",
      "n": "The Walt Disney Company",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.11,
-     "since": -0.83,
+     "day": -0.24,
+     "since": -0.95,
      "share": 10.29
     },
     {
@@ -368,53 +368,53 @@
      "n": "Booking Holdings Inc.",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -1.36,
-     "since": -2.27,
-     "share": 6.84
+     "day": -1.64,
+     "since": -2.55,
+     "share": 6.83
     },
     {
      "s": "SBUX",
      "n": "Starbucks Corporation",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.02,
-     "since": 1.13,
-     "share": 7.08
+     "day": 0.04,
+     "since": 1.19,
+     "share": 7.1
     },
     {
      "s": "LULU",
      "n": "Lululemon",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.78,
-     "since": 2.21,
-     "share": 7.16
+     "day": -1.01,
+     "since": 1.98,
+     "share": 7.15
     },
     {
      "s": "MAR",
      "n": "Marriott International",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.09,
-     "since": 0.57,
-     "share": 7.04
+     "day": -0.16,
+     "since": 0.51,
+     "share": 7.05
     },
     {
      "s": "CMG",
      "n": "Chipotle Mexican Grill",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.58,
-     "since": -0.31,
-     "share": 6.98
+     "day": 0.56,
+     "since": -0.34,
+     "share": 6.99
     },
     {
      "s": "DASH",
      "n": "DoorDash",
      "tier": "Bench",
      "w": 4.33,
-     "day": 0.0,
-     "since": -1.2,
+     "day": -0.15,
+     "since": -1.35,
      "share": 4.27
     },
     {
@@ -422,8 +422,8 @@
      "n": "Airbnb",
      "tier": "Bench",
      "w": 4.33,
-     "day": -0.19,
-     "since": -1.37,
+     "day": -0.37,
+     "since": -1.54,
      "share": 4.26
     },
     {
@@ -431,9 +431,9 @@
      "n": "Roblox Corporation",
      "tier": "Bench",
      "w": 4.33,
-     "day": 0.33,
-     "since": 1.46,
-     "share": 4.39
+     "day": 0.11,
+     "since": 1.24,
+     "share": 4.38
     }
    ],
    "hist": [
@@ -448,72 +448,72 @@
    "name": "Off World",
    "mission": "Defense, aerospace and space.",
    "plain": "Defense, airplanes and space.",
-   "level": 0.9934,
+   "level": 0.9924,
    "prev": 0.9897,
-   "day": 0.37,
-   "since": -0.66,
+   "day": 0.27,
+   "since": -0.76,
    "members": [
     {
      "s": "LMT",
      "n": "Lockheed Martin",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.39,
-     "since": 0.2,
-     "share": 10.48
+     "day": 0.41,
+     "since": 0.22,
+     "share": 10.49
     },
     {
      "s": "RTX",
      "n": "RTX Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.54,
-     "since": -1.07,
-     "share": 10.35
+     "day": -0.47,
+     "since": -1.0,
+     "share": 10.36
     },
     {
      "s": "NOC",
      "n": "Northrop Grumman",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.34,
-     "since": -0.0,
-     "share": 10.46
+     "day": 0.35,
+     "since": 0.01,
+     "share": 10.47
     },
     {
      "s": "BA",
      "n": "Boeing",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.07,
-     "since": -0.37,
-     "share": 10.42
+     "day": -0.32,
+     "since": -0.61,
+     "share": 10.41
     },
     {
      "s": "GD",
      "n": "General Dynamics Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.15,
-     "since": -0.03,
-     "share": 10.46
+     "day": 0.04,
+     "since": -0.15,
+     "share": 10.45
     },
     {
      "s": "LHX",
      "n": "L3Harris Technologies",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.17,
-     "since": -0.36,
-     "share": 7.03
+     "day": 0.1,
+     "since": -0.43,
+     "share": 7.04
     },
     {
      "s": "HII",
      "n": "Huntington Ingalls Industries",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.54,
-     "since": -0.19,
+     "day": 0.46,
+     "since": -0.26,
      "share": 7.05
     },
     {
@@ -521,17 +521,17 @@
      "n": "Textron",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.79,
-     "since": -0.85,
-     "share": 7.0
+     "day": -0.81,
+     "since": -0.87,
+     "share": 7.01
     },
     {
      "s": "HEI",
      "n": "HEICO Corporation",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.32,
-     "since": -0.61,
+     "day": -0.44,
+     "since": -0.73,
      "share": 7.02
     },
     {
@@ -539,36 +539,36 @@
      "n": "Axon Enterprise",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.07,
-     "since": -2.0,
-     "share": 6.92
+     "day": 0.06,
+     "since": -1.88,
+     "share": 6.93
     },
     {
      "s": "RKLB",
      "n": "Rocket Lab Corporation",
      "tier": "Bench",
      "w": 4.33,
-     "day": 3.27,
-     "since": -0.82,
-     "share": 4.32
+     "day": 2.81,
+     "since": -1.26,
+     "share": 4.31
     },
     {
      "s": "ASTS",
      "n": "AST SpaceMobile",
      "tier": "Bench",
      "w": 4.33,
-     "day": 3.17,
-     "since": -1.76,
-     "share": 4.28
+     "day": 2.76,
+     "since": -2.15,
+     "share": 4.27
     },
     {
      "s": "LUNR",
      "n": "Intuitive Machines",
      "tier": "Bench",
      "w": 4.33,
-     "day": 2.57,
-     "since": -3.12,
-     "share": 4.22
+     "day": 1.84,
+     "since": -3.82,
+     "share": 4.2
     }
    ],
    "hist": [
@@ -583,45 +583,45 @@
    "name": "Human Focus",
    "mission": "Health, personal care, household staples, water and waste.",
    "plain": "Health care, everyday household products, water and waste.",
-   "level": 0.9947,
+   "level": 0.9958,
    "prev": 0.9966,
-   "day": -0.19,
-   "since": -0.53,
+   "day": -0.09,
+   "since": -0.42,
    "members": [
     {
      "s": "JNJ",
      "n": "Johnson & Johnson",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.36,
-     "since": 0.17,
-     "share": 10.46
+     "day": -0.19,
+     "since": 0.34,
+     "share": 10.47
     },
     {
      "s": "PG",
      "n": "Procter & Gamble",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.45,
-     "since": -1.09,
-     "share": 10.33
+     "day": -0.3,
+     "since": -0.94,
+     "share": 10.34
     },
     {
      "s": "UNH",
      "n": "UnitedHealth Group",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.37,
-     "since": 1.01,
-     "share": 10.55
+     "day": -0.54,
+     "since": 0.84,
+     "share": 10.52
     },
     {
      "s": "LLY",
      "n": "Eli Lilly",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.23,
-     "since": -0.49,
+     "day": -0.12,
+     "since": -0.39,
      "share": 10.39
     },
     {
@@ -629,8 +629,8 @@
      "n": "Colgate-Palmolive Company",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.68,
-     "since": -1.29,
+     "day": -0.59,
+     "since": -1.19,
      "share": 10.31
     },
     {
@@ -638,8 +638,8 @@
      "n": "Kimberly-Clark Corporation",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -1.6,
-     "since": -2.04,
+     "day": -1.52,
+     "since": -1.95,
      "share": 6.91
     },
     {
@@ -647,8 +647,8 @@
      "n": "Waste Management",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.11,
-     "since": 0.5,
+     "day": 0.04,
+     "since": 0.65,
      "share": 7.09
     },
     {
@@ -656,8 +656,8 @@
      "n": "Church & Dwight Co.",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.1,
-     "since": -2.0,
+     "day": 0.27,
+     "since": -1.83,
      "share": 6.91
     },
     {
@@ -665,17 +665,17 @@
      "n": "Clorox",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.84,
-     "since": -2.67,
-     "share": 6.86
+     "day": -0.68,
+     "since": -2.52,
+     "share": 6.87
     },
     {
      "s": "AWK",
      "n": "American Water Works Company",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -1.39,
-     "since": -1.42,
+     "day": -1.27,
+     "since": -1.31,
      "share": 6.95
     },
     {
@@ -683,17 +683,17 @@
      "n": "e.l.f. Beauty",
      "tier": "Bench",
      "w": 4.33,
-     "day": 0.69,
-     "since": 1.04,
-     "share": 4.4
+     "day": 0.46,
+     "since": 0.8,
+     "share": 4.38
     },
     {
      "s": "XYL",
      "n": "Xylem",
      "tier": "Bench",
      "w": 4.33,
-     "day": -0.71,
-     "since": -0.86,
+     "day": -0.65,
+     "since": -0.8,
      "share": 4.31
     },
     {
@@ -701,9 +701,9 @@
      "n": "Recursion Pharmaceuticals",
      "tier": "Bench",
      "w": 4.33,
-     "day": 6.99,
-     "since": 4.08,
-     "share": 4.53
+     "day": 7.69,
+     "since": 4.76,
+     "share": 4.55
     }
    ],
    "hist": [
@@ -718,27 +718,27 @@
    "name": "Mining & Materials",
    "mission": "Strategic materials, mining and industrial inputs.",
    "plain": "Mining, metals, chemicals and the raw materials industry runs on.",
-   "level": 1.0092,
+   "level": 1.0053,
    "prev": 1.0067,
-   "day": 0.24,
-   "since": 0.92,
+   "day": -0.14,
+   "since": 0.53,
    "members": [
     {
      "s": "LIN",
      "n": "Linde plc",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": 0.12,
-     "since": 0.52,
-     "share": 10.35
+     "day": 0.03,
+     "since": 0.43,
+     "share": 10.38
     },
     {
      "s": "FCX",
      "n": "Freeport-McMoRan",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.37,
-     "since": 0.2,
+     "day": -0.68,
+     "since": -0.12,
      "share": 10.32
     },
     {
@@ -746,18 +746,18 @@
      "n": "Newmont Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.85,
-     "since": -1.5,
-     "share": 10.14
+     "day": -0.87,
+     "since": -1.51,
+     "share": 10.18
     },
     {
      "s": "SCCO",
      "n": "Southern Copper Corporation",
      "tier": "Starting 5",
      "w": 10.39,
-     "day": -0.41,
-     "since": -0.34,
-     "share": 10.26
+     "day": -0.69,
+     "since": -0.62,
+     "share": 10.27
     },
     {
      "s": "APD",
@@ -766,79 +766,79 @@
      "w": 10.39,
      "day": -0.08,
      "since": 0.1,
-     "share": 10.31
+     "share": 10.35
     },
     {
      "s": "ALB",
      "n": "Albemarle Corporation",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -1.44,
-     "since": -1.56,
-     "share": 6.84
+     "day": -1.59,
+     "since": -1.7,
+     "share": 6.86
     },
     {
      "s": "NUE",
      "n": "Nucor Corporation",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.45,
-     "since": 1.51,
-     "share": 7.05
+     "day": 0.27,
+     "since": 1.32,
+     "share": 7.07
     },
     {
      "s": "CLF",
      "n": "Cleveland-Cliffs Inc.",
      "tier": "Rotation",
      "w": 7.01,
-     "day": 0.26,
-     "since": 0.62,
-     "share": 6.99
+     "day": 0.11,
+     "since": 0.48,
+     "share": 7.01
     },
     {
      "s": "MOS",
      "n": "The Mosaic Company",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.6,
-     "since": -0.96,
-     "share": 6.88
+     "day": -0.9,
+     "since": -1.25,
+     "share": 6.89
     },
     {
      "s": "VALE",
      "n": "Vale",
      "tier": "Rotation",
      "w": 7.01,
-     "day": -0.36,
-     "since": -0.46,
-     "share": 6.92
+     "day": -0.63,
+     "since": -0.73,
+     "share": 6.93
     },
     {
      "s": "MP",
      "n": "MP Materials",
      "tier": "Bench",
      "w": 4.33,
-     "day": 4.04,
-     "since": 5.37,
-     "share": 4.52
+     "day": 2.66,
+     "since": 3.97,
+     "share": 4.48
     },
     {
      "s": "LAC",
      "n": "Lithium Americas Corp.",
      "tier": "Bench",
      "w": 4.33,
-     "day": -1.65,
-     "since": -3.25,
-     "share": 4.15
+     "day": -3.72,
+     "since": -5.28,
+     "share": 4.08
     },
     {
      "s": "USAR",
      "n": "USA Rare Earth",
      "tier": "Bench",
      "w": 4.33,
-     "day": 8.63,
-     "since": 22.89,
-     "share": 5.27
+     "day": 6.67,
+     "since": 20.67,
+     "share": 5.2
     }
    ],
    "hist": [
