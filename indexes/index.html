@@ -188,7 +188,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
   function pc2(v){v=+v||0;return (v>0?"+":v<0?MIN:"")+Math.abs(v).toFixed(2)+"%";}
   function card333(){
     var x=I3;
-    return '<h2 style="margin:22px 0 10px">The Opty 3.33 Index</h2><button type="button" class="lg" data-t="'+I3T+'" aria-label="Opty 3.33 Index details"><div><span class="tk">'+I3T+DOT+'Trial</span><b>'+esc(x.name)+'</b><p>'+esc(x.plain)+'</p></div>'+
+    return '<h2 style="margin:0 0 10px">The Opty 3.33 Index</h2><button type="button" class="lg" data-t="'+I3T+'" aria-label="Opty 3.33 Index details"><div><span class="tk">'+I3T+DOT+'Trial</span><b>'+esc(x.name)+'</b><p>'+esc(x.plain)+'</p></div>'+
       '<div class="big num">'+(+x.level).toFixed(4)+'<small class="'+cls(x.day)+'">'+pc2(x.day)+' last close'+DOT+pc2(x.since)+' since start</small></div></button>';
   }
   function chart333(x){
@@ -247,10 +247,9 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
   function render(){
     phaseText(D);
     var L=D.league;
-    var h='<button type="button" class="lg" data-t="'+esc(L.ticker)+'" aria-label="League Index details"><div><span class="tk">'+esc(L.ticker)+'</span><b>'+esc(L.name)+'</b><p>'+esc(L.plain)+'</p></div>'+
+    var h=(I3?card333()+'<h2 style="margin:22px 0 10px">The League indexes</h2>':'')+'<button type="button" class="lg" data-t="'+esc(L.ticker)+'" aria-label="League Index details"><div><span class="tk">'+esc(L.ticker)+'</span><b>'+esc(L.name)+'</b><p>'+esc(L.plain)+'</p></div>'+
       '<div class="big num">'+lv(L.level)+'<small class="'+cls(L.day)+'">'+pct(L.day)+' today · '+pct(L.since)+' since start</small></div></button>';
     h+='<h2 style="margin:22px 0 10px">The six teams</h2><div class="grid">'+D.indexes.map(tile).join("")+'</div>';
-    if(I3) h+=card333();
     document.getElementById("app").innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(b){b.addEventListener("click",function(){sheet(b.getAttribute("data-t"));});});
     document.getElementById("log").innerHTML=(D.changes||[]).slice().reverse().map(function(c){return '<div><span>'+esc(day(c.date))+'</span><p style="margin:0">'+esc(c.what)+'</p></div>';}).join("")||'<p class="cnote">No changes yet.</p>';
