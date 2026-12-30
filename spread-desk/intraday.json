@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30T09:30",
+ "asof": "2026-12-30T09:45",
  "date": "2026-12-30",
  "overall": "calm",
  "name": "Calm",
@@ -10,7 +10,7 @@
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-30T09:30",
+   "asof": "2026-12-30T09:45",
    "meters": {
     "calm": 9.4,
     "pressure": 3.9,
@@ -18,7 +18,13 @@
     "tiring": 0.0,
     "reversal": 0.0
    },
-   "prev": null,
+   "prev": {
+    "calm": 9.4,
+    "pressure": 3.9,
+    "flush": 2.5,
+    "tiring": 0.0,
+    "reversal": 0.0
+   },
    "hist": {
     "calm": [
      9.4
@@ -48,24 +54,30 @@
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-30T09:30",
+   "asof": "2026-12-30T09:45",
    "meters": {
+    "calm": 8.9,
+    "pressure": 5.2,
+    "flush": 0.4,
+    "tiring": 0.0,
+    "reversal": 0.0
+   },
+   "prev": {
     "calm": 9.5,
     "pressure": 0.5,
     "flush": 2.5,
     "tiring": 0.0,
     "reversal": 0.0
    },
-   "prev": null,
    "hist": {
     "calm": [
-     9.5
+     8.9
     ],
     "pressure": [
-     0.5
+     5.2
     ],
     "flush": [
-     2.5
+     0.4
     ],
     "tiring": [
      0.0
@@ -76,7 +88,7 @@
    },
    "sig": {
     "drop": false,
-    "selling": false,
+    "selling": true,
     "lows": false,
     "fading": false,
     "rebound": false
@@ -86,24 +98,30 @@
    "stage": "calm",
    "name": "Calm",
    "num": 1,
-   "asof": "2026-12-30T09:30",
+   "asof": "2026-12-30T09:45",
    "meters": {
+    "calm": 7.3,
+    "pressure": 7.9,
+    "flush": 5.0,
+    "tiring": 0.0,
+    "reversal": 0.0
+   },
+   "prev": {
     "calm": 8.7,
     "pressure": 4.7,
     "flush": 2.5,
     "tiring": 0.0,
     "reversal": 0.0
    },
-   "prev": null,
    "hist": {
     "calm": [
-     8.7
+     7.3
     ],
     "pressure": [
-     4.7
+     7.9
     ],
     "flush": [
-     2.5
+     5.0
     ],
     "tiring": [
      0.0
@@ -114,7 +132,7 @@
    },
    "sig": {
     "drop": false,
-    "selling": false,
+    "selling": true,
     "lows": false,
     "fading": false,
     "rebound": false
