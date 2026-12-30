@@ -5,11 +5,11 @@
  "status": "Trial",
  "base_date": "2026-11-04",
  "next_rebalance": "2027-03-19",
- "updated": "2026-12-29",
- "level": 0.9717,
- "prev": 0.9755,
- "day": -0.38,
- "since": -2.83,
+ "updated": "2026-12-30",
+ "level": 0.963,
+ "prev": 0.9717,
+ "day": -0.89,
+ "since": -3.7,
  "hist": [
   [
    "2026-11-04",
@@ -276,6 +276,13 @@
    0.9751,
    0.96017,
    0.94502
+  ],
+  [
+   "2026-12-30",
+   0.96304,
+   0.96774,
+   0.95149,
+   0.93564
   ]
  ],
  "groups": [
@@ -294,20 +301,11 @@
  ],
  "members": [
   {
-   "s": "NVDA",
-   "n": "Nvidia",
-   "g": "Group A",
-   "w": 2.402,
-   "since": -29.99,
-   "entry": 200.13,
-   "joined": "2026-11-04"
-  },
-  {
    "s": "AAPL",
    "n": "Apple",
    "g": "Group A",
-   "w": 3.37,
-   "since": -1.75,
+   "w": 2.75,
+   "since": -2.73,
    "entry": 349.51,
    "joined": "2026-11-04"
   },
@@ -315,35 +313,53 @@
    "s": "MSFT",
    "n": "Microsoft",
    "g": "Group A",
-   "w": 2.85,
-   "since": -16.91,
+   "w": 2.75,
+   "since": -16.85,
    "entry": 555.8,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "NVDA",
+   "n": "Nvidia",
+   "g": "Group A",
+   "w": 2.75,
+   "since": -31.71,
+   "entry": 200.13,
    "joined": "2026-11-04"
   },
   {
    "s": "AMZN",
    "n": "Amazon",
    "g": "Group A",
-   "w": 3.533,
-   "since": 2.99,
+   "w": 2.75,
+   "since": 2.18,
    "entry": 266.03,
    "joined": "2026-11-04"
   },
   {
-   "s": "GOOGL",
-   "n": "Alphabet",
+   "s": "SPCX",
+   "n": "SpaceX",
    "g": "Group A",
-   "w": 3.39,
-   "since": -1.17,
-   "entry": 288.93,
-   "joined": "2026-11-04"
+   "w": 2.75,
+   "since": 0.0,
+   "entry": 151.0,
+   "joined": "2026-12-30"
+  },
+  {
+   "s": "ANT",
+   "n": "Anthropic",
+   "g": "Group A",
+   "w": 2.75,
+   "since": 0.0,
+   "entry": 153.37,
+   "joined": "2026-12-30"
   },
   {
    "s": "AVGO",
    "n": "Broadcom",
    "g": "Group A",
-   "w": 4.195,
-   "since": 22.27,
+   "w": 2.75,
+   "since": 20.96,
    "entry": 325.48,
    "joined": "2026-11-04"
   },
@@ -351,44 +367,35 @@
    "s": "META",
    "n": "Meta Platforms",
    "g": "Group A",
-   "w": 3.932,
-   "since": 14.61,
+   "w": 2.75,
+   "since": 11.93,
    "entry": 630.0,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "GOOGL",
+   "n": "Alphabet",
+   "g": "Group A",
+   "w": 2.75,
+   "since": -2.38,
+   "entry": 288.93,
    "joined": "2026-11-04"
   },
   {
    "s": "TSLA",
    "n": "Tesla",
    "g": "Group A",
-   "w": 3.422,
-   "since": -0.25,
+   "w": 2.75,
+   "since": 0.61,
    "entry": 385.19,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "MU",
-   "n": "Micron Technology",
-   "g": "Group A",
-   "w": 3.073,
-   "since": -10.42,
-   "entry": 795.23,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "COST",
-   "n": "Costco",
-   "g": "Group A",
-   "w": 3.464,
-   "since": 0.99,
-   "entry": 1046.47,
    "joined": "2026-11-04"
   },
   {
    "s": "BRK.B",
    "n": "Berkshire Hathaway",
    "g": "Group B",
-   "w": 3.5,
-   "since": 2.04,
+   "w": 2.75,
+   "since": 2.12,
    "entry": 579.09,
    "joined": "2026-11-04"
   },
@@ -396,44 +403,71 @@
    "s": "LLY",
    "n": "Eli Lilly",
    "g": "Group B",
-   "w": 3.267,
-   "since": -4.77,
+   "w": 2.75,
+   "since": -5.55,
    "entry": 1417.99,
    "joined": "2026-11-04"
   },
   {
-   "s": "JPM",
-   "n": "JPMorgan Chase",
+   "s": "WMT",
+   "n": "Walmart",
    "g": "Group B",
-   "w": 3.032,
-   "since": -11.62,
-   "entry": 352.11,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "XOM",
-   "n": "Exxon Mobil",
-   "g": "Group B",
-   "w": 3.3,
-   "since": -3.8,
-   "entry": 169.27,
+   "w": 2.75,
+   "since": -4.54,
+   "entry": 129.17,
    "joined": "2026-11-04"
   },
   {
    "s": "V",
    "n": "Visa",
    "g": "Group B",
-   "w": 3.512,
-   "since": 2.36,
+   "w": 2.75,
+   "since": 1.5,
    "entry": 436.57,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "JPM",
+   "n": "JPMorgan Chase",
+   "g": "Group B",
+   "w": 2.75,
+   "since": -12.46,
+   "entry": 352.11,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "MU",
+   "n": "Micron Technology",
+   "g": "Group B",
+   "w": 2.75,
+   "since": -12.2,
+   "entry": 795.23,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "AMD",
+   "n": "Advanced Micro Devices",
+   "g": "Group B",
+   "w": 2.75,
+   "since": -3.22,
+   "entry": 488.78,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "XOM",
+   "n": "Exxon Mobil",
+   "g": "Group B",
+   "w": 2.75,
+   "since": -4.41,
+   "entry": 169.27,
    "joined": "2026-11-04"
   },
   {
    "s": "JNJ",
    "n": "Johnson & Johnson",
    "g": "Group B",
-   "w": 3.225,
-   "since": -5.98,
+   "w": 2.75,
+   "since": -6.66,
    "entry": 276.32,
    "joined": "2026-11-04"
   },
@@ -441,44 +475,17 @@
    "s": "MA",
    "n": "Mastercard",
    "g": "Group B",
-   "w": 3.484,
-   "since": 1.56,
+   "w": 2.75,
+   "since": 0.57,
    "entry": 672.68,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "AMD",
-   "n": "Advanced Micro Devices",
-   "g": "Group B",
-   "w": 3.347,
-   "since": -2.42,
-   "entry": 488.78,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "PLTR",
-   "n": "Palantir",
-   "g": "Group B",
-   "w": 4.166,
-   "since": 21.45,
-   "entry": 171.7,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "BAC",
-   "n": "Bank of America",
-   "g": "Group B",
-   "w": 3.135,
-   "since": -8.6,
-   "entry": 51.63,
    "joined": "2026-11-04"
   },
   {
    "s": "GS",
    "n": "Goldman Sachs",
    "g": "Group C",
-   "w": 3.008,
-   "since": -12.33,
+   "w": 2.75,
+   "since": -13.45,
    "entry": 928.0,
    "joined": "2026-11-04"
   },
@@ -486,8 +493,8 @@
    "s": "CAT",
    "n": "Caterpillar",
    "g": "Group C",
-   "w": 3.388,
-   "since": -1.23,
+   "w": 2.75,
+   "since": -2.91,
    "entry": 591.3,
    "joined": "2026-11-04"
   },
@@ -495,35 +502,35 @@
    "s": "AMGN",
    "n": "Amgen",
    "g": "Group C",
-   "w": 3.417,
-   "since": -0.4,
+   "w": 2.75,
+   "since": -1.17,
    "entry": 478.48,
-   "joined": "2026-11-04"
-  },
-  {
-   "s": "UNH",
-   "n": "UnitedHealth Group",
-   "g": "Group C",
-   "w": 2.965,
-   "since": -13.56,
-   "entry": 409.38,
    "joined": "2026-11-04"
   },
   {
    "s": "TRV",
    "n": "Travelers",
    "g": "Group C",
-   "w": 3.254,
-   "since": -5.14,
+   "w": 2.75,
+   "since": -5.82,
    "entry": 409.25,
+   "joined": "2026-11-04"
+  },
+  {
+   "s": "UNH",
+   "n": "UnitedHealth Group",
+   "g": "Group C",
+   "w": 2.75,
+   "since": -14.63,
+   "entry": 409.38,
    "joined": "2026-11-04"
   },
   {
    "s": "SHW",
    "n": "Sherwin-Williams",
    "g": "Group C",
-   "w": 3.242,
-   "since": -5.5,
+   "w": 2.75,
+   "since": -7.23,
    "entry": 363.5,
    "joined": "2026-11-04"
   },
@@ -531,45 +538,91 @@
    "s": "HD",
    "n": "Home Depot",
    "g": "Group C",
-   "w": 3.188,
-   "since": -7.06,
+   "w": 2.75,
+   "since": -8.71,
    "entry": 355.44,
    "joined": "2026-11-04"
   },
   {
-   "s": "WMT",
-   "n": "Walmart",
+   "s": "AXP",
+   "n": "American Express",
    "g": "Group C",
-   "w": 3.309,
-   "since": -3.53,
-   "entry": 129.17,
-   "joined": "2026-11-04"
+   "w": 2.75,
+   "since": 0.0,
+   "entry": 301.47,
+   "joined": "2026-12-30"
+  },
+  {
+   "s": "MCD",
+   "n": "McDonald's",
+   "g": "Group C",
+   "w": 2.75,
+   "since": 0.0,
+   "entry": 288.72,
+   "joined": "2026-12-30"
+  },
+  {
+   "s": "IBM",
+   "n": "IBM",
+   "g": "Group C",
+   "w": 2.75,
+   "since": 0.0,
+   "entry": 285.59,
+   "joined": "2026-12-30"
+  }
+ ],
+ "moved_out": [
+  {
+   "s": "COST",
+   "n": "Costco",
+   "date": "2026-12-30",
+   "w": 3.486,
+   "vs_cost": 0.7,
+   "vs_out": 0.0,
+   "why": "Dropped out of the NASDAQ-100 top 10 (now #18 by weight)."
+  },
+  {
+   "s": "PLTR",
+   "n": "Palantir",
+   "date": "2026-12-30",
+   "w": 4.292,
+   "vs_cost": 24.01,
+   "vs_out": 0.0,
+   "why": "Not in the S&P 500 group's 10 (now #22 in the S&P 500, behind the chosen names)."
+  },
+  {
+   "s": "BAC",
+   "n": "Bank of America",
+   "date": "2026-12-30",
+   "w": 3.131,
+   "vs_cost": -9.55,
+   "vs_out": 0.0,
+   "why": "Not in the S&P 500 group's 10 (now #32 in the S&P 500)."
   },
   {
    "s": "ABBV",
    "n": "AbbVie",
-   "g": "Group C",
-   "w": 3.433,
-   "since": 0.07,
-   "entry": 294.83,
-   "joined": "2026-11-04"
+   "date": "2026-12-30",
+   "w": 3.428,
+   "vs_cost": -0.96,
+   "vs_out": 0.0,
+   "why": "Not a Dow stock; it was placed in the Dow group by mistake at the start (now #21 in the S&P 500)."
   },
   {
    "s": "ORCL",
    "n": "Oracle",
-   "g": "Group C",
-   "w": 3.196,
-   "since": -6.85,
-   "entry": 123.73,
-   "joined": "2026-11-04"
+   "date": "2026-12-30",
+   "w": 3.173,
+   "vs_cost": -8.33,
+   "vs_out": 0.0,
+   "why": "Not a Dow stock; it was placed in the Dow group by mistake at the start (now #29 in the S&P 500)."
   }
  ],
- "moved_out": [],
- "events": [],
- "pending": [
+ "events": [
   {
    "date": "2026-12-30",
    "text": "Membership review: COST, PLTR, BAC, ABBV and ORCL moved out; SPCX, ANT, AXP, MCD and IBM joined; every member reset to 1/30"
   }
- ]
+ ],
+ "pending": []
 }
