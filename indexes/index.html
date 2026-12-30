@@ -77,7 +77,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
 <div class="wrap">
   <header>
     <h1>OPTY Indexes</h1>
-    <p class="lead">Six team indexes and one League index, built from the OPTY Investment League rosters. Each one starts at 1.000. If it reads 1.050, those stocks are up 5% together since the start.</p>
+    <p class="lead">Six team indexes and one League index, built from the OPTY Investment League rosters, plus the Opty 3.33 Index of 30 of the biggest US companies. Each one starts at 1.000. If it reads 1.050, those stocks are up 5% together since the start.</p>
     <span class="chip" id="phase"><i></i>Loading...</span>
   </header>
   <div id="app"><div class="empty">Loading the indexes...</div></div>
@@ -94,6 +94,22 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
         <dt>Updates</dt><dd>Every 15 minutes while the market is open, and an official close each trading day. Prices from Alpaca (SIP feed).</dd>
         <dt>Roster changes</dt><dd>Reviewed on Fridays and rebalanced back to the target weights each quarter. A Starting 5 stock that falls 15% below its high moves to the Bench at the next review. When a stock comes in or out, the units are reset at that close so the level does not jump. Every change is logged below with its date and reason, and past levels are never edited.</dd>
         <dt>Company events</dt><dd>Stock splits change the units, not the level. A stock that is bought out or delisted leaves at its last close and the next stock in line takes its place.</dd>
+      </dl>
+    </div>
+  </details>
+  <details id="how333">
+    <summary>How the Opty 3.33 Index works</summary>
+    <div class="rules">
+      <p>A separate index with its own written rules. It does not use the League rosters.</p>
+      <dl>
+        <dt>Starting point</dt><dd>1.0000 at the close on Nov 4, 2026. A trial index: the levels are practice numbers, not a track record.</dd>
+        <dt>30 stocks in 3 groups</dt><dd>The 10 biggest companies in the Nasdaq-100, then the next 10 biggest in the S&amp;P 500 not already picked, then the next 10 Dow stocks by weight not already picked. One share class per company.</dd>
+        <dt>Equal weight</dt><dd>Each stock is set to 1/30 of the index (3.33%) on each rebalance. In between, the weights drift with prices.</dd>
+        <dt>How the level moves</dt><dd>Each stock holds a fixed number of units. The level is the units times the closing prices, added up. Price only, dividends not included.</dd>
+        <dt>Membership checks</dt><dd>The list is checked after the close. When the 30 change, the new list starts at that close and every member is reset to 1/30.</dd>
+        <dt>Moved-out stocks</dt><dd>A stock that drops out of the 30 stays in the index for a while but is left out of rebalances. It leaves at the first of: 15% below its price on the day it moved out, 25% above what it cost the index, or 366 days. Its value is then shared across the 30. If it gets back into the 30 first, it returns as a member.</dd>
+        <dt>Quarterly rebalance</dt><dd>At the close of the third Friday of March, June, September and December.</dd>
+        <dt>Updates</dt><dd>Once a day after the close, from Alpaca (SIP feed) closing prices. The comparison lines use the closing prices of QQQ, SPY and DIA, set to 1 on the same date.</dd>
       </dl>
     </div>
   </details>
@@ -166,8 +182,56 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
     });
     return h;
   }
+  /* 2026-12-30: Opty 3.33 Index (i333.json, written after each close by ~/indexes/i333.py) */
+  var I3=null,I3T="OPTY 3.33",MIN="\u2212",DOT=" \u00b7 ";
+  var CMP=[["Opty 3.33","var(--acc)",2.6],["Nasdaq-100","#d98a1c",1.6],["S&P 500","#8a5cd6",1.6],["Dow","var(--mute)",1.6]];
+  function pc2(v){v=+v||0;return (v>0?"+":v<0?MIN:"")+Math.abs(v).toFixed(2)+"%";}
+  function card333(){
+    var x=I3;
+    return '<h2 style="margin:22px 0 10px">The Opty 3.33 Index</h2><button type="button" class="lg" data-t="'+I3T+'" aria-label="Opty 3.33 Index details"><div><span class="tk">'+I3T+DOT+'Trial</span><b>'+esc(x.name)+'</b><p>'+esc(x.plain)+'</p></div>'+
+      '<div class="big num">'+(+x.level).toFixed(4)+'<small class="'+cls(x.day)+'">'+pc2(x.day)+' last close'+DOT+pc2(x.since)+' since start</small></div></button>';
+  }
+  function chart333(x){
+    var P=x.hist||[];if(P.length<2) return "";
+    var W=640,H=240,L=54,R=12,T=12,B=26,lo=1,hi=1;
+    P.forEach(function(p){for(var k=1;k<5;k++){lo=Math.min(lo,p[k]);hi=Math.max(hi,p[k]);}});
+    var pad=Math.max((hi-lo)*.1,.004);lo-=pad;hi+=pad;
+    function X(i){return L+(W-L-R)*i/(P.length-1);} function Y(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo));}
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Opty 3.33 Index compared with the Nasdaq-100, S&amp;P 500 and Dow since the start">';
+    [hi-pad,(hi+lo)/2,lo+pad].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="13" fill="var(--mute)">'+v.toFixed(3)+'</text>';});
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(1).toFixed(1)+'" y2="'+Y(1).toFixed(1)+'" stroke="var(--mute)" stroke-dasharray="4 4" stroke-width="1"/>';
+    for(var k=4;k>=1;k--){var c=CMP[k-1];s+='<path d="'+P.map(function(p,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(p[k]).toFixed(1);}).join(" ")+'" fill="none" stroke="'+c[1]+'" stroke-width="'+c[2]+'" stroke-linejoin="round"/>';}
+    s+='<circle cx="'+X(P.length-1).toFixed(1)+'" cy="'+Y(P[P.length-1][1]).toFixed(1)+'" r="4" fill="var(--acc)"/>';
+    s+='<text x="'+L+'" y="'+(H-6)+'" font-size="13" fill="var(--mute)">'+esc(day(P[0][0]))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="13" fill="var(--mute)">'+esc(day(P[P.length-1][0]))+'</text></svg>';
+    var last=P[P.length-1];
+    s+='<div class="stats">'+CMP.map(function(c,i){return '<span><i style="display:inline-block;width:14px;height:3px;border-radius:2px;background:'+c[1]+';vertical-align:middle;margin-right:6px"></i>'+esc(c[0])+'<b class="num '+cls(last[i+1]-1)+'">'+pc2((last[i+1]-1)*100)+'</b></span>';}).join("")+'</div>';
+    return s+'<p class="cnote">All four lines start at 1 on '+esc(day(P[0][0]))+'. Dashed line = 1.000. Price only.</p>';
+  }
+  function sheet333(el){
+    var x=I3,h='<div class="sh-top"><div><span class="tk" style="font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)">'+I3T+DOT+'Trial</span><h2>'+esc(x.name)+'</h2><p class="cnote" style="font-size:14px;margin-top:4px">'+esc(x.plain)+'</p></div><button type="button" class="x" id="close">Close</button></div>';
+    h+='<div class="stats"><span>Level<b class="num">'+(+x.level).toFixed(4)+'</b></span><span>Last close<b class="num '+cls(x.day)+'">'+pc2(x.day)+'</b></span><span>Since start<b class="num '+cls(x.since)+'">'+pc2(x.since)+'</b></span><span>Close of<b>'+esc(day(x.updated))+'</b></span></div>';
+    h+=chart333(x);
+    (x.groups||[]).forEach(function(g){
+      var m=x.members.filter(function(s){return s.g===g[0];});if(!m.length) return;
+      h+='<div class="tier"><h3>'+esc(g[1])+'<span>'+m.length+' stocks</span></h3><div class="st sthead"><span>Stock</span><span>Company</span><span class="w">Counts</span><span class="d">Since in</span></div>';
+      m.forEach(function(s){h+='<div class="st"><span class="s">'+esc(s.s)+'</span><span class="n">'+esc(s.n)+(s.joined&&s.joined!==x.base_date?' <small>(joined '+esc(day(s.joined))+')</small>':'')+'</span><span class="w num">'+(+s.w).toFixed(1)+'%</span><span class="d num '+cls(s.since)+'">'+pc2(s.since)+'</span></div>';});
+      h+='</div>';
+    });
+    h+='<p class="cnote">"Counts" is how much of the index each stock makes up at the last close. "Since in" is its price change since it entered the index.</p>';
+    if((x.moved_out||[]).length){
+      h+='<div class="tier"><h3>Moved out<span>still in the index until an exit rule is hit</span></h3><div class="st sthead"><span>Stock</span><span>Why</span><span class="w">Counts</span><span class="d">vs cost</span></div>';
+      x.moved_out.forEach(function(m){h+='<div class="st"><span class="s">'+esc(m.s)+'</span><span class="n" style="white-space:normal">'+esc(m.n)+DOT+esc(m.why)+'</span><span class="w num">'+(+m.w||0).toFixed(1)+'%</span><span class="d num '+cls(m.vs_cost)+'">'+pc2(m.vs_cost)+'</span></div>';});
+      h+='</div><p class="cnote">A moved-out stock leaves at 15% below its moved-out price, 25% above its cost, or after 366 days, whichever comes first.</p>';
+    }
+    var ev=(x.events||[]).slice().reverse();
+    if(ev.length) h+='<div class="tier"><h3>Changes</h3><div class="log">'+ev.map(function(e){return '<div><span>'+esc(day(e.date))+'</span><p style="margin:0">'+esc(e.text)+'</p></div>';}).join("")+'</div></div>';
+    el.innerHTML=h;el.hidden=false;
+    document.getElementById("close").onclick=function(){el.hidden=true;open=null;var b=document.querySelector('[data-t="'+I3T+'"]');if(b)b.focus();};
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
   function sheet(t){
     var el=document.getElementById("sheet");
+    if(t===I3T){if(!I3){el.hidden=true;open=null;return;}open=t;sheet333(el);return;}
     var x=t===D.league.ticker?D.league:D.indexes.filter(function(i){return i.ticker===t;})[0];
     if(!x){el.hidden=true;open=null;return;}
     open=t;
@@ -186,6 +250,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
     var h='<button type="button" class="lg" data-t="'+esc(L.ticker)+'" aria-label="League Index details"><div><span class="tk">'+esc(L.ticker)+'</span><b>'+esc(L.name)+'</b><p>'+esc(L.plain)+'</p></div>'+
       '<div class="big num">'+lv(L.level)+'<small class="'+cls(L.day)+'">'+pct(L.day)+' today · '+pct(L.since)+' since start</small></div></button>';
     h+='<h2 style="margin:22px 0 10px">The six teams</h2><div class="grid">'+D.indexes.map(tile).join("")+'</div>';
+    if(I3) h+=card333();
     document.getElementById("app").innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(b){b.addEventListener("click",function(){sheet(b.getAttribute("data-t"));});});
     document.getElementById("log").innerHTML=(D.changes||[]).slice().reverse().map(function(c){return '<div><span>'+esc(day(c.date))+'</span><p style="margin:0">'+esc(c.what)+'</p></div>';}).join("")||'<p class="cnote">No changes yet.</p>';
@@ -194,6 +259,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-rad
   function load(){
     fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){D=d;render();})
       .catch(function(){if(!D)document.getElementById("app").innerHTML='<div class="empty">The indexes could not load right now. They refresh every few minutes, so try again shortly.</div>';});
+    fetch("i333.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){I3=d;if(D)render();}).catch(function(){});
   }
   load(); setInterval(load,5*60*1000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
