@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market Alerts</title><meta name="description" content="Every time SPY, QQQ or DIA changes market stage, big picture and today.">
+<title>Market Alerts</title><meta name="description" content="Every time SPY, QQQ or DIA changes market stage or its 12-day forecast.">
 <link rel="icon" href="/icons/icon.svg">
 <style>
 :root{--bg:var(--o-bg,#f4f7fb);--card:var(--o-panel,#fff);--ink:var(--o-ink,#0e1b2c);--mute:var(--o-mute,#5d6b7d);--line:var(--o-line,#e3e9f1);
@@ -27,6 +27,11 @@ h2{font:800 19px var(--head);letter-spacing:-.02em;margin:6px 0 0}
 .al .d{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:6px}
 .al .k{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.07em}
 .al .t{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.flt{display:flex;flex-wrap:wrap;gap:6px}
+.flt button{font:700 13px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.flt button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flt button:focus-visible{outline:2px solid var(--s5);outline-offset:2px}
+.fd{display:block;font-size:13.5px}
 .empty{color:var(--mute);text-align:center;padding:22px 8px}
 .foot{font-size:12.5px;color:var(--mute)}
 @media (max-width:520px){.now{gap:8px}.now .card{padding:12px}}
@@ -36,11 +41,11 @@ h2{font:800 19px var(--head);letter-spacing:-.02em;margin:6px 0 0}
 <div class="wrap">
   <header>
     <h1>Market alerts</h1>
-    <p class="lead">Every time SPY, QQQ or DIA moves to a new market stage. <b>Macro</b> is the big picture: days to weeks, checked every hour. <b>Today</b> looks at the last 30 minutes of trading and is checked every 15 minutes.</p>
+    <p class="lead">Every time SPY, QQQ or DIA moves to a new market stage. <b>Macro</b> is the big picture: days to weeks, checked every hour. <b>Today</b> looks at the last 30 minutes of trading and is checked every 15 minutes. <b>Forecast</b> means a day in the 12-day outlook turned rougher or calmer (Smooth, Choppy, Wavy, Roller coaster). The forecast updates at 8:45 AM and 4:20 PM ET.</p>
   </header>
   <section aria-labelledby="nowh"><h2 id="nowh">Right now</h2><div class="now" id="now" style="margin-top:10px"><div class="card empty">Loading…</div></div></section>
   <div class="key" aria-label="Stages"><span style="color:var(--s1)">1 Calm</span><span style="color:var(--s2)">2 Warning</span><span style="color:var(--s3)">3 Crash</span><span style="color:var(--s4)">4 Tiring</span><span style="color:var(--s5)">5 Bounce</span></div>
-  <section aria-labelledby="rch"><h2 id="rch">Recent changes</h2><div class="card" id="list" style="margin-top:10px"><div class="empty">Loading…</div></div></section>
+  <section aria-labelledby="rch"><h2 id="rch">Recent changes</h2><div class="flt" role="group" aria-label="Show" style="margin-top:10px"><button type="button" id="f-all" data-f="all" aria-pressed="true">All</button><button type="button" id="f-stage" data-f="stage" aria-pressed="false">Stages</button><button type="button" id="f-forecast" data-f="forecast" aria-pressed="false">Forecast</button></div><div class="card" id="list" style="margin-top:10px"><div class="empty">Loading…</div></div></section>
   <p class="foot">Market information only, not trade advice. Last 45 days.</p>
 </div>
 <script>
@@ -51,23 +56,45 @@ h2{font:800 19px var(--head);letter-spacing:-.02em;margin:6px 0 0}
   function get(u){return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
   function nice(d){return new Date(d+"T12:00:00Z").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric",timeZone:"UTC"});}
   function tm(t){var h=+t.slice(11,13),m=t.slice(14,16);return (h%12||12)+":"+m+(h<12?" AM":" PM")+" ET";}
+  var SKYC={Smooth:"var(--s1)",Choppy:"var(--s5)",Wavy:"var(--s2)","Roller coaster":"var(--s3)"};
+  var SKYN=["","Smooth","Choppy","Wavy","Roller coaster"];
+  var FLT="all",LAST=null;
+  function sd(d){return new Date(d+"T12:00:00Z").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});}
+  function row(x){
+    if(x.kind==="forecast"){
+      var c=SKYC[SKYN[x.lvl]]||"var(--line)";
+      return '<div class="al" style="--c:'+c+'"><span class="d"></span><div><span class="k">Forecast \u00b7 '+(x.up?"rougher":"calmer")+'</span><br><b>'+esc(x.sym)+'</b>'+
+        x.days.map(function(d){return '<span class="fd">'+esc(sd(d.date))+': '+esc(d.frm)+' \u2192 <b style="color:'+(SKYC[d.to]||"inherit")+'">'+esc(d.to)+'</b></span>';}).join("")+
+        '</div><span class="t">'+esc(tm(x.t))+'</span></div>';
+    }
+    return '<div class="al" style="--c:'+col(x.num)+'"><span class="d"></span><div><span class="k">'+(x.kind==="macro"?"Macro":"Today")+'</span><br><b>'+esc(x.sym)+'</b> '+esc(x.frm)+' \u2192 <b style="color:'+col(x.num)+'">'+esc(x.to)+'</b></div><span class="t">'+esc(tm(x.t))+'</span></div>';
+  }
+  function draw(){
+    var L=document.getElementById("list"),al=LAST;
+    if(!al||!al.alerts){L.innerHTML='<div class="empty">Alerts could not load. Pull down or come back in a minute.</div>';return;}
+    var xs=al.alerts.filter(function(x){return FLT==="all"||(FLT==="forecast")===(x.kind==="forecast");});
+    if(!xs.length){L.innerHTML='<div class="empty">'+(FLT==="forecast"?"No forecast changes":"No changes")+' in the last 45 days.</div>';return;}
+    var h="",day="";
+    xs.slice(0,60).forEach(function(x){
+      var d=x.t.slice(0,10); if(d!==day){day=d;h+='<div class="day">'+esc(nice(d))+'</div>';}
+      h+=row(x);
+    });
+    L.innerHTML=h;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".flt button"),function(b){
+    b.addEventListener("click",function(){FLT=b.getAttribute("data-f");
+      Array.prototype.forEach.call(document.querySelectorAll(".flt button"),function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
+      draw();});
+  });
   function load(){
     Promise.all([get("/spread-desk/stage.json?t="+Date.now()),get("/spread-desk/intraday.json?t="+Date.now()),get("https://app.optydata.com/data/alerts.json")]).then(function(r){
       var st=r[0],td=r[1],al=r[2];
       document.getElementById("now").innerHTML=["SPY","QQQ","DIA"].map(function(k){
         var a=(st&&st.idx&&st.idx[k])||{},b=(td&&td.idx&&td.idx[k])||{};
-        return '<div class="card" style="--c:'+col(a.num)+'"><b>'+k+'</b><span>Macro</span><i style="color:'+col(a.num)+'">'+esc(NAME[a.stage]||a.name||"—")+'</i>'+
-               '<span>Today</span><i style="color:'+col(b.num)+'">'+esc(NAME[b.stage]||b.name||"—")+'</i></div>';
+        return '<div class="card" style="--c:'+col(a.num)+'"><b>'+k+'</b><span>Macro</span><i style="color:'+col(a.num)+'">'+esc(NAME[a.stage]||a.name||"\u2014")+'</i>'+
+               '<span>Today</span><i style="color:'+col(b.num)+'">'+esc(NAME[b.stage]||b.name||"\u2014")+'</i></div>';
       }).join("");
-      var L=document.getElementById("list");
-      if(!al||!al.alerts){L.innerHTML='<div class="empty">Alerts could not load. Pull down or come back in a minute.</div>';return;}
-      if(!al.alerts.length){L.innerHTML='<div class="empty">No stage changes in the last 45 days.</div>';return;}
-      var h="",day="";
-      al.alerts.slice(0,50).forEach(function(x){
-        var d=x.t.slice(0,10); if(d!==day){day=d;h+='<div class="day">'+esc(nice(d))+'</div>';}
-        h+='<div class="al" style="--c:'+col(x.num)+'"><span class="d"></span><div><span class="k">'+(x.kind==="macro"?"Macro":"Today")+'</span><br><b>'+esc(x.sym)+'</b> '+esc(x.frm)+' → <b style="color:'+col(x.num)+'">'+esc(x.to)+'</b></div><span class="t">'+esc(tm(x.t))+'</span></div>';
-      });
-      L.innerHTML=h;
+      LAST=al; draw();
     });
   }
   load(); setInterval(load,5*60*1000);
