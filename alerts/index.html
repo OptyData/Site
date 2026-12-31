@@ -41,7 +41,7 @@ h2{font:800 19px var(--head);letter-spacing:-.02em;margin:6px 0 0}
 <div class="wrap">
   <header>
     <h1>Market alerts</h1>
-    <p class="lead">Every time SPY, QQQ or DIA moves to a new market stage. <b>Macro</b> is the big picture: days to weeks, checked every hour. <b>Today</b> looks at the last 30 minutes of trading and is checked every 15 minutes. <b>Forecast</b> means a day in the 12-day outlook turned rougher or calmer (Smooth, Choppy, Wavy, Roller coaster). The forecast updates at 8:45 AM and 4:20 PM ET.</p>
+    <p class="lead">Every time SPY, QQQ or DIA moves to a new market stage. <b>Macro</b> is the big picture: days to weeks, checked every hour. <b>Intraday</b> looks at the last 30 minutes of trading and is checked every 15 minutes. <b>Forecast</b> means a day in the 12-day outlook turned rougher or calmer (Smooth, Choppy, Wavy, Roller coaster). The forecast updates at 8:45 AM and 4:20 PM ET.</p>
   </header>
   <section aria-labelledby="nowh"><h2 id="nowh">Right now</h2><div class="now" id="now" style="margin-top:10px"><div class="card empty">Loading…</div></div></section>
   <div class="key" aria-label="Stages"><span style="color:var(--s1)">1 Calm</span><span style="color:var(--s2)">2 Warning</span><span style="color:var(--s3)">3 Crash</span><span style="color:var(--s4)">4 Tiring</span><span style="color:var(--s5)">5 Bounce</span></div>
@@ -67,7 +67,7 @@ h2{font:800 19px var(--head);letter-spacing:-.02em;margin:6px 0 0}
         x.days.map(function(d){return '<span class="fd">'+esc(sd(d.date))+': '+esc(d.frm)+' \u2192 <b style="color:'+(SKYC[d.to]||"inherit")+'">'+esc(d.to)+'</b></span>';}).join("")+
         '</div><span class="t">'+esc(tm(x.t))+'</span></div>';
     }
-    return '<div class="al" style="--c:'+col(x.num)+'"><span class="d"></span><div><span class="k">'+(x.kind==="macro"?"Macro":"Today")+'</span><br><b>'+esc(x.sym)+'</b> '+esc(x.frm)+' \u2192 <b style="color:'+col(x.num)+'">'+esc(x.to)+'</b></div><span class="t">'+esc(tm(x.t))+'</span></div>';
+    return '<div class="al" style="--c:'+col(x.num)+'"><span class="d"></span><div><span class="k">'+(x.kind==="macro"?"Macro":"Intraday")+'</span><br><b>'+esc(x.sym)+'</b> '+esc(x.frm)+' \u2192 <b style="color:'+col(x.num)+'">'+esc(x.to)+'</b></div><span class="t">'+esc(tm(x.t))+'</span></div>';
   }
   function draw(){
     var L=document.getElementById("list"),al=LAST;
@@ -92,7 +92,7 @@ h2{font:800 19px var(--head);letter-spacing:-.02em;margin:6px 0 0}
       document.getElementById("now").innerHTML=["SPY","QQQ","DIA"].map(function(k){
         var a=(st&&st.idx&&st.idx[k])||{},b=(td&&td.idx&&td.idx[k])||{};
         return '<div class="card" style="--c:'+col(a.num)+'"><b>'+k+'</b><span>Macro</span><i style="color:'+col(a.num)+'">'+esc(NAME[a.stage]||a.name||"\u2014")+'</i>'+
-               '<span>Today</span><i style="color:'+col(b.num)+'">'+esc(NAME[b.stage]||b.name||"\u2014")+'</i></div>';
+               '<span>Intraday</span><i style="color:'+col(b.num)+'">'+esc(NAME[b.stage]||b.name||"\u2014")+'</i></div>';
       }).join("");
       LAST=al; draw();
     });
