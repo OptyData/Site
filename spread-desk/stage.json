@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31T11:40-05:00",
+ "asof": "2026-12-31T12:40-05:00",
  "overall": "bounce",
  "name": "Bounce",
  "emoji": "\ud83d\udd35",
@@ -12,10 +12,10 @@
    "since": "2026-12-17",
    "num": 5,
    "meters": {
-    "calm": 3.8,
-    "warning": 9.5,
+    "calm": 3.5,
+    "warning": 9.8,
     "crash": 3.3,
-    "exhaustion": 0.0,
+    "exhaustion": 0.3,
     "bounce": 10.0
    },
    "prev": {
@@ -36,7 +36,7 @@
      9.1,
      8.4,
      6.9,
-     3.8
+     3.5
     ],
     "warning": [
      8.5,
@@ -48,7 +48,7 @@
      0.9,
      1.6,
      5.9,
-     9.5
+     9.8
     ],
     "crash": [
      3.3,
@@ -72,7 +72,7 @@
      0.0,
      0.0,
      0.0,
-     0.0
+     0.3
     ],
     "bounce": [
      10.0,
@@ -102,10 +102,10 @@
    "since": "2026-12-17",
    "num": 5,
    "meters": {
-    "calm": 3.9,
-    "warning": 9.4,
+    "calm": 3.6,
+    "warning": 9.8,
     "crash": 3.3,
-    "exhaustion": 0.0,
+    "exhaustion": 0.1,
     "bounce": 10.0
    },
    "prev": {
@@ -126,7 +126,7 @@
      9.1,
      8.4,
      6.9,
-     3.9
+     3.6
     ],
     "warning": [
      5.5,
@@ -138,7 +138,7 @@
      0.9,
      1.6,
      5.0,
-     9.4
+     9.8
     ],
     "crash": [
      3.3,
@@ -162,7 +162,7 @@
      0.0,
      0.0,
      0.0,
-     0.0
+     0.1
     ],
     "bounce": [
      10.0,
@@ -180,7 +180,7 @@
    "sig": {
     "drop": true,
     "dealers": false,
-    "fear": false,
+    "fear": true,
     "expiry": false,
     "breakout": false
    },
@@ -192,10 +192,10 @@
    "since": "2026-12-18",
    "num": 5,
    "meters": {
-    "calm": 2.9,
+    "calm": 2.6,
     "warning": 9.8,
     "crash": 3.3,
-    "exhaustion": 1.4,
+    "exhaustion": 2.0,
     "bounce": 10.0
    },
    "prev": {
@@ -216,7 +216,7 @@
      9.1,
      8.4,
      6.1,
-     2.9
+     2.6
     ],
     "warning": [
      8.9,
@@ -252,7 +252,7 @@
      0.0,
      0.0,
      0.0,
-     1.4
+     2.0
     ],
     "bounce": [
      9.4,
